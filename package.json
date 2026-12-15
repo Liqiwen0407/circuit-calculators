@@ -1,0 +1,13 @@
+{
+  "name": "circuit-calculators",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "33 个纯前端电子计算与单位换算工具，可直接部署到 GitHub Pages。",
+  "scripts": {
+    "build": "node tools/bundle.mjs && node tools/build.mjs",
+    "test": "node --test test/core.test.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>力的换算 | 电路计算器</title>
+<meta name="description" content="牛顿、千牛、千克力、磅力、达因等机械力单位的换算。">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="力的换算 | 电路计算器">
+<meta property="og:description" content="牛顿、千牛、千克力、磅力、达因等机械力单位的换算。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>(function(){try{var t=localStorage.getItem('calc-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body data-page="calc" data-id="force">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="电路计算器 首页">
+      <span class="brand-mark" aria-hidden="true">Ω</span>
+      <span class="brand-text">
+        <span class="brand-name">电路计算器</span>
+        <span class="brand-tag">电子计算工具箱</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../index.html">全部工具</a>
+      <a href="../index.html?cat=calculator">电路计算</a>
+      <a href="../index.html?cat=conversion">单位换算</a>
+      <a href="../index.html?cat=identification">器件识别</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main" class="container page-main">
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="../index.html">全部工具</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="../index.html?cat=conversion">单位换算</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <span aria-current="page">力的换算</span>
+  </nav>
+
+  <header class="tool-head">
+    <div class="tool-head-icon" style="--hue:262" aria-hidden="true">N</div>
+    <div class="tool-head-text">
+      <h1>力的换算</h1>
+      <p>牛顿、千牛、千克力、磅力、达因等机械力单位的换算。</p>
+      <div class="tool-head-meta">
+        <span class="tag">单位换算</span>
+        <span class="tag tag-ghost">实时换算</span>
+        <span class="tag tag-ghost">纯前端</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tool-layout">
+    <div class="tool-main">
+      <section class="panel input-panel" aria-label="输入">
+        <h2 class="panel-title">输入数值</h2>
+        <div id="tool-input" class="tool-input"></div>
+        <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
+      </section>
+      <section class="panel notes-panel" aria-label="计算原理与说明">
+        <h2 class="panel-title">计算原理与说明</h2>
+        <div class="prose">
+          
+      <p>力的 SI 单位是牛顿（N）。工程上常用的换算：</p>
+      <div class="formula">1 kgf = 9.80665 N<br>1 lbf = 4.44822 N<br>1 N = 1 kg·m/s²</div>
+    
+        </div>
+      </section>
+    </div>
+    <aside class="tool-aside">
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite">
+          <div class="result-empty">启用 JavaScript 后显示实时结果。</div>
+        </div>
+      </section>
+      <section class="panel related-panel" aria-label="相关工具">
+        <h2 class="panel-title">相关工具</h2>
+        <ul class="related-list">
+        <li>
+          <a href="capacitance.html">
+            <span class="related-icon" style="--hue:168" aria-hidden="true">µF</span>
+            <span class="related-title">电容换算</span>
+            <span class="related-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="inductance.html">
+            <span class="related-icon" style="--hue:178" aria-hidden="true">µH</span>
+            <span class="related-title">电感换算</span>
+            <span class="related-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="frequency-wavelength.html">
+            <span class="related-icon" style="--hue:188" aria-hidden="true">λ</span>
+            <span class="related-title">频率波长换算</span>
+            <span class="related-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--sm" aria-hidden="true">Ω</span>
+      <span>电路计算器</span>
+    </div>
+    <p class="footer-copy">独立实现的纯前端工具集：33 个电子计算与单位换算工具都在浏览器本地运行，输入的数据不会离开你的设备。</p>
+    <p class="footer-meta">© 2026 电路计算器 · 无需登录 · 无追踪</p>
+  </div>
+</footer>
+<script src="../assets/js/bundle.js"></script>
+</body>
+</html>
