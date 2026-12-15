@@ -62,7 +62,7 @@ npm run build
 3. 推送到 `main` 后工作流会自动运行；也可以在 **Actions** 页手动运行
 4. 工作流会运行测试、重新构建并发布
 
-工作流里的 `configure-pages` 设置了 `enablement: true`，如果 Pages 尚未启用，会尝试自动开启。
+如果 **Settings → Pages** 里还没有启用 Pages，先选择 **Source: GitHub Actions** 并保存，然后重新运行工作流。
 
 **或者：从分支部署**
 
