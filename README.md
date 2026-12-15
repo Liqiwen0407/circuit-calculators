@@ -83,12 +83,11 @@ npm run build
 - 添加记录后，在 **Settings → Pages → Custom domain** 确认域名为 `elec.tools.merl.net.cn`，再勾选 **Enforce HTTPS**。
 - 如果 GitHub 提示需要验证域名，按提示添加 TXT 记录即可（如果 `merl.net.cn` 已经验证过，通常不需要）。
 
-### 和现有博客共存
+### 和其他 GitHub Pages 站点共存
 
 GitHub Pages 的每个仓库站点可以绑定自己的自定义域名：
 
-- 博客现在使用 `lqw.merl.net.cn`，这个计算器站点使用 `elec.tools.merl.net.cn`
-- 只需要为本仓库添加 `CNAME` 和上述新增 DNS 记录；**不要修改博客仓库的 CNAME，也不要去改 `lqw` 的 DNS 记录**
+- 只需要为本仓库添加 `CNAME` 和上述新增 DNS 记录；不要修改其他 Pages 仓库的 CNAME，也不要改动它们已有的 DNS 记录
 - 如果 `elec.tools` 已存在其他记录或有通配符记录，先确认不会冲突
 - 如果这个仓库是 **Private**，免费计划不能使用 Pages；需要升级到 Pro/Team 计划，或在 **Settings → General → Danger Zone** 把仓库改为 Public（公开仓库）
 
