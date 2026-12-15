@@ -38,10 +38,13 @@ jobs:
       - name: Prepare deploy directory
         run: |
           mkdir -p _site
-          cp -r index.html calculators assets .nojekyll _site/
+          cp -r index.html calculators assets .nojekyll CNAME _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
+          cname: elec.tools.merl.net.cn
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

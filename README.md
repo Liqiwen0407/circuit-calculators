@@ -49,21 +49,48 @@ npm run build
 
 ## 部署到 GitHub Pages
 
-生成好的 `index.html` 和 `calculators/*.html` 已经提交在仓库中，可以直接部署。
+仓库已经准备好 GitHub Pages 所需的内容：
 
-**方式一：从分支部署（最简单）**
+- 生成好的 `index.html`、`calculators/*.html` 与 `assets/`
+- 根目录 `CNAME`，内容为 `elec.tools.merl.net.cn`
+- `.github/workflows/pages.yml`，已配置该自定义域名
 
-1. 把项目推到 GitHub 仓库（`main` 或 `master` 分支）
-2. 打开仓库 **Settings → Pages**
-3. **Build and deployment → Source** 选择 **Deploy from a branch**
-4. 分支选择 `main`，目录选择 `/ (root)`，保存
-5. 稍等片刻，站点地址会显示在 Pages 设置页
+**推荐：GitHub Actions**
 
-**方式二：GitHub Actions（已附带工作流）**
+1. 仓库 **Settings → Pages**
+2. **Build and deployment → Source** 选择 **GitHub Actions**
+3. 推送到 `main` 后工作流会自动运行；也可以在 **Actions** 页手动运行
+4. 工作流会运行测试、重新构建并发布
 
-仓库内含 `.github/workflows/pages.yml`。在 **Settings → Pages → Source** 选择 **GitHub Actions**，之后每次推送到 `main`/`master`，或手动触发工作流，都会先运行测试、重新构建页面，再发布到 Pages。
+工作流里的 `configure-pages` 设置了 `enablement: true`，如果 Pages 尚未启用，会尝试自动开启。
 
-> 所有资源使用相对路径，因此既支持 `https://<user>.github.io/<repo>/` 这种项目子路径，也可以绑定自定义域名。
+**或者：从分支部署**
+
+1. **Settings → Pages → Source** 选择 **Deploy from a branch**
+2. 分支选择 `main`，目录选择 `/ (root)`
+3. 根目录的 `CNAME` 会让站点使用 `elec.tools.merl.net.cn`
+
+### DNS 设置（必须）
+
+在 `merl.net.cn` 的 DNS 服务商处添加一条新记录：
+
+| 类型 | 主机记录 | 值 |
+| --- | --- | --- |
+| CNAME | `elec.tools` | `liqiwen0407.github.io` |
+
+- 某些 DNS 面板要求填写完整域名，此时主机记录写 `elec.tools.merl.net.cn`。
+- 如果 DNS 使用 Cloudflare，建议先把这条记录的代理状态设为 **DNS only**（橙色云关闭），等 GitHub 签发 HTTPS 证书后再按需开启。
+- 添加记录后，在 **Settings → Pages → Custom domain** 确认域名为 `elec.tools.merl.net.cn`，再勾选 **Enforce HTTPS**。
+- 如果 GitHub 提示需要验证域名，按提示添加 TXT 记录即可（如果 `merl.net.cn` 已经验证过，通常不需要）。
+
+### 和现有博客共存
+
+GitHub Pages 的每个仓库站点可以绑定自己的自定义域名：
+
+- 博客现在使用 `lqw.merl.net.cn`，这个计算器站点使用 `elec.tools.merl.net.cn`
+- 只需要为本仓库添加 `CNAME` 和上述新增 DNS 记录；**不要修改博客仓库的 CNAME，也不要去改 `lqw` 的 DNS 记录**
+- 如果 `elec.tools` 已存在其他记录或有通配符记录，先确认不会冲突
+- 如果这个仓库是 **Private**，免费计划不能使用 Pages；需要升级到 Pro/Team 计划，或在 **Settings → General → Danger Zone** 把仓库改为 Public（公开仓库）
 
 ## 项目结构
 
@@ -71,6 +98,7 @@ npm run build
 circuit-calculators/
 ├─ index.html                 # 首页（构建生成）
 ├─ calculators/*.html         # 33 个计算器页面（构建生成）
+├─ CNAME                      # 自定义域名 elec.tools.merl.net.cn
 ├─ assets/
 │  ├─ css/style.css           # 全套样式（浅色/深色主题、响应式）
 │  ├─ img/favicon.svg
