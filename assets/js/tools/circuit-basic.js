@@ -482,25 +482,15 @@ const batteryLife = {
   fields: [
     { key: 'cap', label: '电池容量', type: 'unitNumber', units: [{ id: 'ah', label: 'Ah', factor: 1 }, { id: 'mah', label: 'mAh', factor: 1e-3 }], default: 2000, defaultUnit: 'mah' },
     { key: 'cur', label: '平均放电电流', type: 'unitNumber', units: [{ id: 'a', label: 'A', factor: 1 }, { id: 'ma', label: 'mA', factor: 1e-3 }, { id: 'ua', label: 'µA', factor: 1e-6 }], default: 20, defaultUnit: 'ma' },
-    {
-      key: 'format', label: '输出格式', type: 'select', default: 'hours',
-      options: [
-        { value: 'hours', label: '小时' }, { value: 'days', label: '天' }, { value: 'weeks', label: '周' },
-        { value: 'months', label: '月' }, { value: 'years', label: '年' },
-      ],
-    },
   ],
   compute(v) {
     const { cap, cur } = v;
     if (!isNum(cap) || !isNum(cur)) return { message: '请输入电池容量和负载电流。' };
     if (cap <= 0 || cur <= 0) return { error: '容量和电流必须大于 0。' };
     const hours = cap / cur;
-    const units = { hours: 1, days: 24, weeks: 24 * 7, months: 24 * 30, years: 24 * 365 };
-    const labels = { hours: '小时', days: '天', weeks: '周', months: '月', years: '年' };
-    const value = hours / units[v.format || 'hours'];
     return {
       results: [
-        { label: '预计电池续航时间', value: `${fmt(value, 5)} ${labels[v.format || 'hours']}`, primary: true, hint: `${fmt(cap * 1000, 5)} mAh ÷ ${fmt(cur * 1000, 5)} mA` },
+        { label: '预计电池续航时间', value: `${fmt(hours, 5)} 小时`, primary: true, hint: `${fmt(cap * 1000, 5)} mAh ÷ ${fmt(cur * 1000, 5)} mA` },
         { label: '约合小时', value: `${fmt(hours, 5)} 小时` },
         { label: '约合天', value: `${fmt(hours / 24, 5)} 天` },
         { label: '约合年', value: `${fmt(hours / (24 * 365), 4)} 年` },

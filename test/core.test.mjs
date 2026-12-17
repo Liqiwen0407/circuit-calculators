@@ -187,8 +187,6 @@ test('attenuator: pi, bridged-T, reflection and T formulas', () => {
 test('battery life and LED series resistor', () => {
   const battery = run(F('battery-life'));
   assert.equal(result(battery, '预计电池续航时间').value, '100 小时');
-  const days = run(F('battery-life'), { format: 'days' });
-  assert.equal(result(days, '预计电池续航时间').value, `${fmt(100 / 24, 5)} 天`);
 
   const led = run(F('led-series-resistor'));
   assert.equal(result(led, '所需串联电阻').value, '150 Ω');

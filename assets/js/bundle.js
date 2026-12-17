@@ -923,25 +923,15 @@ const batteryLife = {
   fields: [
     { key: 'cap', label: '电池容量', type: 'unitNumber', units: [{ id: 'ah', label: 'Ah', factor: 1 }, { id: 'mah', label: 'mAh', factor: 1e-3 }], default: 2000, defaultUnit: 'mah' },
     { key: 'cur', label: '平均放电电流', type: 'unitNumber', units: [{ id: 'a', label: 'A', factor: 1 }, { id: 'ma', label: 'mA', factor: 1e-3 }, { id: 'ua', label: 'µA', factor: 1e-6 }], default: 20, defaultUnit: 'ma' },
-    {
-      key: 'format', label: '输出格式', type: 'select', default: 'hours',
-      options: [
-        { value: 'hours', label: '小时' }, { value: 'days', label: '天' }, { value: 'weeks', label: '周' },
-        { value: 'months', label: '月' }, { value: 'years', label: '年' },
-      ],
-    },
   ],
   compute(v) {
     const { cap, cur } = v;
     if (!isNum(cap) || !isNum(cur)) return { message: '请输入电池容量和负载电流。' };
     if (cap <= 0 || cur <= 0) return { error: '容量和电流必须大于 0。' };
     const hours = cap / cur;
-    const units = { hours: 1, days: 24, weeks: 24 * 7, months: 24 * 30, years: 24 * 365 };
-    const labels = { hours: '小时', days: '天', weeks: '周', months: '月', years: '年' };
-    const value = hours / units[v.format || 'hours'];
     return {
       results: [
-        { label: '预计电池续航时间', value: `${fmt(value, 5)} ${labels[v.format || 'hours']}`, primary: true, hint: `${fmt(cap * 1000, 5)} mAh ÷ ${fmt(cur * 1000, 5)} mA` },
+        { label: '预计电池续航时间', value: `${fmt(hours, 5)} 小时`, primary: true, hint: `${fmt(cap * 1000, 5)} mAh ÷ ${fmt(cur * 1000, 5)} mA` },
         { label: '约合小时', value: `${fmt(hours, 5)} 小时` },
         { label: '约合天', value: `${fmt(hours / 24, 5)} 天` },
         { label: '约合年', value: `${fmt(hours / (24 * 365), 4)} 年` },
@@ -2486,6 +2476,127 @@ function valueText(row) {
   return `${row.value ?? '—'}${unit}`;
 }
 
+/* ---------------------------------------------------------------- primary result units */
+
+const SUPERSCRIPT_DIGITS = {
+  '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-',
+};
+
+const PRIMARY_UNIT_FAMILIES = {
+  voltage: { units: VOLT_UNITS, digits: 6 },
+  current: { units: AMP_UNITS, digits: 6 },
+  resistance: { units: OHM_UNITS, digits: 6 },
+  power: { units: POWER_UNITS, digits: 6 },
+  apparentPower: {
+    units: [{ factor: 1, label: 'VA' }, { factor: 1e3, label: 'kVA' }, { factor: 1e6, label: 'MVA' }],
+    digits: 6,
+  },
+  capacitance: { units: CAP_UNITS, digits: 6 },
+  frequency: { units: FREQ_UNITS, digits: 6 },
+  time: { units: TIME_UNITS, digits: 6 },
+  pcbLength: {
+    units: [{ factor: 1, label: 'mm' }, { factor: 0.0254, label: 'mil' }, { factor: 0.001, label: 'µm' }, { factor: 25.4, label: 'in' }],
+    digits: 4,
+  },
+  wireLength: {
+    units: [{ factor: 1, label: 'mm' }, { factor: 25.4, label: 'in' }],
+    digits: 4,
+  },
+  wavelength: {
+    units: [{ factor: 0.001, label: 'mm' }, { factor: 0.01, label: 'cm' }, { factor: 1, label: 'm' }, { factor: 1000, label: 'km' }],
+    digits: 6,
+  },
+  batteryTime: {
+    units: [{ factor: 1, label: '小时' }, { factor: 24, label: '天' }, { factor: 168, label: '周' }, { factor: 720, label: '月' }, { factor: 8760, label: '年' }],
+    digits: 5,
+  },
+};
+
+const PRIMARY_UNIT_RULES = [
+  [/^预计电池续航时间$/, 'batteryTime'],
+  [/^电压 V$/, 'voltage'],
+  [/Vout$/, 'voltage'],
+  [/^电流 I$/, 'current'],
+  [/^电阻 R$/, 'resistance'],
+  [/^功率 P$/, 'power'],
+  [/^有功功率 P$/, 'power'],
+  [/^视在功率 S$/, 'apparentPower'],
+  [/总电阻/, 'resistance'],
+  [/总电容/, 'capacitance'],
+  [/^电阻值$/, 'resistance'],
+  [/^电容值$/, 'capacitance'],
+  [/^所需串联电阻$/, 'resistance'],
+  [/^截止频率/, 'frequency'],
+  [/^输出脉冲宽度/, 'time'],
+  [/^输出频率/, 'frequency'],
+  [/^时间常数/, 'time'],
+  [/^外层所需走线宽度$/, 'pcbLength'],
+  [/^所需走线宽度 w$/, 'pcbLength'],
+  [/^特性阻抗 Z0$/, 'resistance'],
+  [/^所需的放电电阻$/, 'resistance'],
+  [/^达到安全电压所需时间$/, 'time'],
+  [/^等效并联电阻/, 'resistance'],
+  [/^容抗/, 'resistance'],
+  [/^感抗/, 'resistance'],
+  [/^R1$/, 'resistance'],
+  [/^波长 λ$/, 'wavelength'],
+  [/^频率 f$/, 'frequency'],
+  [/^直径$/, 'wireLength'],
+];
+
+const primaryUnitSelections = new Map();
+
+function primaryUnitFamily(label) {
+  for (const [pattern, familyId] of PRIMARY_UNIT_RULES) {
+    if (pattern.test(label)) return { id: familyId, ...PRIMARY_UNIT_FAMILIES[familyId] };
+  }
+  return null;
+}
+
+function parseDisplayNumber(text) {
+  const s = String(text ?? '').trim().replace(/,/g, '');
+  if (!s) return NaN;
+  const sci = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))×10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)$/.exec(s);
+  if (sci) {
+    const exponent = sci[2].split('').map((ch) => SUPERSCRIPT_DIGITS[ch] ?? '').join('');
+    const mantissa = Number(sci[1]);
+    return exponent === '' ? NaN : mantissa * 10 ** Number(exponent);
+  }
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function parseDisplayValue(text, units) {
+  const s = String(text ?? '').trim();
+  if (!s || s === '—' || s === '∞') return null;
+  const sorted = [...units].sort((a, b) => b.label.length - a.label.length);
+  for (const unit of sorted) {
+    if (!s.endsWith(unit.label)) continue;
+    const numText = s.slice(0, -unit.label.length).trim();
+    const value = parseDisplayNumber(numText);
+    if (Number.isFinite(value)) return { value, numText, unit };
+  }
+  return null;
+}
+
+function primaryDisplayFor(primary, toolId) {
+  const family = primaryUnitFamily(primary.label);
+  if (!family) return null;
+  const parsed = parseDisplayValue(primary.value, family.units);
+  if (!parsed) return null;
+  const key = `${toolId || ''}|${family.id}`;
+  const storedLabel = primaryUnitSelections.get(key);
+  const selectedUnit = family.units.find((u) => u.label === storedLabel) || parsed.unit;
+  let numberText;
+  if (selectedUnit.label === parsed.unit.label) {
+    numberText = parsed.numText;
+  } else {
+    const converted = (parsed.value * parsed.unit.factor) / selectedUnit.factor;
+    numberText = fmt(converted, family.digits);
+  }
+  return { family, parsed, selectedUnit, numberText, key };
+}
+
 function formatConverted(value) {
   if (typeof value !== 'number') return String(value ?? '—');
   if (Number.isNaN(value)) return '—';
@@ -2757,7 +2868,7 @@ function initCalculator(tool, inputRoot, resultRoot) {
       console.error('[calc] compute failed for', tool.id, err);
       result = { error: '计算出错，请检查输入数值。' };
     }
-    renderCalcResult(resultRoot, result || { message: '请输入参数。' });
+    renderCalcResult(resultRoot, result || { message: '请输入参数。' }, { toolId: tool.id, onUnitChange: refresh });
   }
 
   function buildField(field) {
@@ -2957,10 +3068,19 @@ function initCalculator(tool, inputRoot, resultRoot) {
   refresh();
 }
 
-function renderCalcResult(root, data) {
+function renderCalcResult(root, data, options = {}) {
   root.replaceChildren();
   const results = Array.isArray(data.results) ? data.results.filter((r) => r && r.label !== undefined) : [];
-  const copyBody = results.length ? results.map((r) => `${r.label}: ${valueText(r)}`).join('\n') : null;
+  const primary = results.find((r) => r.primary) || results[0] || null;
+  const primaryDisplay = primary ? primaryDisplayFor(primary, options.toolId) : null;
+  const copyBody = results.length
+    ? results.map((r) => {
+        if (r === primary && primaryDisplay) {
+          return `${r.label}: ${primaryDisplay.numberText} ${primaryDisplay.selectedUnit.label}`;
+        }
+        return `${r.label}: ${valueText(r)}`;
+      }).join('\n')
+    : null;
   const head = resultHead(copyBody ? () => copyBody : null);
   root.append(head);
 
@@ -2974,11 +3094,32 @@ function renderCalcResult(root, data) {
   }
   if (data.message) root.append(h('div', 'result-note', data.message));
 
-  const primary = results.find((r) => r.primary) || results[0];
   const others = results.filter((r) => r !== primary);
   const primaryEl = h('div', 'result-primary');
   primaryEl.append(h('div', 'result-primary-label', primary.label));
-  primaryEl.append(h('div', 'result-primary-value', valueText(primary)));
+  const primaryValueEl = h('div', primaryDisplay ? 'result-primary-value has-unit-select' : 'result-primary-value');
+  if (primaryDisplay) {
+    primaryValueEl.append(h('span', 'result-primary-number', primaryDisplay.numberText));
+    const select = h('select', 'primary-unit-select');
+    select.setAttribute('aria-label', `${primary.label}单位`);
+    for (const unit of primaryDisplay.family.units) {
+      const opt = document.createElement('option');
+      opt.value = unit.label;
+      opt.textContent = unit.label;
+      select.append(opt);
+    }
+    select.value = primaryDisplay.selectedUnit.label;
+    select.addEventListener('change', () => {
+      primaryUnitSelections.set(primaryDisplay.key, select.value);
+      if (typeof options.onUnitChange === 'function') options.onUnitChange();
+      const next = root.querySelector('.primary-unit-select');
+      if (next) next.focus({ preventScroll: true });
+    });
+    primaryValueEl.append(select);
+  } else {
+    primaryValueEl.textContent = valueText(primary);
+  }
+  primaryEl.append(primaryValueEl);
   if (primary.hint) primaryEl.append(h('div', 'result-primary-hint', primary.hint));
   root.append(primaryEl);
 
