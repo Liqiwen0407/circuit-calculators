@@ -598,6 +598,50 @@ img, svg { display: block; max-width: 100%; }
 .field { margin-bottom: 18px; }
 .field:last-child { margin-bottom: 0; }
 .field-label { display: block; margin-bottom: 7px; color: var(--text-2); font-size: 13px; font-weight: 600; }
+.field.is-used .field-label { color: var(--success); }
+.field.is-ignored .field-label { color: var(--danger); }
+.field.is-used .field-label::after,
+.field.is-ignored .field-label::after {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.field.is-used .field-label::after {
+  content: '已使用';
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+}
+.field.is-ignored .field-label::after {
+  content: '未使用';
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.field.is-used .control {
+  border-color: var(--success);
+  background-color: color-mix(in srgb, var(--success) 7%, var(--surface-2));
+}
+.field.is-ignored .control {
+  border-color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 6%, var(--surface-2));
+}
+.field.is-used .control:focus,
+.field.is-used .control:focus-visible {
+  border-color: var(--success);
+  background-color: color-mix(in srgb, var(--success) 9%, var(--surface));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 20%, transparent);
+}
+.field.is-ignored .control:focus,
+.field.is-ignored .control:focus-visible {
+  border-color: var(--danger);
+  background-color: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 18%, transparent);
+}
 .field-hint { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.55; }
 .noscript { margin: 0; color: var(--danger); font-size: 13px; }
 
@@ -856,6 +900,42 @@ select.control option { background: var(--surface); color: var(--text); }
   color: var(--text-2);
   font-size: 12.5px;
   line-height: 1.6;
+}
+.result-usage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.usage-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.usage-caption { color: var(--muted); font-weight: 600; }
+.usage-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.usage-chip.is-used {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  border-color: color-mix(in srgb, var(--success) 26%, transparent);
+}
+.usage-chip.is-ignored {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: rgba(217, 45, 32, 0.18);
 }
 .result-empty {
   padding: 26px 12px;

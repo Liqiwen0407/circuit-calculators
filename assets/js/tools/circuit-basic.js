@@ -134,40 +134,50 @@ const ohmsLaw = {
     if (known.some((k) => m[k] <= 0)) return { error: '请输入大于 0 的数值。' };
     if (known.length < 2) return { message: '至少输入两个已知量，例如电压和电阻。' };
 
-    if (!isNum(m.r)) {
-      if (isNum(m.v) && isNum(m.i)) m.r = m.v / m.i;
-      else if (isNum(m.p) && isNum(m.i)) m.r = m.p / (m.i * m.i);
-      else if (isNum(m.p) && isNum(m.v)) m.r = (m.v * m.v) / m.p;
-    }
-    if (!isNum(m.v)) {
-      if (isNum(m.i) && isNum(m.r)) m.v = m.i * m.r;
-      else if (isNum(m.p) && isNum(m.i)) m.v = m.p / m.i;
-      else if (isNum(m.p) && isNum(m.r)) m.v = Math.sqrt(m.p * m.r);
-    }
-    if (!isNum(m.i)) {
-      if (isNum(m.v) && isNum(m.r)) m.i = m.v / m.r;
-      else if (isNum(m.p) && isNum(m.v)) m.i = m.p / m.v;
-      else if (isNum(m.p) && isNum(m.r)) m.i = Math.sqrt(m.p / m.r);
-    }
-    if (!isNum(m.p)) {
-      if (isNum(m.v) && isNum(m.i)) m.p = m.v * m.i;
-      else if (isNum(m.v) && isNum(m.r)) m.p = (m.v * m.v) / m.r;
-      else if (isNum(m.i) && isNum(m.r)) m.p = m.i * m.i * m.r;
+    const input = { ...m };
+    const basisPairs = [['v', 'i'], ['v', 'r'], ['i', 'r'], ['v', 'p'], ['i', 'p'], ['r', 'p']];
+    const basis = basisPairs.find(([a, b]) => provided[a] && provided[b]);
+    if (!basis) return { error: '输入的数据不足，无法求出所有量。' };
+    const used = new Set(basis);
+    if (basis[0] === 'v' && basis[1] === 'i') {
+      m.r = m.v / m.i;
+      m.p = m.v * m.i;
+    } else if (basis[0] === 'v' && basis[1] === 'r') {
+      m.i = m.v / m.r;
+      m.p = (m.v * m.v) / m.r;
+    } else if (basis[0] === 'i' && basis[1] === 'r') {
+      m.v = m.i * m.r;
+      m.p = m.i * m.i * m.r;
+    } else if (basis[0] === 'v' && basis[1] === 'p') {
+      m.i = m.p / m.v;
+      m.r = (m.v * m.v) / m.p;
+    } else if (basis[0] === 'i' && basis[1] === 'p') {
+      m.r = m.p / (m.i * m.i);
+      m.v = m.p / m.i;
+    } else {
+      m.i = Math.sqrt(m.p / m.r);
+      m.v = Math.sqrt(m.p * m.r);
     }
     if (keys.some((k) => !isNum(m[k]))) return { error: '输入的数据不足，无法求出所有量。' };
 
     let message = '';
+    let usedKeys;
+    let ignoredKeys;
     const off = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-15) > 0.01;
-    if (off(m.p, m.v * m.i) || off(m.r, m.v / m.i)) {
-      if (known.length >= 3) message = '提示：输入的已知量彼此不一致，结果按部分输入推算，请检查数据。';
+    const changed = known.filter((k) => !used.has(k) && off(m[k], input[k]));
+    if (known.length >= 3 && changed.length) {
+      message = '提示：输入的已知量彼此不一致，结果按部分输入推算，请检查数据。';
+      usedKeys = known.filter((k) => used.has(k));
+      ignoredKeys = known.filter((k) => !used.has(k));
     }
 
     const order = ['r', 'i', 'v', 'p'];
     const primaryKey = order.find((k) => !provided[k]);
+    const ignoredSet = new Set(ignoredKeys || []);
     const row = (k, label, value) => ({
       label,
       value,
-      hint: provided[k] ? '已知' : '计算值',
+      hint: provided[k] && !ignoredSet.has(k) ? '已知' : '计算值',
       primary: k === primaryKey,
     });
     return {
@@ -178,13 +188,14 @@ const ohmsLaw = {
         row('p', '功率 P', engineer(m.p, POWER_UNITS)),
       ],
       message,
+      ...(usedKeys ? { usedKeys, ignoredKeys } : {}),
     };
   },
   notes: `
     <p>欧姆定律描述电压、电流和电阻之间的关系；结合电功率公式，可以在已知任意两个量的情况下求出其余量。</p>
     <div class="formula">V = I · R　　P = V · I = I²·R = V² / R</div>
     <p>填写四个输入框中的任意两个（其余留空）即可。例如输入 12 V 和 1 kΩ，会得到 12 mA 与 144 mW。</p>
-    <p>该工具只处理正值；若三个以上的数值互相矛盾，会给出提示，但仍按其中一组输入计算。</p>
+    <p>该工具只处理正值；若三个以上的数值互相矛盾，会给出提示，但仍按其中一组输入计算，参与本次计算的参数会高亮为绿色，未采用的参数会高亮为红色。</p>
   `,
 };
 
@@ -277,13 +288,19 @@ const filterTool = {
     }
     const use = (x) => isNum(x) && x > 0;
     const warn = [];
+    let usedKeys = [];
+    let ignoredKeys = [];
     let solved = '';
     let effectiveF = f;
 
     if (circuit === 'RC') {
       if (use(R) && use(C)) {
         const fc = 1 / (2 * Math.PI * R * C);
-        if (use(f) && Math.abs(f - fc) / fc > 0.01) warn.push('输入的截止频率与 R、C 计算值不一致，已按元件参数计算。');
+        if (use(f) && Math.abs(f - fc) / fc > 0.01) {
+          warn.push('输入的截止频率与 R、C 计算值不一致，已按元件参数计算。');
+          usedKeys = ['r', 'c'];
+          ignoredKeys = ['f'];
+        }
         f = fc; solved = 'f';
       } else if (use(R) && use(f)) { C = 1 / (2 * Math.PI * f * R); solved = 'C'; }
       else if (use(C) && use(f)) { R = 1 / (2 * Math.PI * f * C); solved = 'R'; }
@@ -291,7 +308,11 @@ const filterTool = {
     } else if (circuit === 'RL') {
       if (use(R) && use(L)) {
         const fc = R / (2 * Math.PI * L);
-        if (use(f) && Math.abs(f - fc) / fc > 0.01) warn.push('输入的截止频率与 R、L 计算值不一致，已按元件参数计算。');
+        if (use(f) && Math.abs(f - fc) / fc > 0.01) {
+          warn.push('输入的截止频率与 R、L 计算值不一致，已按元件参数计算。');
+          usedKeys = ['r', 'l'];
+          ignoredKeys = ['f'];
+        }
         f = fc; solved = 'f';
       } else if (use(R) && use(f)) { L = R / (2 * Math.PI * f); solved = 'L'; }
       else if (use(L) && use(f)) { R = 2 * Math.PI * f * L; solved = 'R'; }
@@ -299,7 +320,11 @@ const filterTool = {
     } else {
       if (use(L) && use(C)) {
         const fc = 1 / (2 * Math.PI * Math.sqrt(L * C));
-        if (use(f) && Math.abs(f - fc) / fc > 0.01) warn.push('输入的截止频率与 L、C 计算值不一致，已按元件参数计算。');
+        if (use(f) && Math.abs(f - fc) / fc > 0.01) {
+          warn.push('输入的截止频率与 L、C 计算值不一致，已按元件参数计算。');
+          usedKeys = ['l', 'c'];
+          ignoredKeys = ['f'];
+        }
         f = fc; solved = 'f';
       } else if (use(L) && use(f)) { C = 1 / (Math.pow(2 * Math.PI * f, 2) * L); solved = 'C'; }
       else if (use(C) && use(f)) { L = 1 / (Math.pow(2 * Math.PI * f, 2) * C); solved = 'L'; }
@@ -321,7 +346,7 @@ const filterTool = {
     if (circuit === 'RL') results.push({ label: '时间常数 τ = L/R', value: engineer(L / R, TIME_UNITS) });
     results.push({ label: '通带', value: pass === 'low' ? '低于 f_c 的频率' : '高于 f_c 的频率' });
     if (isNum(v.f) && solved !== 'f') results.push({ label: '目标截止频率', value: engineer(v.f, FREQ_UNITS), hint: '用于反算元件' });
-    return { results, message: warn.join(' ') };
+    return { results, message: warn.join(' '), ...(usedKeys.length ? { usedKeys, ignoredKeys } : {}) };
   },
   notes: `
     <p>一阶无源滤波器的截止频率（幅度下降 3 dB，约为原来的 70.7%）由元件值决定：</p>

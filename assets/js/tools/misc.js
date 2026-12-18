@@ -58,10 +58,16 @@ const wavelengthTool = {
     if (!isNum(f) && !isNum(lambda)) return { message: '请输入频率或波长（填其中一个即可）。' };
     if ((isNum(f) && f <= 0) || (isNum(lambda) && lambda <= 0)) return { error: '频率和波长必须大于 0。' };
     let message = '';
+    let usedKeys;
+    let ignoredKeys;
     let primaryLabel = '';
     if (isNum(f)) {
       const lam = C_LIGHT / f;
-      if (isNum(lambda) && Math.abs(lambda - lam) / lam > 0.01) message = '输入的频率与波长不一致，已按频率计算。';
+      if (isNum(lambda) && Math.abs(lambda - lam) / lam > 0.01) {
+        message = '输入的频率与波长不一致，已按频率计算。';
+        usedKeys = ['f'];
+        ignoredKeys = ['lambda'];
+      }
       lambda = lam; primaryLabel = 'freq';
     } else {
       f = C_LIGHT / lambda; primaryLabel = 'lambda';
@@ -75,6 +81,7 @@ const wavelengthTool = {
         { label: '周期 T = 1/f', value: engineer(1 / f, TIME_UNITS) },
       ],
       message,
+      ...(usedKeys ? { usedKeys, ignoredKeys } : {}),
     };
   },
   notes: `

@@ -112,6 +112,18 @@ test('Ohm\'s law: solve missing quantities and flag conflicts', () => {
 
   const conflict = run(tool, { v: 12, i: 2, r: 5, p: NaN });
   assert.match(conflict.message, /不一致/);
+  assert.deepEqual(conflict.usedKeys, ['v', 'i']);
+  assert.deepEqual(conflict.ignoredKeys, ['r']);
+
+  const conflictP = run(tool, { v: 12, i: 2, r: NaN, p: 100 });
+  assert.match(conflictP.message, /不一致/);
+  assert.deepEqual(conflictP.usedKeys, ['v', 'i']);
+  assert.deepEqual(conflictP.ignoredKeys, ['p']);
+
+  const conflictAll = run(tool, { v: 12, i: 2, r: 5, p: 100 });
+  assert.deepEqual(conflictAll.usedKeys, ['v', 'i']);
+  assert.deepEqual(conflictAll.ignoredKeys, ['r', 'p']);
+  assert.equal(res.usedKeys, undefined);
 });
 
 test('voltage divider: open circuit, load, efficiency', () => {
@@ -148,6 +160,12 @@ test('filters: RC / RL / LC forward and reverse', () => {
   const lc = run(tool, { circuit: 'LC', l: 1e-3, c: 1e-7, f: NaN });
   assert.equal(result(lc, '截止频率').value, engineer(1 / (2 * Math.PI * Math.sqrt(1e-10)), FREQ_UNITS));
   assert.equal(result(lc, '特征阻抗').value, engineer(Math.sqrt(1e-3 / 1e-7), OHM_UNITS));
+
+  const conflict = run(tool, { f: 1000 });
+  assert.match(conflict.message, /不一致/);
+  assert.deepEqual(conflict.usedKeys, ['r', 'c']);
+  assert.deepEqual(conflict.ignoredKeys, ['f']);
+  assert.equal(rc.usedKeys, undefined);
 });
 
 test('555 timer: monostable and astable', () => {
@@ -325,6 +343,11 @@ test('frequency / wavelength and ITU band', () => {
   assert.equal(result(res, 'ITU 频段').value, 'VHF 甚高频');
   const reverse = run(tool, { f: NaN, lambda: 1 });
   assert.equal(result(reverse, '频率 f').value, engineer(299792458, FREQ_UNITS));
+
+  const conflict = run(tool, { lambda: 5 });
+  assert.match(conflict.message, /不一致/);
+  assert.deepEqual(conflict.usedKeys, ['f']);
+  assert.deepEqual(conflict.ignoredKeys, ['lambda']);
 });
 
 test('decimal / fraction conversion both directions', () => {

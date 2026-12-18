@@ -338,6 +338,7 @@ function initCalculator(tool, inputRoot, resultRoot) {
   const fieldMap = new Map(tool.fields.map((f) => [f.key, f]));
   const wrappers = new Map();
   const controls = new Map();
+  const fieldLabels = Object.fromEntries(tool.fields.map((f) => [f.key, f.label]));
 
   function initFieldState(field) {
     if (field.type === 'unitNumber') {
@@ -410,6 +411,20 @@ function initCalculator(tool, inputRoot, resultRoot) {
     refresh();
   }
 
+  function applyFieldStates(result) {
+    const used = new Set(Array.isArray(result?.usedKeys) ? result.usedKeys : []);
+    const ignored = new Set(Array.isArray(result?.ignoredKeys) ? result.ignoredKeys : []);
+    for (const [key, wrap] of wrappers) {
+      const isUsed = used.has(key);
+      const isIgnored = ignored.has(key) && !isUsed;
+      wrap.classList.toggle('is-used', isUsed);
+      wrap.classList.toggle('is-ignored', isIgnored);
+      if (isUsed) wrap.title = '该参数参与了本次计算';
+      else if (isIgnored) wrap.title = '该参数与本次计算所用参数不一致，未参与计算';
+      else wrap.removeAttribute('title');
+    }
+  }
+
   function refresh() {
     const values = readValues();
     for (const field of tool.fields) {
@@ -428,7 +443,10 @@ function initCalculator(tool, inputRoot, resultRoot) {
       console.error('[calc] compute failed for', tool.id, err);
       result = { error: '计算出错，请检查输入数值。' };
     }
-    renderCalcResult(resultRoot, result || { message: '请输入参数。' }, { toolId: tool.id, onUnitChange: refresh });
+    renderCalcResult(resultRoot, result || { message: '请输入参数。' }, {
+      toolId: tool.id, fieldLabels, onUnitChange: refresh,
+    });
+    applyFieldStates(result);
   }
 
   function buildField(field) {
@@ -653,6 +671,24 @@ function renderCalcResult(root, data, options = {}) {
     return;
   }
   if (data.message) root.append(h('div', 'result-note', data.message));
+
+  const usedKeys = Array.isArray(data.usedKeys) ? data.usedKeys : [];
+  const ignoredKeys = Array.isArray(data.ignoredKeys) ? data.ignoredKeys : [];
+  if (usedKeys.length || ignoredKeys.length) {
+    const usage = h('div', 'result-usage');
+    const addGroup = (caption, keys, className) => {
+      if (!keys.length) return;
+      const group = h('span', 'usage-group');
+      group.append(h('span', 'usage-caption', caption));
+      for (const key of keys) {
+        group.append(h('span', `usage-chip ${className}`, options.fieldLabels?.[key] ?? key));
+      }
+      usage.append(group);
+    };
+    addGroup('已使用：', usedKeys, 'is-used');
+    addGroup('未使用：', ignoredKeys, 'is-ignored');
+    root.append(usage);
+  }
 
   const others = results.filter((r) => r !== primary);
   const primaryEl = h('div', 'result-primary');
