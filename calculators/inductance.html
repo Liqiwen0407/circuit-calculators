@@ -19,10 +19,7 @@
   <div class="container header-inner">
     <a class="brand" href="../index.html" aria-label="电路计算器 首页">
       <span class="brand-mark" aria-hidden="true">Ω</span>
-      <span class="brand-text">
-        <span class="brand-name">电路计算器</span>
-        <span class="brand-tag">电子计算工具箱</span>
-      </span>
+      <span class="brand-name">电路计算器</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="../index.html">全部工具</a>
@@ -30,7 +27,7 @@
       <a href="../index.html?cat=conversion">单位换算</a>
       <a href="../index.html?cat=identification">器件识别</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
     </button>
@@ -47,21 +44,12 @@
 
   <header class="tool-head">
     <div class="tool-head-icon" style="--hue:178" aria-hidden="true">µH</div>
-    <div class="tool-head-text">
-      <h1>电感换算</h1>
-      <p>亨、毫亨、微亨、纳亨、皮亨之间的电感单位换算。</p>
-      <div class="tool-head-meta">
-        <span class="tag">单位换算</span>
-        <span class="tag tag-ghost">实时换算</span>
-        <span class="tag tag-ghost">纯前端</span>
-      </div>
-    </div>
+    <h1>电感换算</h1>
   </header>
 
   <div class="tool-layout">
     <div class="tool-main">
       <section class="panel input-panel" aria-label="输入">
-        <h2 class="panel-title">输入数值</h2>
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
       </section>
@@ -78,9 +66,7 @@
     </div>
     <aside class="tool-aside">
       <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite">
-          <div class="result-empty">启用 JavaScript 后显示实时结果。</div>
-        </div>
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -89,21 +75,18 @@
           <a href="capacitance.html">
             <span class="related-icon" style="--hue:168" aria-hidden="true">µF</span>
             <span class="related-title">电容换算</span>
-            <span class="related-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a href="frequency-wavelength.html">
             <span class="related-icon" style="--hue:188" aria-hidden="true">λ</span>
             <span class="related-title">频率波长换算</span>
-            <span class="related-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a href="dbm-watts.html">
             <span class="related-icon" style="--hue:286" aria-hidden="true">dBm</span>
             <span class="related-title">dBm 和瓦特转换</span>
-            <span class="related-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         </ul>
@@ -113,12 +96,7 @@
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-brand">
-      <span class="brand-mark brand-mark--sm" aria-hidden="true">Ω</span>
-      <span>电路计算器</span>
-    </div>
-    <p class="footer-copy">独立实现的纯前端工具集：33 个电子计算与单位换算工具都在浏览器本地运行，输入的数据不会离开你的设备。</p>
-    <p class="footer-meta">© 2026 电路计算器 · 无需登录 · 无追踪</p>
+    <span>© 2026 电路计算器</span>
   </div>
 </footer>
 <script src="../assets/js/bundle.js"></script>

@@ -48,10 +48,7 @@ function header(prefix) {
   <div class="container header-inner">
     <a class="brand" href="${prefix}index.html" aria-label="${SITE_NAME} 首页">
       <span class="brand-mark" aria-hidden="true">Ω</span>
-      <span class="brand-text">
-        <span class="brand-name">${SITE_NAME}</span>
-        <span class="brand-tag">电子计算工具箱</span>
-      </span>
+      <span class="brand-name">${SITE_NAME}</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="${prefix}index.html">全部工具</a>
@@ -59,7 +56,7 @@ function header(prefix) {
       <a href="${prefix}index.html?cat=conversion">单位换算</a>
       <a href="${prefix}index.html?cat=identification">器件识别</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题">
       ${SUN_ICON}
       ${MOON_ICON}
     </button>
@@ -67,15 +64,10 @@ function header(prefix) {
 </header>`;
 }
 
-function footer(prefix) {
+function footer() {
   return `<footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-brand">
-      <span class="brand-mark brand-mark--sm" aria-hidden="true">Ω</span>
-      <span>${SITE_NAME}</span>
-    </div>
-    <p class="footer-copy">独立实现的纯前端工具集：33 个电子计算与单位换算工具都在浏览器本地运行，输入的数据不会离开你的设备。</p>
-    <p class="footer-meta">© ${YEAR} ${SITE_NAME} · 无需登录 · 无追踪</p>
+    <span>© ${YEAR} ${SITE_NAME}</span>
   </div>
 </footer>`;
 }
@@ -84,14 +76,7 @@ function card(tool, index) {
   const search = [tool.title, tool.summary, ...(tool.keywords || []), tool.categoryLabel, tool.id].join(' ').toLowerCase();
   return `      <a class="tool-card" href="${tool.href}" data-cat="${tool.category}" data-featured="${tool.featured ? '1' : '0'}" data-search="${esc(search)}" style="--hue:${tool.hue};--i:${index}">
         <span class="tool-icon" aria-hidden="true">${esc(tool.badge)}</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">${esc(tool.title)}</span>
-          <span class="tool-card-desc">${esc(tool.summary)}</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">${esc(tool.categoryLabel)}</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">${esc(tool.title)}</span>
       </a>`;
 }
 
@@ -111,56 +96,36 @@ function chips() {
 function homePage() {
   const title = `${SITE_NAME} · 33 个电子计算与单位换算工具`;
   const description =
-    '免费、纯前端的电子计算工具箱：欧姆定律、分压、色环电阻、SMD 代码、滤波器、555 定时器、PCB 走线与阻抗、单位换算等 33 个实时计算器，输入即得结果。';
+    '33 个电子计算与单位换算工具：欧姆定律、分压、色环电阻、SMD 代码、滤波器、555 定时器、PCB 走线与阻抗、单位换算等。';
   return `${head({ title, description, prefix: '' })}
 <body data-page="home">
 ${header('')}
 <main id="main">
-  <section class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>33 个工具 · 3 个分类 · 实时计算</span>
-        <h1>电路计算，<br><span class="grad">一眼看懂。</span></h1>
-        <p class="hero-copy">从欧姆定律、电阻分压到色环识别、PCB 走线与单位换算，把工程师常用的计算集中在一个页面。输入即得结果，无需安装，也无需登录。</p>
-        <div class="search-box">
-          ${SEARCH_ICON}
-          <input type="search" id="search" placeholder="搜索分压、色环、滤波器…" aria-label="搜索工具" autocomplete="off" spellcheck="false">
-          <kbd>/</kbd>
-        </div>
-        <p class="hero-meta">
-          <span>纯前端运行</span>
-          <span>数据不出浏览器</span>
-          <span>支持深色模式</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
   <section class="catalog" id="catalog" aria-labelledby="catalog-title">
     <div class="container">
       <div class="catalog-head">
-        <div>
-          <h2 id="catalog-title">全部工具</h2>
-          <p class="catalog-sub">选择分类或直接搜索，点击卡片开始计算。</p>
+        <h1 id="catalog-title">全部工具</h1>
+        <div class="search-box">
+          ${SEARCH_ICON}
+          <input type="search" id="search" aria-label="搜索工具" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
         </div>
-        <span class="catalog-count" id="result-count" aria-live="polite">${counts.all} 个工具</span>
       </div>
       <div class="chips" role="group" aria-label="按分类筛选">
 ${chips()}
       </div>
+      <span class="sr-only" id="result-count" aria-live="polite">${counts.all} 个工具</span>
       <div class="tool-grid" id="tool-grid">
 ${calculators.map(card).join('\n')}
       </div>
       <div class="empty-state" id="empty-state" hidden>
         ${EMPTY_ICON}
         <h3>没有找到匹配的工具</h3>
-        <p>换一个关键词，或者清除筛选后再看看。</p>
         <button class="btn" id="empty-reset" type="button">清除筛选</button>
       </div>
     </div>
   </section>
 </main>
-${footer('')}
+${footer()}
 <script src="assets/js/bundle.js"></script>
 </body>
 </html>
@@ -182,7 +147,6 @@ function toolPage(tool) {
           <a href="${r.id}.html">
             <span class="related-icon" style="--hue:${r.hue}" aria-hidden="true">${esc(r.badge)}</span>
             <span class="related-title">${esc(r.title)}</span>
-            <span class="related-arrow" aria-hidden="true">→</span>
           </a>
         </li>`
     )
@@ -201,21 +165,12 @@ ${header(prefix)}
 
   <header class="tool-head">
     <div class="tool-head-icon" style="--hue:${tool.hue}" aria-hidden="true">${esc(tool.badge)}</div>
-    <div class="tool-head-text">
-      <h1>${esc(tool.title)}</h1>
-      <p>${esc(tool.summary)}</p>
-      <div class="tool-head-meta">
-        <span class="tag">${esc(tool.categoryLabel)}</span>
-        <span class="tag tag-ghost">${tool.kind === 'convert' ? '实时换算' : '实时计算'}</span>
-        <span class="tag tag-ghost">纯前端</span>
-      </div>
-    </div>
+    <h1>${esc(tool.title)}</h1>
   </header>
 
   <div class="tool-layout">
     <div class="tool-main">
       <section class="panel input-panel" aria-label="输入">
-        <h2 class="panel-title">${tool.kind === 'convert' ? '输入数值' : '输入参数'}</h2>
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
       </section>
@@ -228,9 +183,7 @@ ${header(prefix)}
     </div>
     <aside class="tool-aside">
       <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite">
-          <div class="result-empty">启用 JavaScript 后显示实时结果。</div>
-        </div>
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -241,7 +194,7 @@ ${related}
     </aside>
   </div>
 </main>
-${footer(prefix)}
+${footer()}
 <script src="${prefix}assets/js/bundle.js"></script>
 </body>
 </html>

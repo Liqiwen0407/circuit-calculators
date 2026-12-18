@@ -151,7 +151,7 @@ export const convertTools = [
     defaultValue: 1,
     defaultUnit: 'L',
     notes: `
-      <p>美制与英制单位同名但数值不同，切换时请留意单位标签。以升为基准：</p>
+      <p>美制与英制单位同名但数值不同。以升为基准：</p>
       <div class="formula">1 美制加仑 = 3.78541 L<br>1 英制加仑 = 4.54609 L<br>1 m³ = 1000 L</div>
     `,
   },

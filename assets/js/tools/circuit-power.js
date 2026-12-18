@@ -64,14 +64,14 @@ const capacitorDischarge = {
     const totalEnergy = 0.5 * c * v0 * v0;
     const results = v.mode === 'time'
       ? [
-          { label: '达到安全电压所需时间', value: engineer(t, TIME_UNITS), primary: true, hint: `t = R·C·ln(${fmt(v0, 4)} / ${fmt(vt, 4)})` },
+          { label: '达到安全电压所需时间', value: engineer(t, TIME_UNITS), primary: true },
           { label: '放电电阻', value: engineer(R, OHM_UNITS) },
           { label: '时间常数 τ = RC', value: engineer(tau, TIME_UNITS) },
-          { label: '电阻上的初始功率', value: engineer(initialPower, POWER_UNITS), hint: 'P = V₀² / R，随电压下降迅速减小' },
+          { label: '电阻上的初始功率', value: engineer(initialPower, POWER_UNITS) },
           { label: '电压降到零释放的总能量', value: engineer(totalEnergy, [{ factor: 1e-3, label: 'mJ' }, { factor: 1, label: 'J' }]) },
         ]
       : [
-          { label: '所需的放电电阻', value: engineer(R, OHM_UNITS), primary: true, hint: `R = t / (C·ln(${fmt(v0, 4)} / ${fmt(vt, 4)}))` },
+          { label: '所需的放电电阻', value: engineer(R, OHM_UNITS), primary: true },
           { label: '达到安全电压所需时间', value: engineer(t, TIME_UNITS) },
           { label: '时间常数 τ = RC', value: engineer(tau, TIME_UNITS) },
           { label: '电阻上的初始功率', value: engineer(initialPower, POWER_UNITS) },
@@ -120,14 +120,13 @@ const currentDivider = {
     });
     return {
       results: [
-        { label: '等效并联电阻 R总', value: engineer(totalR, OHM_UNITS), primary: true, hint: '1/R总 = Σ(1/Rᵢ)' },
+        { label: '等效并联电阻 R总', value: engineer(totalR, OHM_UNITS), primary: true },
         { label: '电流源两端电压', value: engineer(voltage, VOLT_UNITS) },
         { label: '电流源总电流', value: engineer(v.current, AMP_UNITS) },
       ],
       table: {
         head: ['支路', '电阻', '支路电流', '分流比'],
         rows,
-        caption: '各支路电流（Iᵢ = V / Rᵢ，V 为并联节点电压）',
       },
     };
   },
@@ -168,7 +167,7 @@ const pcbTraceWidth = {
     { key: 'thickness', label: '铜厚', type: 'unitNumber', units: PCB_THICK_UNITS, default: 1, defaultUnit: 'oz' },
     { key: 'rise', label: '允许温升', type: 'number', unit: '°C', default: 10, min: 0, step: 'any' },
     { key: 'ambient', label: '环境温度', type: 'number', unit: '°C', default: 25, step: 'any' },
-    { key: 'length', label: '走线长度（可选）', type: 'unitNumber', units: PCB_CM_LEN, default: 10, defaultUnit: 'mm', placeholder: '用于计算电阻、压降与损耗' },
+    { key: 'length', label: '走线长度（可选）', type: 'unitNumber', units: PCB_CM_LEN, default: 10, defaultUnit: 'mm' },
   ],
   compute(v) {
     const { current, thickness, rise } = v;
@@ -205,15 +204,14 @@ const pcbTraceWidth = {
     }
     return {
       results: [
-        { label: '外层所需走线宽度', value: `${fmt(toMm(widthExtCm), 4)} mm`, primary: true, hint: `外层 k = 0.048，温升 ΔT = ${fmt(rise, 4)} °C` },
-        { label: '内层所需走线宽度', value: `${fmt(toMm(widthIntCm), 4)} mm`, hint: '内层散热更差，所需宽度更大' },
-        { label: '导体温度', value: `${fmt(temp, 4)} °C`, hint: '环境温度 + 温升' },
-        { label: '铜厚', value: `${fmt(thickness * 10, 4)} mm`, hint: `截面积 ${fmt(areaExt * 100, 4)} mm²（外层）` },
+        { label: '外层所需走线宽度', value: `${fmt(toMm(widthExtCm), 4)} mm`, primary: true },
+        { label: '内层所需走线宽度', value: `${fmt(toMm(widthIntCm), 4)} mm` },
+        { label: '导体温度', value: `${fmt(temp, 4)} °C` },
+        { label: '铜厚', value: `${fmt(thickness * 10, 4)} mm` },
       ],
       table: {
         head: ['参数', '外层', '内层'],
         rows,
-        caption: '按 IPC-2221 曲线拟合公式计算；结果仅为初始估算',
       },
     };
   },
@@ -257,8 +255,8 @@ const reactanceTool = {
       const Xc = 1 / (omega * v.c);
       return {
         results: [
-          { label: '容抗 |Xc|', value: engineer(Xc, OHM_UNITS), primary: true, hint: 'Xc = 1 / (2πfC)' },
-          { label: '容性导纳 |Bc|', value: engineer(1 / Xc, S_UNITS), hint: 'Bc = 2πfC' },
+          { label: '容抗 |Xc|', value: engineer(Xc, OHM_UNITS), primary: true },
+          { label: '容性导纳 |Bc|', value: engineer(1 / Xc, S_UNITS) },
           { label: '角频率 ω', value: `${fmt(omega, 5)} rad/s` },
         ],
       };
@@ -268,8 +266,8 @@ const reactanceTool = {
     const XL = omega * v.l;
     return {
       results: [
-        { label: '感抗 |XL|', value: engineer(XL, OHM_UNITS), primary: true, hint: 'XL = 2πfL' },
-        { label: '感性导纳 |BL|', value: engineer(1 / XL, S_UNITS), hint: 'BL = 1 / (2πfL)' },
+        { label: '感抗 |XL|', value: engineer(XL, OHM_UNITS), primary: true },
+        { label: '感性导纳 |BL|', value: engineer(1 / XL, S_UNITS) },
         { label: '角频率 ω', value: `${fmt(omega, 5)} rad/s` },
       ],
     };
@@ -313,8 +311,8 @@ const capacitorNetwork = {
     return {
       results: [
         { label: total === series ? '串联总电容' : '并联总电容', value: engineer(total, CAP_UNITS), primary: true },
-        { label: '串联总电容', value: engineer(series, CAP_UNITS), hint: '1/C = 1/C₁ + 1/C₂ + …' },
-        { label: '并联总电容', value: engineer(parallel, CAP_UNITS), hint: 'C = C₁ + C₂ + …' },
+        { label: '串联总电容', value: engineer(series, CAP_UNITS) },
+        { label: '并联总电容', value: engineer(parallel, CAP_UNITS) },
         { label: '电容数量', value: String(list.length), unit: '个' },
       ],
     };
@@ -381,14 +379,14 @@ const threePhase = {
     const results = [];
     const primaryP = isNum(P) && !providedP;
     const primaryS = !primaryP && isNum(S) && !isNum(v.s);
-    const push = (label, value, hint, primary = false) => results.push({ label, value, hint, primary });
-    if (isNum(P)) push('有功功率 P', engineer(P, POWER_UNITS), providedP ? '已知' : '已由其余量求出', primaryP);
-    if (isNum(S)) push('视在功率 S', engineer(S, VA_UNITS), isNum(v.s) ? '已知' : '已由其余量求出', primaryS);
-    if (isNum(Q)) push('无功功率 Q', engineer(Q, VAR_UNITS), isNum(v.q) ? '已知' : '已由其余量求出');
-    if (isNum(Vph)) push('相电压 V_ph', engineer(Vph, VOLT_UNITS), star ? 'Y 接：V_ph = V_line / √3' : 'Δ 接：V_ph = V_line');
-    if (isNum(Iph)) push('相电流 I_ph', engineer(Iph, AMP_UNITS), star ? 'Y 接：I_ph = I_line' : 'Δ 接：I_ph = I_line / √3');
-    if (isNum(pf)) push('功率因数 cosφ', fmt(pf, 5), 'cosφ = P / S');
-    if (isNum(angle)) push('相位角', `${fmt(angle, 5)}°`, 'φ = arccos(P / S)');
+    const push = (label, value, primary = false) => results.push({ label, value, primary });
+    if (isNum(P)) push('有功功率 P', engineer(P, POWER_UNITS), primaryP);
+    if (isNum(S)) push('视在功率 S', engineer(S, VA_UNITS), primaryS);
+    if (isNum(Q)) push('无功功率 Q', engineer(Q, VAR_UNITS));
+    if (isNum(Vph)) push('相电压 V_ph', engineer(Vph, VOLT_UNITS));
+    if (isNum(Iph)) push('相电流 I_ph', engineer(Iph, AMP_UNITS));
+    if (isNum(pf)) push('功率因数 cosφ', fmt(pf, 5));
+    if (isNum(angle)) push('相位角', `${fmt(angle, 5)}°`);
     if (isNum(V)) push('线电压 V_line', engineer(V, VOLT_UNITS));
     if (isNum(I)) push('线电流 I_line', engineer(I, AMP_UNITS));
     if (!results.length) return { message: '请输入线电压与线电流，或视在功率与其中一项。' };
@@ -398,7 +396,7 @@ const threePhase = {
     <p>对称三相系统中，视在功率与线电压、线电流的关系为 <code>S = √3·V_line·I_line</code>。相电压、相电流与接法有关：</p>
     <div class="formula">星形 (Y)：V<sub>ph</sub> = V<sub>line</sub>/√3，I<sub>ph</sub> = I<sub>line</sub></div>
     <div class="formula">三角形 (Δ)：V<sub>ph</sub> = V<sub>line</sub>，I<sub>ph</sub> = I<sub>line</sub>/√3</div>
-    <p>有功、无功与视在功率构成功率三角形：<code>S² = P² + Q²</code>，功率因数 <code>cosφ = P/S</code>。本工具支持输入其中若干量并自动补全其余量。</p>
+    <p>有功、无功与视在功率构成功率三角形：<code>S² = P² + Q²</code>，功率因数 <code>cosφ = P/S</code>。</p>
   `,
 };
 
@@ -424,13 +422,13 @@ const timeConstant = {
     if (c <= 0 || r <= 0) return { error: '电容和电阻必须大于 0。' };
     const tau = r * c;
     const results = [
-      { label: '时间常数 τ = R·C', value: engineer(tau, TIME_UNITS), primary: true, hint: '电容电压达到最终值约 63.2% 所需的时间' },
-      { label: '5τ（约充电完成）', value: engineer(5 * tau, TIME_UNITS), hint: '此时电压约为最终值的 99.3%' },
+      { label: '时间常数 τ = R·C', value: engineer(tau, TIME_UNITS), primary: true },
+      { label: '5τ（约充电完成）', value: engineer(5 * tau, TIME_UNITS) },
     ];
     if (isNum(v.v)) {
       if (v.v < 0) return { error: '电压不能为负数。' };
       results.push({ label: '电容储能 ½CV²', value: engineer(0.5 * c * v.v * v.v, [{ factor: 1e-6, label: 'µJ' }, { factor: 1e-3, label: 'mJ' }, { factor: 1, label: 'J' }]) });
-      results.push({ label: 't = τ 时的电容电压', value: `${fmt(0.63212 * v.v, 5)} V`, hint: 'V(τ) ≈ 0.632 × V' });
+      results.push({ label: 't = τ 时的电容电压', value: `${fmt(0.63212 * v.v, 5)} V` });
     }
     return { results };
   },
@@ -521,8 +519,8 @@ const traceImpedance = {
     },
     { key: 't', label: '走线厚度 t', type: 'unitNumber', units: PCB_MM, default: 0.035, defaultUnit: 'mm' },
     { key: 'w', label: '走线宽度 w', type: 'unitNumber', units: PCB_MM, default: 0.25, defaultUnit: 'mm', visible: (v) => !(v.mode === 'w' && supportsWidth(v.type)) },
-    { key: 'h', label: '高度 h', type: 'unitNumber', units: PCB_MM, default: 0.2, defaultUnit: 'mm', hint: '微带线：介质厚度；带状线：到参考平面的距离；嵌入式：基底高度', visible: (v) => ['microstrip', 'embedded-microstrip', 'edge-microstrip', 'stripline', 'edge-stripline'].includes(v.type) },
-    { key: 'hp', label: '高度 hp', type: 'unitNumber', units: PCB_MM, default: 0.1, defaultUnit: 'mm', hint: '嵌入式微带线：走线距参考平面的高度；宽边耦合：距平面高度', visible: (v) => ['embedded-microstrip', 'broadside-stripline'].includes(v.type) },
+    { key: 'h', label: '高度 h', type: 'unitNumber', units: PCB_MM, default: 0.2, defaultUnit: 'mm', visible: (v) => ['microstrip', 'embedded-microstrip', 'edge-microstrip', 'stripline', 'edge-stripline'].includes(v.type) },
+    { key: 'hp', label: '高度 hp', type: 'unitNumber', units: PCB_MM, default: 0.1, defaultUnit: 'mm', visible: (v) => ['embedded-microstrip', 'broadside-stripline'].includes(v.type) },
     { key: 'ha', label: '走线上高度 ha', type: 'unitNumber', units: PCB_MM, default: 0.2, defaultUnit: 'mm', visible: (v) => v.type === 'asym-stripline' },
     { key: 'hb', label: '走线下高度 hb', type: 'unitNumber', units: PCB_MM, default: 0.4, defaultUnit: 'mm', visible: (v) => v.type === 'asym-stripline' },
     { key: 'ht', label: '走线间高度 ht', type: 'unitNumber', units: PCB_MM, default: 0.2, defaultUnit: 'mm', visible: (v) => v.type === 'broadside-stripline' },
@@ -587,7 +585,7 @@ const traceImpedance = {
     }
     const results = [];
     if (mode === 'w') {
-      results.push({ label: '所需走线宽度 w', value: `${fmt(widthResult, 4)} mm`, primary: true, hint: `按目标 ${coupled ? '差分阻抗 Zd' : '特性阻抗 Z0'} = ${fmt(ro, 4)} Ω 反算` });
+      results.push({ label: '所需走线宽度 w', value: `${fmt(widthResult, 4)} mm`, primary: true });
       results.push({ label: '实际特性阻抗 Z0', value: engineer(z0, OHM_UNITS) });
       if (coupled) results.push({ label: '实际差分阻抗 Zd', value: engineer(zd, OHM_UNITS) });
     } else {

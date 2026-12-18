@@ -27,6 +27,29 @@ test('pages load the classic bundle so file:// opening works', () => {
   assert.ok(!/^\s*(?:import|export)\s/m.test(bundle), 'bundle must remain a classic script');
 });
 
+test('simplified UI: no marketing chrome, inline hints, or secondary labels', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(home.includes('<h1 id="catalog-title">全部工具</h1>'));
+  assert.ok(!/class="(?:hero|hero-inner|hero-copy|hero-meta|eyebrow|brand-tag|tool-card-desc|tool-card-tag|tool-card-arrow)"/.test(home), 'home still renders marketing chrome');
+  assert.ok(!/placeholder=|<kbd>/.test(home), 'home still renders placeholder or keyboard hint');
+  assert.ok(!/一眼看懂|电子计算工具箱/.test(home), 'home still renders slogan copy');
+
+  for (const tool of calculators) {
+    const html = fs.readFileSync(path.join(ROOT, 'calculators', `${tool.id}.html`), 'utf8');
+    assert.ok(!/class="tag(?:-ghost)?"|class="tool-head-meta"|class="field-hint"|class="result-head-title"|class="result-usage"/.test(html), `${tool.id}: removed labels/hints still render`);
+    assert.ok(!/placeholder=/.test(html), `${tool.id}: placeholder attribute remains`);
+    assert.ok(!/>输入参数<|>实时结果</.test(html), `${tool.id}: panel labels remain`);
+    if (tool.kind === 'calc') {
+      for (const field of tool.fields) {
+        assert.equal('hint' in field, false, `${tool.id}/${field.key} still declares a field hint`);
+        assert.equal('placeholder' in field, false, `${tool.id}/${field.key} still declares a placeholder`);
+      }
+      const res = run(tool);
+      for (const row of res.results ?? []) assert.equal('hint' in row, false, `${tool.id}: result hint remains`);
+    }
+  }
+});
+
 test('registry integrity: 33 tools, unique ids, complete metadata', () => {
   assert.equal(TOOL_COUNT, 33);
   assert.equal(new Set(calculators.map((t) => t.id)).size, 33);

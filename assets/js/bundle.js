@@ -308,7 +308,7 @@ const convertTools = [
     defaultValue: 1,
     defaultUnit: 'L',
     notes: `
-      <p>美制与英制单位同名但数值不同，切换时请留意单位标签。以升为基准：</p>
+      <p>美制与英制单位同名但数值不同。以升为基准：</p>
       <div class="formula">1 美制加仑 = 3.78541 L<br>1 英制加仑 = 4.54609 L<br>1 m³ = 1000 L</div>
     `,
   },
@@ -535,8 +535,8 @@ const resistorNetwork = {
     return {
       results: [
         { label: total === series ? '串联总电阻' : '并联总电阻', value: engineer(total, OHM_UNITS), primary: true },
-        { label: '串联总电阻', value: engineer(series, OHM_UNITS), hint: 'R₁ + R₂ + …' },
-        { label: '并联等效电阻', value: engineer(parallel, OHM_UNITS), hint: '1/R = 1/R₁ + 1/R₂ + …' },
+        { label: '串联总电阻', value: engineer(series, OHM_UNITS) },
+        { label: '并联等效电阻', value: engineer(parallel, OHM_UNITS) },
         { label: '电阻数量', value: String(list.length), unit: '个' },
       ],
     };
@@ -561,10 +561,10 @@ const ohmsLaw = {
   keywords: ['欧姆定律', '电压', '电流', '电阻', '功率', 'V=IR', 'ohm', 'power'],
   kind: 'calc',
   fields: [
-    { key: 'v', label: '电压 V', type: 'unitNumber', units: V_UNITS, default: 12, defaultUnit: 'v', placeholder: '输入电压…' },
-    { key: 'i', label: '电流 I', type: 'unitNumber', units: I_UNITS, default: '', defaultUnit: 'a', placeholder: '输入电流…' },
-    { key: 'r', label: '电阻 R', type: 'unitNumber', units: R_UNITS, default: 1, defaultUnit: 'kohm', placeholder: '输入电阻…' },
-    { key: 'p', label: '功率 P', type: 'unitNumber', units: P_UNITS, default: '', defaultUnit: 'w', placeholder: '输入功率…' },
+    { key: 'v', label: '电压 V', type: 'unitNumber', units: V_UNITS, default: 12, defaultUnit: 'v' },
+    { key: 'i', label: '电流 I', type: 'unitNumber', units: I_UNITS, default: '', defaultUnit: 'a' },
+    { key: 'r', label: '电阻 R', type: 'unitNumber', units: R_UNITS, default: 1, defaultUnit: 'kohm' },
+    { key: 'p', label: '功率 P', type: 'unitNumber', units: P_UNITS, default: '', defaultUnit: 'w' },
   ],
   compute(v) {
     const m = { v: v.v, i: v.i, r: v.r, p: v.p };
@@ -607,18 +607,16 @@ const ohmsLaw = {
     const off = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-15) > 0.01;
     const changed = known.filter((k) => !used.has(k) && off(m[k], input[k]));
     if (known.length >= 3 && changed.length) {
-      message = '提示：输入的已知量彼此不一致，结果按部分输入推算，请检查数据。';
+      message = '输入的已知量不一致，部分输入未参与计算。';
       usedKeys = known.filter((k) => used.has(k));
       ignoredKeys = known.filter((k) => !used.has(k));
     }
 
     const order = ['r', 'i', 'v', 'p'];
     const primaryKey = order.find((k) => !provided[k]);
-    const ignoredSet = new Set(ignoredKeys || []);
     const row = (k, label, value) => ({
       label,
       value,
-      hint: provided[k] && !ignoredSet.has(k) ? '已知' : '计算值',
       primary: k === primaryKey,
     });
     return {
@@ -635,8 +633,6 @@ const ohmsLaw = {
   notes: `
     <p>欧姆定律描述电压、电流和电阻之间的关系；结合电功率公式，可以在已知任意两个量的情况下求出其余量。</p>
     <div class="formula">V = I · R　　P = V · I = I²·R = V² / R</div>
-    <p>填写四个输入框中的任意两个（其余留空）即可。例如输入 12 V 和 1 kΩ，会得到 12 mA 与 144 mW。</p>
-    <p>该工具只处理正值；若三个以上的数值互相矛盾，会给出提示，但仍按其中一组输入计算，参与本次计算的参数会高亮为绿色，未采用的参数会高亮为红色。</p>
   `,
 };
 
@@ -655,7 +651,7 @@ const voltageDivider = {
     { key: 'v1', label: '输入电压 V1', type: 'unitNumber', units: V_UNITS, default: 12, defaultUnit: 'v' },
     rField('r1', '电阻 R1', 1, 'kohm'),
     rField('r2', '电阻 R2', 1, 'kohm'),
-    rField('r3', '负载电阻 R3（可选）', '', 'kohm', { placeholder: '留空表示空载' }),
+    rField('r3', '负载电阻 R3（可选）', '', 'kohm', { }),
   ],
   compute(v) {
     const { v1, r1, r2, r3 } = v;
@@ -679,7 +675,7 @@ const voltageDivider = {
       { label: 'R1 功耗', value: engineer(pR1, POWER_UNITS) },
     ];
     if (loaded) {
-      results.push({ label: '空载输出电压', value: engineer(voutOpen, VOLT_UNITS), hint: '去掉负载时的输出' });
+      results.push({ label: '空载输出电压', value: engineer(voutOpen, VOLT_UNITS) });
       results.push({ label: '负载功率', value: engineer(pOut, POWER_UNITS) });
       results.push({ label: '效率 η', value: `${fmt((pOut / pTotal) * 100, 4)} %` });
     } else {
@@ -719,7 +715,7 @@ const filterTool = {
     rField('r', '电阻 R', 1, 'kohm'),
     { key: 'c', label: '电容 C', type: 'unitNumber', units: C_UNITS, default: 100, defaultUnit: 'nf', visible: (v) => v.circuit === 'RC' || v.circuit === 'LC' },
     { key: 'l', label: '电感 L', type: 'unitNumber', units: L_UNITS, default: 10, defaultUnit: 'mh', visible: (v) => v.circuit === 'RL' || v.circuit === 'LC' },
-    { key: 'f', label: '截止频率（可选）', type: 'unitNumber', units: FREQ_UNITS_F, default: '', defaultUnit: 'khz', placeholder: '留空则自动计算', hint: '填入目标频率可反算缺少的元件值' },
+    { key: 'f', label: '截止频率（可选）', type: 'unitNumber', units: FREQ_UNITS_F, default: '', defaultUnit: 'khz' },
   ],
   compute(v) {
     const { circuit, pass } = v;
@@ -773,7 +769,7 @@ const filterTool = {
     }
 
     const results = [
-      { label: '截止频率 f_c（-3 dB）', value: engineer(f, FREQ_UNITS), primary: true, hint: solved === 'f' ? '由元件参数计算' : '由输入的目标频率' },
+      { label: '截止频率 f_c（-3 dB）', value: engineer(f, FREQ_UNITS), primary: true },
       { label: '电阻 R', value: engineer(R, OHM_UNITS) },
     ];
     if (circuit === 'RC') results.push({ label: '电容 C', value: engineer(C, CAP_UNITS) });
@@ -786,13 +782,13 @@ const filterTool = {
     if (circuit === 'RC') results.push({ label: '时间常数 τ = RC', value: engineer(R * C, TIME_UNITS) });
     if (circuit === 'RL') results.push({ label: '时间常数 τ = L/R', value: engineer(L / R, TIME_UNITS) });
     results.push({ label: '通带', value: pass === 'low' ? '低于 f_c 的频率' : '高于 f_c 的频率' });
-    if (isNum(v.f) && solved !== 'f') results.push({ label: '目标截止频率', value: engineer(v.f, FREQ_UNITS), hint: '用于反算元件' });
+    if (isNum(v.f) && solved !== 'f') results.push({ label: '目标截止频率', value: engineer(v.f, FREQ_UNITS) });
     return { results, message: warn.join(' '), ...(usedKeys.length ? { usedKeys, ignoredKeys } : {}) };
   },
   notes: `
     <p>一阶无源滤波器的截止频率（幅度下降 3 dB，约为原来的 70.7%）由元件值决定：</p>
     <div class="formula">RC：f<sub>c</sub> = 1 / (2πRC)　　RL：f<sub>c</sub> = R / (2πL)　　LC：f<sub>c</sub> = 1 / (2π√(LC))</div>
-    <p>低通滤波器允许低于 f_c 的信号通过；高通滤波器允许高于 f_c 的信号通过。输入其中两个量，第三个量会自动求出。</p>
+    <p>低通滤波器允许低于 f_c 的信号通过；高通滤波器允许高于 f_c 的信号通过。</p>
     <p class="note-muted">这里的 LC 结果按理想无损元件、2 阶低通/高通拓扑估算；实际响应还要考虑元件寄生参数与负载效应。</p>
   `,
 };
@@ -825,9 +821,8 @@ const timer555 = {
       const t = 1.1 * r1 * c;
       return {
         results: [
-          { label: '输出脉冲宽度 T', value: engineer(t, TIME_UNITS), primary: true, hint: 'T = 1.1 × R1 × C1' },
+          { label: '输出脉冲宽度 T', value: engineer(t, TIME_UNITS), primary: true },
           { label: 'R1 × C1 时间常数', value: engineer(r1 * c, TIME_UNITS) },
-          { label: '说明', value: '触发后输出一个高电平脉冲' },
         ],
       };
     }
@@ -840,10 +835,10 @@ const timer555 = {
     const duty = (tHigh / period) * 100;
     return {
       results: [
-        { label: '输出频率 f', value: engineer(freq, FREQ_UNITS), primary: true, hint: 'f = 1.44 / ((R1 + 2R2) × C1)' },
+        { label: '输出频率 f', value: engineer(freq, FREQ_UNITS), primary: true },
         { label: '高电平时间', value: engineer(tHigh, TIME_UNITS) },
         { label: '低电平时间', value: engineer(tLow, TIME_UNITS) },
-        { label: '占空比', value: `${fmt(duty, 4)} %`, hint: '(R1 + R2) / (R1 + 2R2)' },
+        { label: '占空比', value: `${fmt(duty, 4)} %` },
         { label: '周期', value: engineer(period, TIME_UNITS) },
       ],
     };
@@ -889,33 +884,26 @@ const attenuatorTool = {
     if (Z <= 0) return { error: '阻抗必须大于 0 Ω。' };
     const K = Math.pow(10, A / 20);
     if (!Number.isFinite(K) || K === 1) return { error: '衰减量超出可计算范围。' };
-    let r1, r2, roles;
+    let r1, r2;
     if (v.type === 'pi') {
       r1 = Z * (K + 1) / (K - 1);
       r2 = Z * (K - 1 / K) / 2;
-      roles = ['并联分流电阻 R1（输入、输出各一只）', '串联电阻 R2'];
     } else if (v.type === 'bridged') {
       r1 = Z * (K - 1);
       r2 = Z / (K - 1);
-      roles = ['电阻 R1', '电阻 R2'];
     } else if (v.type === 'reflection') {
       r1 = Z * (K + 1) / (K - 1);
       r2 = Z * (K - 1) / (K + 1);
-      roles = ['电阻 R1（大于 Z₀ 的解）', '电阻 R2（小于 Z₀ 的解）'];
     } else {
       r1 = Z * (K - 1) / (K + 1);
       r2 = 2 * Z * K / (K * K - 1);
-      roles = ['串联电阻 R1（输入、输出各一只）', '并联电阻 R2'];
     }
     const results = [
-      { label: 'R1', value: engineer(r1, OHM_UNITS), primary: true, hint: roles[0] },
-      { label: 'R2', value: engineer(r2, OHM_UNITS), hint: roles[1] },
-      { label: '衰减量', value: `${fmt(A, 4)} dB`, hint: `K = ${fmt(K, 5)}（电压比）` },
+      { label: 'R1', value: engineer(r1, OHM_UNITS), primary: true },
+      { label: 'R2', value: engineer(r2, OHM_UNITS) },
+      { label: '衰减量', value: `${fmt(A, 4)} dB` },
       { label: '系统阻抗', value: engineer(Z, OHM_UNITS) },
     ];
-    if (v.type === 'reflection') {
-      results.push({ label: '说明', value: '两个解分别对应阻值高于/低于 Z₀，按实际选取' });
-    }
     return { results };
   },
   notes: `
@@ -956,11 +944,11 @@ const batteryLife = {
     const hours = cap / cur;
     return {
       results: [
-        { label: '预计电池续航时间', value: `${fmt(hours, 5)} 小时`, primary: true, hint: `${fmt(cap * 1000, 5)} mAh ÷ ${fmt(cur * 1000, 5)} mA` },
+        { label: '预计电池续航时间', value: `${fmt(hours, 5)} 小时`, primary: true },
         { label: '约合小时', value: `${fmt(hours, 5)} 小时` },
         { label: '约合天', value: `${fmt(hours / 24, 5)} 天` },
         { label: '约合年', value: `${fmt(hours / (24 * 365), 4)} 年` },
-        { label: '电池能量', value: engineer(cap * 3.7, [{ factor: 1, label: 'Wh' }, { factor: 1e3, label: 'kWh' }]) + '（按 3.7 V 估算）', hint: '仅作参考，实际取决于电池化学体系' },
+        { label: '电池能量', value: engineer(cap * 3.7, [{ factor: 1, label: 'Wh' }, { factor: 1e3, label: 'kWh' }]) + '（按 3.7 V 估算）' },
       ],
     };
   },
@@ -968,7 +956,7 @@ const batteryLife = {
     <p>续航时间由容量除以平均电流得到：</p>
     <div class="formula">t = 容量 (mAh) / 平均电流 (mA)</div>
     <p>换算关系：1 天 = 24 小时，1 周 = 168 小时，1 月按 30 天计，1 年按 365 天计。</p>
-    <p class="note-muted">实际续航还受电池自放电、温度、放电倍率、DC-DC 转换效率以及电流峰值影响。若电池数据以 Wh 给出，可先用 Wh ÷ 标称电压换算为 Ah。</p>
+    <p class="note-muted">实际续航还受电池自放电、温度、放电倍率、DC-DC 转换效率以及电流峰值影响。</p>
   `,
 };
 
@@ -1003,9 +991,9 @@ const ledResistor = {
     const actualI = drop / R24;
     return {
       results: [
-        { label: '所需串联电阻', value: engineer(R, OHM_UNITS), primary: true, hint: `R = (${fmt(vs, 4)} V − ${fmt(totalVf, 4)} V) ÷ ${fmt(v.if * 1000, 4)} mA` },
-        { label: '最接近的 E24 标准值', value: engineer(R24, OHM_UNITS), hint: '不小于计算值的最小 E24 电阻' },
-        { label: '电阻功耗', value: engineer(P, POWER_UNITS), hint: '建议选择额定功率为计算值 2–10 倍的电阻' },
+        { label: '所需串联电阻', value: engineer(R, OHM_UNITS), primary: true },
+        { label: '最接近的 E24 标准值', value: engineer(R24, OHM_UNITS) },
+        { label: '电阻功耗', value: engineer(P, POWER_UNITS) },
         { label: '使用标准值时的实际电流', value: engineer(actualI, AMP_UNITS) },
         { label: 'LED 总正向压降', value: `${fmt(totalVf, 4)} V` },
         { label: '电源余量', value: `${fmt(drop, 4)} V` },
@@ -1086,14 +1074,14 @@ const capacitorDischarge = {
     const totalEnergy = 0.5 * c * v0 * v0;
     const results = v.mode === 'time'
       ? [
-          { label: '达到安全电压所需时间', value: engineer(t, TIME_UNITS), primary: true, hint: `t = R·C·ln(${fmt(v0, 4)} / ${fmt(vt, 4)})` },
+          { label: '达到安全电压所需时间', value: engineer(t, TIME_UNITS), primary: true },
           { label: '放电电阻', value: engineer(R, OHM_UNITS) },
           { label: '时间常数 τ = RC', value: engineer(tau, TIME_UNITS) },
-          { label: '电阻上的初始功率', value: engineer(initialPower, POWER_UNITS), hint: 'P = V₀² / R，随电压下降迅速减小' },
+          { label: '电阻上的初始功率', value: engineer(initialPower, POWER_UNITS) },
           { label: '电压降到零释放的总能量', value: engineer(totalEnergy, [{ factor: 1e-3, label: 'mJ' }, { factor: 1, label: 'J' }]) },
         ]
       : [
-          { label: '所需的放电电阻', value: engineer(R, OHM_UNITS), primary: true, hint: `R = t / (C·ln(${fmt(v0, 4)} / ${fmt(vt, 4)}))` },
+          { label: '所需的放电电阻', value: engineer(R, OHM_UNITS), primary: true },
           { label: '达到安全电压所需时间', value: engineer(t, TIME_UNITS) },
           { label: '时间常数 τ = RC', value: engineer(tau, TIME_UNITS) },
           { label: '电阻上的初始功率', value: engineer(initialPower, POWER_UNITS) },
@@ -1142,14 +1130,13 @@ const currentDivider = {
     });
     return {
       results: [
-        { label: '等效并联电阻 R总', value: engineer(totalR, OHM_UNITS), primary: true, hint: '1/R总 = Σ(1/Rᵢ)' },
+        { label: '等效并联电阻 R总', value: engineer(totalR, OHM_UNITS), primary: true },
         { label: '电流源两端电压', value: engineer(voltage, VOLT_UNITS) },
         { label: '电流源总电流', value: engineer(v.current, AMP_UNITS) },
       ],
       table: {
         head: ['支路', '电阻', '支路电流', '分流比'],
         rows,
-        caption: '各支路电流（Iᵢ = V / Rᵢ，V 为并联节点电压）',
       },
     };
   },
@@ -1190,7 +1177,7 @@ const pcbTraceWidth = {
     { key: 'thickness', label: '铜厚', type: 'unitNumber', units: PCB_THICK_UNITS, default: 1, defaultUnit: 'oz' },
     { key: 'rise', label: '允许温升', type: 'number', unit: '°C', default: 10, min: 0, step: 'any' },
     { key: 'ambient', label: '环境温度', type: 'number', unit: '°C', default: 25, step: 'any' },
-    { key: 'length', label: '走线长度（可选）', type: 'unitNumber', units: PCB_CM_LEN, default: 10, defaultUnit: 'mm', placeholder: '用于计算电阻、压降与损耗' },
+    { key: 'length', label: '走线长度（可选）', type: 'unitNumber', units: PCB_CM_LEN, default: 10, defaultUnit: 'mm' },
   ],
   compute(v) {
     const { current, thickness, rise } = v;
@@ -1227,15 +1214,14 @@ const pcbTraceWidth = {
     }
     return {
       results: [
-        { label: '外层所需走线宽度', value: `${fmt(toMm(widthExtCm), 4)} mm`, primary: true, hint: `外层 k = 0.048，温升 ΔT = ${fmt(rise, 4)} °C` },
-        { label: '内层所需走线宽度', value: `${fmt(toMm(widthIntCm), 4)} mm`, hint: '内层散热更差，所需宽度更大' },
-        { label: '导体温度', value: `${fmt(temp, 4)} °C`, hint: '环境温度 + 温升' },
-        { label: '铜厚', value: `${fmt(thickness * 10, 4)} mm`, hint: `截面积 ${fmt(areaExt * 100, 4)} mm²（外层）` },
+        { label: '外层所需走线宽度', value: `${fmt(toMm(widthExtCm), 4)} mm`, primary: true },
+        { label: '内层所需走线宽度', value: `${fmt(toMm(widthIntCm), 4)} mm` },
+        { label: '导体温度', value: `${fmt(temp, 4)} °C` },
+        { label: '铜厚', value: `${fmt(thickness * 10, 4)} mm` },
       ],
       table: {
         head: ['参数', '外层', '内层'],
         rows,
-        caption: '按 IPC-2221 曲线拟合公式计算；结果仅为初始估算',
       },
     };
   },
@@ -1279,8 +1265,8 @@ const reactanceTool = {
       const Xc = 1 / (omega * v.c);
       return {
         results: [
-          { label: '容抗 |Xc|', value: engineer(Xc, OHM_UNITS), primary: true, hint: 'Xc = 1 / (2πfC)' },
-          { label: '容性导纳 |Bc|', value: engineer(1 / Xc, S_UNITS), hint: 'Bc = 2πfC' },
+          { label: '容抗 |Xc|', value: engineer(Xc, OHM_UNITS), primary: true },
+          { label: '容性导纳 |Bc|', value: engineer(1 / Xc, S_UNITS) },
           { label: '角频率 ω', value: `${fmt(omega, 5)} rad/s` },
         ],
       };
@@ -1290,8 +1276,8 @@ const reactanceTool = {
     const XL = omega * v.l;
     return {
       results: [
-        { label: '感抗 |XL|', value: engineer(XL, OHM_UNITS), primary: true, hint: 'XL = 2πfL' },
-        { label: '感性导纳 |BL|', value: engineer(1 / XL, S_UNITS), hint: 'BL = 1 / (2πfL)' },
+        { label: '感抗 |XL|', value: engineer(XL, OHM_UNITS), primary: true },
+        { label: '感性导纳 |BL|', value: engineer(1 / XL, S_UNITS) },
         { label: '角频率 ω', value: `${fmt(omega, 5)} rad/s` },
       ],
     };
@@ -1335,8 +1321,8 @@ const capacitorNetwork = {
     return {
       results: [
         { label: total === series ? '串联总电容' : '并联总电容', value: engineer(total, CAP_UNITS), primary: true },
-        { label: '串联总电容', value: engineer(series, CAP_UNITS), hint: '1/C = 1/C₁ + 1/C₂ + …' },
-        { label: '并联总电容', value: engineer(parallel, CAP_UNITS), hint: 'C = C₁ + C₂ + …' },
+        { label: '串联总电容', value: engineer(series, CAP_UNITS) },
+        { label: '并联总电容', value: engineer(parallel, CAP_UNITS) },
         { label: '电容数量', value: String(list.length), unit: '个' },
       ],
     };
@@ -1403,14 +1389,14 @@ const threePhase = {
     const results = [];
     const primaryP = isNum(P) && !providedP;
     const primaryS = !primaryP && isNum(S) && !isNum(v.s);
-    const push = (label, value, hint, primary = false) => results.push({ label, value, hint, primary });
-    if (isNum(P)) push('有功功率 P', engineer(P, POWER_UNITS), providedP ? '已知' : '已由其余量求出', primaryP);
-    if (isNum(S)) push('视在功率 S', engineer(S, VA_UNITS), isNum(v.s) ? '已知' : '已由其余量求出', primaryS);
-    if (isNum(Q)) push('无功功率 Q', engineer(Q, VAR_UNITS), isNum(v.q) ? '已知' : '已由其余量求出');
-    if (isNum(Vph)) push('相电压 V_ph', engineer(Vph, VOLT_UNITS), star ? 'Y 接：V_ph = V_line / √3' : 'Δ 接：V_ph = V_line');
-    if (isNum(Iph)) push('相电流 I_ph', engineer(Iph, AMP_UNITS), star ? 'Y 接：I_ph = I_line' : 'Δ 接：I_ph = I_line / √3');
-    if (isNum(pf)) push('功率因数 cosφ', fmt(pf, 5), 'cosφ = P / S');
-    if (isNum(angle)) push('相位角', `${fmt(angle, 5)}°`, 'φ = arccos(P / S)');
+    const push = (label, value, primary = false) => results.push({ label, value, primary });
+    if (isNum(P)) push('有功功率 P', engineer(P, POWER_UNITS), primaryP);
+    if (isNum(S)) push('视在功率 S', engineer(S, VA_UNITS), primaryS);
+    if (isNum(Q)) push('无功功率 Q', engineer(Q, VAR_UNITS));
+    if (isNum(Vph)) push('相电压 V_ph', engineer(Vph, VOLT_UNITS));
+    if (isNum(Iph)) push('相电流 I_ph', engineer(Iph, AMP_UNITS));
+    if (isNum(pf)) push('功率因数 cosφ', fmt(pf, 5));
+    if (isNum(angle)) push('相位角', `${fmt(angle, 5)}°`);
     if (isNum(V)) push('线电压 V_line', engineer(V, VOLT_UNITS));
     if (isNum(I)) push('线电流 I_line', engineer(I, AMP_UNITS));
     if (!results.length) return { message: '请输入线电压与线电流，或视在功率与其中一项。' };
@@ -1420,7 +1406,7 @@ const threePhase = {
     <p>对称三相系统中，视在功率与线电压、线电流的关系为 <code>S = √3·V_line·I_line</code>。相电压、相电流与接法有关：</p>
     <div class="formula">星形 (Y)：V<sub>ph</sub> = V<sub>line</sub>/√3，I<sub>ph</sub> = I<sub>line</sub></div>
     <div class="formula">三角形 (Δ)：V<sub>ph</sub> = V<sub>line</sub>，I<sub>ph</sub> = I<sub>line</sub>/√3</div>
-    <p>有功、无功与视在功率构成功率三角形：<code>S² = P² + Q²</code>，功率因数 <code>cosφ = P/S</code>。本工具支持输入其中若干量并自动补全其余量。</p>
+    <p>有功、无功与视在功率构成功率三角形：<code>S² = P² + Q²</code>，功率因数 <code>cosφ = P/S</code>。</p>
   `,
 };
 
@@ -1446,13 +1432,13 @@ const timeConstant = {
     if (c <= 0 || r <= 0) return { error: '电容和电阻必须大于 0。' };
     const tau = r * c;
     const results = [
-      { label: '时间常数 τ = R·C', value: engineer(tau, TIME_UNITS), primary: true, hint: '电容电压达到最终值约 63.2% 所需的时间' },
-      { label: '5τ（约充电完成）', value: engineer(5 * tau, TIME_UNITS), hint: '此时电压约为最终值的 99.3%' },
+      { label: '时间常数 τ = R·C', value: engineer(tau, TIME_UNITS), primary: true },
+      { label: '5τ（约充电完成）', value: engineer(5 * tau, TIME_UNITS) },
     ];
     if (isNum(v.v)) {
       if (v.v < 0) return { error: '电压不能为负数。' };
       results.push({ label: '电容储能 ½CV²', value: engineer(0.5 * c * v.v * v.v, [{ factor: 1e-6, label: 'µJ' }, { factor: 1e-3, label: 'mJ' }, { factor: 1, label: 'J' }]) });
-      results.push({ label: 't = τ 时的电容电压', value: `${fmt(0.63212 * v.v, 5)} V`, hint: 'V(τ) ≈ 0.632 × V' });
+      results.push({ label: 't = τ 时的电容电压', value: `${fmt(0.63212 * v.v, 5)} V` });
     }
     return { results };
   },
@@ -1543,8 +1529,8 @@ const traceImpedance = {
     },
     { key: 't', label: '走线厚度 t', type: 'unitNumber', units: PCB_MM, default: 0.035, defaultUnit: 'mm' },
     { key: 'w', label: '走线宽度 w', type: 'unitNumber', units: PCB_MM, default: 0.25, defaultUnit: 'mm', visible: (v) => !(v.mode === 'w' && supportsWidth(v.type)) },
-    { key: 'h', label: '高度 h', type: 'unitNumber', units: PCB_MM, default: 0.2, defaultUnit: 'mm', hint: '微带线：介质厚度；带状线：到参考平面的距离；嵌入式：基底高度', visible: (v) => ['microstrip', 'embedded-microstrip', 'edge-microstrip', 'stripline', 'edge-stripline'].includes(v.type) },
-    { key: 'hp', label: '高度 hp', type: 'unitNumber', units: PCB_MM, default: 0.1, defaultUnit: 'mm', hint: '嵌入式微带线：走线距参考平面的高度；宽边耦合：距平面高度', visible: (v) => ['embedded-microstrip', 'broadside-stripline'].includes(v.type) },
+    { key: 'h', label: '高度 h', type: 'unitNumber', units: PCB_MM, default: 0.2, defaultUnit: 'mm', visible: (v) => ['microstrip', 'embedded-microstrip', 'edge-microstrip', 'stripline', 'edge-stripline'].includes(v.type) },
+    { key: 'hp', label: '高度 hp', type: 'unitNumber', units: PCB_MM, default: 0.1, defaultUnit: 'mm', visible: (v) => ['embedded-microstrip', 'broadside-stripline'].includes(v.type) },
     { key: 'ha', label: '走线上高度 ha', type: 'unitNumber', units: PCB_MM, default: 0.2, defaultUnit: 'mm', visible: (v) => v.type === 'asym-stripline' },
     { key: 'hb', label: '走线下高度 hb', type: 'unitNumber', units: PCB_MM, default: 0.4, defaultUnit: 'mm', visible: (v) => v.type === 'asym-stripline' },
     { key: 'ht', label: '走线间高度 ht', type: 'unitNumber', units: PCB_MM, default: 0.2, defaultUnit: 'mm', visible: (v) => v.type === 'broadside-stripline' },
@@ -1609,7 +1595,7 @@ const traceImpedance = {
     }
     const results = [];
     if (mode === 'w') {
-      results.push({ label: '所需走线宽度 w', value: `${fmt(widthResult, 4)} mm`, primary: true, hint: `按目标 ${coupled ? '差分阻抗 Zd' : '特性阻抗 Z0'} = ${fmt(ro, 4)} Ω 反算` });
+      results.push({ label: '所需走线宽度 w', value: `${fmt(widthResult, 4)} mm`, primary: true });
       results.push({ label: '实际特性阻抗 Z0', value: engineer(z0, OHM_UNITS) });
       if (coupled) results.push({ label: '实际差分阻抗 Zd', value: engineer(zd, OHM_UNITS) });
     } else {
@@ -1817,16 +1803,12 @@ const smdResistorTool = {
         { value: 'e96', label: 'EIA-96' },
       ],
     },
-    {
-      key: 'code', label: '代码', type: 'text', default: '103',
-      placeholder: '如 103 / 4R7 / 01C', hint: '字母 R 表示小数点，例如 4R7 = 4.7 Ω。',
-    },
+    { key: 'code', label: '代码', type: 'text', default: '103' },
   ],
   compute(v) {
     const raw = String(v.code ?? '').trim().toUpperCase().replace(/\s+/g, '');
     if (!raw) return { message: '请输入电阻表面的丝印代码。' };
     let value;
-    let note = '';
     if (v.format === 'e96') {
       const m = /^(\d{2})([A-Z])$/.exec(raw);
       if (!m) return { error: 'EIA-96 代码应为「两位数字 + 一个字母」，例如 01C。' };
@@ -1835,7 +1817,6 @@ const smdResistorTool = {
       if (idx < 1 || idx > 96) return { error: 'EIA-96 的数字部分必须在 01–96 之间。' };
       if (mul === undefined) return { error: `无法识别乘数代码「${m[2]}」，可用字母为 Z、Y、X、A–F。` };
       value = E96[idx - 1] * mul;
-      note = 'EIA-96 通常配合 ±1% 公差。';
     } else if (/R/.test(raw)) {
       const parts = raw.split('R');
       if (parts.length !== 2 || !/^\d*$/.test(parts[0]) || !/^\d*$/.test(parts[1]) || (!parts[0] && !parts[1])) {
@@ -1850,7 +1831,6 @@ const smdResistorTool = {
       const significant = raw.slice(0, -1);
       const multiplier = Number(raw.slice(-1));
       value = Number(significant) * 10 ** multiplier;
-      note = expected === 3 ? '三位 EIA 常见公差为 ±5%。' : '四位 EIA 常见公差为 ±1%。';
     } else {
       return { error: '无法识别该代码，请检查格式与字符。' };
     }
@@ -1858,7 +1838,7 @@ const smdResistorTool = {
     return {
       results: [
         { label: '电阻值', value: engineer(value, OHM_UNITS), primary: true },
-        { label: '代码含义', value: `${raw} → ${engineer(value, OHM_UNITS)}`, hint: note },
+        { label: '代码含义', value: `${raw} → ${engineer(value, OHM_UNITS)}` },
       ],
     };
   },
@@ -1913,11 +1893,7 @@ const smdCapacitorTool = {
         { value: 'e198', label: 'EIA-198' },
       ],
     },
-    {
-      key: 'code', label: '标记', type: 'text', default: '104',
-      placeholder: '如 104、4R7、104K、A1',
-      hint: '三位/四位格式中以 R 表示小数点；末尾可带公差字母',
-    },
+    { key: 'code', label: '标记', type: 'text', default: '104' },
   ],
   compute(v) {
     let raw = String(v.code ?? '').trim().replace(/\s+/g, '');
@@ -1968,7 +1944,7 @@ const smdCapacitorTool = {
     if (!Number.isFinite(valuePf)) return { error: '无法解码该标记。' };
     const valueF = valuePf * 1e-12;
     const results = [
-      { label: '电容值', value: engineer(valueF, CAP_UNITS), primary: true, hint: `${fmt(valuePf, 6)} pF` },
+      { label: '电容值', value: engineer(valueF, CAP_UNITS), primary: true },
       { label: '解码过程', value: detail },
     ];
     if (tol) {
@@ -2047,8 +2023,8 @@ const wavelengthTool = {
   keywords: ['频率', '波长', '射频', 'ITU', '频段', 'frequency', 'wavelength'],
   kind: 'calc',
   fields: [
-    { key: 'f', label: '频率 f', type: 'unitNumber', units: FREQ_F, default: 100, defaultUnit: 'mhz', placeholder: '输入频率…', clears: ['lambda'] },
-    { key: 'lambda', label: '波长 λ', type: 'unitNumber', units: LAMBDA_UNITS, default: '', defaultUnit: 'm', placeholder: '留空则由频率计算', hint: '填写波长可由频率反推（会清空频率框）', clears: ['f'] },
+    { key: 'f', label: '频率 f', type: 'unitNumber', units: FREQ_F, default: 100, defaultUnit: 'mhz', clears: ['lambda'] },
+    { key: 'lambda', label: '波长 λ', type: 'unitNumber', units: LAMBDA_UNITS, default: '', defaultUnit: 'm', clears: ['f'] },
   ],
   compute(v) {
     let f = v.f, lambda = v.lambda;
@@ -2074,7 +2050,7 @@ const wavelengthTool = {
       results: [
         { label: '波长 λ', value: engineer(lambda, [{ factor: 1e-3, label: 'mm' }, { factor: 1, label: 'm' }, { factor: 1e3, label: 'km' }]), primary: primaryLabel === 'freq' },
         { label: '频率 f', value: engineer(f, FREQ_UNITS), primary: primaryLabel === 'lambda' },
-        { label: 'ITU 频段', value: band.name, hint: band.range ? `${band.range}${band.use ? ' · ' + band.use : ''}` : '' },
+        { label: 'ITU 频段', value: band.name },
         { label: '周期 T = 1/f', value: engineer(1 / f, TIME_UNITS) },
       ],
       message,
@@ -2084,7 +2060,7 @@ const wavelengthTool = {
   notes: `
     <p>真空中频率与波长的关系为：</p>
     <div class="formula">λ = c / f　　c ≈ 2.9979×10⁸ m/s</div>
-    <p>填写频率或波长中的任意一个，另一个会自动计算。频率越高，波长越短。</p>
+    <p>频率越高，波长越短。</p>
     <p>本工具按 <strong>ITU 射频频段</strong>给出常用名称（VLF、LF、MF、HF、VHF、UHF、SHF、EHF 等）。ITU 的正式频率划分还随区域（1、2、3 区）与业务类型不同，具体分配请查阅 ITU 频率划分表。</p>
     <div class="formula">λ(m) ≈ 300 / f(MHz)</div>
   `,
@@ -2154,7 +2130,7 @@ const fractionTool = {
   keywords: ['小数', '分数', '换算', '分母', 'fraction', 'decimal'],
   kind: 'calc',
   fields: [
-    { key: 'decimal', label: '小数', type: 'number', default: 0.375, step: 'any', placeholder: '输入小数…', clears: ['fraction'] },
+    { key: 'decimal', label: '小数', type: 'number', default: 0.375, step: 'any', clears: ['fraction'] },
     {
       key: 'maxDen', label: '最大分母', type: 'select', default: '64',
       options: [
@@ -2162,7 +2138,7 @@ const fractionTool = {
         { value: '64', label: '1/64' }, { value: '128', label: '1/128' }, { value: '256', label: '1/256' },
       ],
     },
-    { key: 'fraction', label: '分数（可选）', type: 'text', default: '', placeholder: '如 3/8 或 2 3/8', hint: '填写分数可反算小数', clears: ['decimal'], inputMode: 'decimal' },
+    { key: 'fraction', label: '分数（可选）', type: 'text', default: '', clears: ['decimal'], inputMode: 'decimal' },
   ],
   compute(v) {
     const maxDen = Number(v.maxDen) || 64;
@@ -2192,9 +2168,8 @@ const fractionTool = {
     };
   },
   notes: `
-    <p>输入小数，工具会在分母不超过所选上限的分数中找出最接近的一个，并显示为带分数。</p>
     <div class="formula">例如 0.375 → 3/8，1.6（上限 32）→ 1 3/5，2.333…（上限 64）→ 7/3 或 2 1/3 的近似</div>
-    <p>反过来输入分数（如 <code>3/8</code> 或 <code>2 3/8</code>）则换算为小数。最大分母越大，结果越精确。</p>
+    <p>最大分母越大，结果越精确。</p>
   `,
 };
 
@@ -2238,11 +2213,11 @@ const numberTool = {
   keywords: ['进制', '转换', '二进制', '十六进制', '八进制', '十进制', '位移', 'bit shift', 'number conversion'],
   kind: 'calc',
   fields: [
-    { key: 'dec', label: '十进制', type: 'text', default: '255', placeholder: '如 255', clears: ['hex', 'oct', 'bin'], inputMode: 'numeric' },
-    { key: 'hex', label: '十六进制', type: 'text', default: '', placeholder: '如 FF', clears: ['dec', 'oct', 'bin'] },
-    { key: 'oct', label: '八进制', type: 'text', default: '', placeholder: '如 377', clears: ['dec', 'hex', 'bin'] },
-    { key: 'bin', label: '二进制', type: 'text', default: '', placeholder: '如 1111 1111', clears: ['dec', 'hex', 'oct'] },
-    { key: 'shift', label: '位移位数', type: 'number', unit: '位', default: 0, min: 0, step: 1, hint: '填 0 表示不做位移' },
+    { key: 'dec', label: '十进制', type: 'text', default: '255', clears: ['hex', 'oct', 'bin'], inputMode: 'numeric' },
+    { key: 'hex', label: '十六进制', type: 'text', default: '', clears: ['dec', 'oct', 'bin'] },
+    { key: 'oct', label: '八进制', type: 'text', default: '', clears: ['dec', 'hex', 'bin'] },
+    { key: 'bin', label: '二进制', type: 'text', default: '', clears: ['dec', 'hex', 'oct'] },
+    { key: 'shift', label: '位移位数', type: 'number', unit: '位', default: 0, min: 0, step: 1 },
     {
       key: 'direction', label: '位移方向', type: 'segmented', default: 'left',
       options: [{ value: 'left', label: '左移' }, { value: 'right', label: '右移' }],
@@ -2276,14 +2251,14 @@ const numberTool = {
     if (shift > 0) {
       const shifted = v.direction === 'right' ? parsed >> BigInt(shift) : parsed << BigInt(shift);
       const sv = toValues(shifted);
-      results.push({ label: `${v.direction === 'right' ? '右移' : '左移'} ${shift} 位后的十进制`, value: sv.dec, hint: '按无符号整数处理不够位时视为 0' });
+      results.push({ label: `${v.direction === 'right' ? '右移' : '左移'} ${shift} 位后的十进制`, value: sv.dec });
       results.push({ label: '移位后的十六进制', value: `0x${sv.hex}` });
       results.push({ label: '移位后的二进制', value: sv.bin });
     }
     return { results };
   },
   notes: `
-    <p>在任意一个输入框中输入数值，其余进制会自动换算（输入框留空即可）。十六进制使用 0–9 与 A–F，八进制使用 0–7，二进制使用 0–1。</p>
+    <p>十六进制使用 0–9 与 A–F，八进制使用 0–7，二进制使用 0–1。</p>
     <div class="formula">左移 n 位 = 乘以 2ⁿ　　右移 n 位 = 除以 2ⁿ（向下取整）</div>
     <p>位移位数与方向用于模拟二进制位操作。例如 255 左移 4 位得到 4080；右移 4 位得到 15。</p>
     <p class="note-muted">本工具仅处理非负整数，使用 JavaScript BigInt 计算，因此可以超出 32 位范围。二进制结果按每 4 位分组便于阅读。</p>
@@ -2310,7 +2285,7 @@ const wireSizeTool = {
       key: 'mode', label: '输入方式', type: 'segmented', default: 'awg',
       options: [{ value: 'awg', label: 'AWG 号数' }, { value: 'diameter', label: '直径' }, { value: 'area', label: '截面积' }],
     },
-    { key: 'awg', label: 'AWG 号数', type: 'number', default: 24, unit: 'AWG', step: 'any', hint: '范围 −3 到 40；4/0 = −3，3/0 = −2，2/0 = −1，1/0 = 0', visible: (v) => v.mode === 'awg' },
+    { key: 'awg', label: 'AWG 号数', type: 'number', default: 24, unit: 'AWG', step: 'any', visible: (v) => v.mode === 'awg' },
     { key: 'diameter', label: '导线直径', type: 'unitNumber', units: [{ id: 'mm', label: 'mm', factor: 1 }, { id: 'in', label: 'in', factor: 25.4 }], default: 0.5, defaultUnit: 'mm', visible: (v) => v.mode === 'diameter' },
     { key: 'area', label: '导线截面积', type: 'unitNumber', units: [{ id: 'mm2', label: 'mm²', factor: 1 }, { id: 'cma', label: 'CMA（圆密耳）', factor: 0.0005067074791 }, { id: 'in2', label: 'in²', factor: 645.16 }], default: 0.2, defaultUnit: 'mm2', visible: (v) => v.mode === 'area' },
   ],
@@ -2345,10 +2320,10 @@ const wireSizeTool = {
     const nearest = Math.max(-3, Math.min(40, Math.round(exactAwg)));
     const results = [];
     if (v.mode === 'awg') {
-      results.push({ label: '直径', value: `${fmt(dMm, 4)} mm`, primary: true, hint: '实心裸铜线标称直径' });
-      results.push({ label: 'AWG 号数', value: awgLabel(nearest), hint: '4/0 到 40' });
+      results.push({ label: '直径', value: `${fmt(dMm, 4)} mm`, primary: true });
+      results.push({ label: 'AWG 号数', value: awgLabel(nearest) });
     } else {
-      results.push({ label: 'AWG（取整）', value: awgLabel(nearest), primary: true, hint: `计算值 ${fmt(exactAwg, 4)}` });
+      results.push({ label: 'AWG（取整）', value: awgLabel(nearest), primary: true });
       results.push({ label: 'AWG 计算值', value: fmt(exactAwg, 4) });
     }
     results.push(
@@ -2677,11 +2652,9 @@ function makeCopyButton(getText) {
 }
 
 function resultHead(getCopyText) {
+  if (!getCopyText) return null;
   const head = h('div', 'result-head');
-  const title = h('span', 'result-head-title');
-  title.append(h('span', 'live-dot'), document.createTextNode('实时结果'));
-  head.append(title);
-  if (getCopyText) head.append(makeCopyButton(getCopyText));
+  head.append(makeCopyButton(getCopyText));
   return head;
 }
 
@@ -2810,7 +2783,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
   const fieldMap = new Map(tool.fields.map((f) => [f.key, f]));
   const wrappers = new Map();
   const controls = new Map();
-  const fieldLabels = Object.fromEntries(tool.fields.map((f) => [f.key, f.label]));
 
   function initFieldState(field) {
     if (field.type === 'unitNumber') {
@@ -2891,9 +2863,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
       const isIgnored = ignored.has(key) && !isUsed;
       wrap.classList.toggle('is-used', isUsed);
       wrap.classList.toggle('is-ignored', isIgnored);
-      if (isUsed) wrap.title = '该参数参与了本次计算';
-      else if (isIgnored) wrap.title = '该参数与本次计算所用参数不一致，未参与计算';
-      else wrap.removeAttribute('title');
     }
   }
 
@@ -2916,7 +2885,7 @@ function initCalculator(tool, inputRoot, resultRoot) {
       result = { error: '计算出错，请检查输入数值。' };
     }
     renderCalcResult(resultRoot, result || { message: '请输入参数。' }, {
-      toolId: tool.id, fieldLabels, onUnitChange: refresh,
+      toolId: tool.id, onUnitChange: refresh,
     });
     applyFieldStates(result);
   }
@@ -2938,7 +2907,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
       input.autocomplete = 'off';
       input.spellcheck = false;
       input.value = state[field.key] ?? '';
-      if (field.placeholder) input.placeholder = field.placeholder;
       inputWrap.append(input);
       if (field.unit) {
         inputWrap.append(h('span', 'unit-chip', field.unit));
@@ -2959,7 +2927,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
       input.autocomplete = 'off';
       input.spellcheck = false;
       input.value = state[field.key].value;
-      if (field.placeholder) input.placeholder = field.placeholder;
       const select = h('select', 'control unit-select');
       select.setAttribute('aria-label', `${field.label}单位`);
       for (const unit of field.units) {
@@ -3055,7 +3022,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
           input.inputMode = 'decimal';
           input.autocomplete = 'off';
           input.spellcheck = false;
-          input.placeholder = field.placeholder || `输入${field.itemLabel || '数值'}…`;
           input.value = item.value ?? '';
           input.setAttribute('aria-label', `${field.itemLabel || field.label} 第 ${index + 1} 项`);
           const select = h('select', 'control unit-select');
@@ -3069,7 +3035,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
           select.value = item.unit;
           const remove = h('button', 'icon-btn', '×');
           remove.type = 'button';
-          remove.title = '移除';
           remove.setAttribute('aria-label', `移除第 ${index + 1} 项`);
           input.addEventListener('input', () => {
             item.value = input.value;
@@ -3104,7 +3069,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
       controls.set(field.key, { rebuild: renderRows });
     }
 
-    if (field.hint) wrap.append(h('div', 'field-hint', field.hint));
     return wrap;
   }
 
@@ -3132,35 +3096,17 @@ function renderCalcResult(root, data, options = {}) {
       }).join('\n')
     : null;
   const head = resultHead(copyBody ? () => copyBody : null);
-  root.append(head);
+  if (head) root.append(head);
 
   if (data.error) {
     root.append(h('div', 'result-alert', data.error));
     return;
   }
   if (!results.length) {
-    root.append(h('div', 'result-empty', data.message || '输入参数后，结果会显示在这里。'));
+    if (data.message) root.append(h('div', 'result-empty', data.message));
     return;
   }
   if (data.message) root.append(h('div', 'result-note', data.message));
-
-  const usedKeys = Array.isArray(data.usedKeys) ? data.usedKeys : [];
-  const ignoredKeys = Array.isArray(data.ignoredKeys) ? data.ignoredKeys : [];
-  if (usedKeys.length || ignoredKeys.length) {
-    const usage = h('div', 'result-usage');
-    const addGroup = (caption, keys, className) => {
-      if (!keys.length) return;
-      const group = h('span', 'usage-group');
-      group.append(h('span', 'usage-caption', caption));
-      for (const key of keys) {
-        group.append(h('span', `usage-chip ${className}`, options.fieldLabels?.[key] ?? key));
-      }
-      usage.append(group);
-    };
-    addGroup('已使用：', usedKeys, 'is-used');
-    addGroup('未使用：', ignoredKeys, 'is-ignored');
-    root.append(usage);
-  }
 
   const others = results.filter((r) => r !== primary);
   const primaryEl = h('div', 'result-primary');
@@ -3188,7 +3134,6 @@ function renderCalcResult(root, data, options = {}) {
     primaryValueEl.textContent = valueText(primary);
   }
   primaryEl.append(primaryValueEl);
-  if (primary.hint) primaryEl.append(h('div', 'result-primary-hint', primary.hint));
   root.append(primaryEl);
 
   if (others.length) {
@@ -3197,7 +3142,6 @@ function renderCalcResult(root, data, options = {}) {
       const rowEl = h('div', 'result-row');
       const labelEl = h('div', 'result-row-label');
       labelEl.append(h('span', '', row.label));
-      if (row.hint) labelEl.append(h('small', '', row.hint));
       rowEl.append(labelEl, h('div', 'result-row-value', valueText(row)));
       list.append(rowEl);
     }
@@ -3207,11 +3151,6 @@ function renderCalcResult(root, data, options = {}) {
   if (data.table && Array.isArray(data.table.rows)) {
     const table = document.createElement('table');
     table.className = 'result-table';
-    if (data.table.caption) {
-      const cap = document.createElement('caption');
-      cap.textContent = data.table.caption;
-      table.append(cap);
-    }
     if (Array.isArray(data.table.head)) {
       const thead = document.createElement('thead');
       const tr = document.createElement('tr');
@@ -3256,7 +3195,6 @@ function initConverter(tool, inputRoot, resultRoot) {
   input.autocomplete = 'off';
   input.spellcheck = false;
   input.value = state.value;
-  input.placeholder = '输入数值…';
   const select = h('select', 'control unit-select');
   select.id = 'conv-unit';
   select.setAttribute('aria-label', '输入单位');
@@ -3269,7 +3207,6 @@ function initConverter(tool, inputRoot, resultRoot) {
   select.value = state.unit;
   row.append(input, select);
   wrap.append(row);
-  wrap.append(h('div', 'field-hint', '输入数值后，下方会同时显示所有单位的换算结果。'));
   inputRoot.append(wrap);
 
   function update() {
@@ -3277,8 +3214,7 @@ function initConverter(tool, inputRoot, resultRoot) {
     const unit = tool.units.find((u) => u.id === state.unit) || tool.units[0];
     const raw = parseNumber(stripUnit(state.value, unit.label));
     if (!Number.isFinite(raw)) {
-      const head = resultHead(null);
-      resultRoot.append(head, h('div', 'result-empty', '请输入一个有效的数值。'));
+      resultRoot.append(h('div', 'result-empty', '请输入一个有效的数值。'));
       return;
     }
     let base;
@@ -3304,7 +3240,6 @@ function initConverter(tool, inputRoot, resultRoot) {
       const rowEl = h('div', r.source ? 'result-row is-source' : 'result-row');
       const labelEl = h('div', 'result-row-label');
       labelEl.append(h('span', '', r.unit.label));
-      if (r.source) labelEl.append(h('small', '', '输入单位'));
       rowEl.append(labelEl, h('div', 'result-row-value', formatConverted(r.value)));
       list.append(rowEl);
     }

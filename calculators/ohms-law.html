@@ -19,10 +19,7 @@
   <div class="container header-inner">
     <a class="brand" href="../index.html" aria-label="电路计算器 首页">
       <span class="brand-mark" aria-hidden="true">Ω</span>
-      <span class="brand-text">
-        <span class="brand-name">电路计算器</span>
-        <span class="brand-tag">电子计算工具箱</span>
-      </span>
+      <span class="brand-name">电路计算器</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="../index.html">全部工具</a>
@@ -30,7 +27,7 @@
       <a href="../index.html?cat=conversion">单位换算</a>
       <a href="../index.html?cat=identification">器件识别</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
     </button>
@@ -47,21 +44,12 @@
 
   <header class="tool-head">
     <div class="tool-head-icon" style="--hue:246" aria-hidden="true">Ω</div>
-    <div class="tool-head-text">
-      <h1>欧姆定律计算器</h1>
-      <p>输入电压、电流、电阻、功率中的任意两个，求出其余两个。</p>
-      <div class="tool-head-meta">
-        <span class="tag">电路计算</span>
-        <span class="tag tag-ghost">实时计算</span>
-        <span class="tag tag-ghost">纯前端</span>
-      </div>
-    </div>
+    <h1>欧姆定律计算器</h1>
   </header>
 
   <div class="tool-layout">
     <div class="tool-main">
       <section class="panel input-panel" aria-label="输入">
-        <h2 class="panel-title">输入参数</h2>
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
       </section>
@@ -71,17 +59,13 @@
           
     <p>欧姆定律描述电压、电流和电阻之间的关系；结合电功率公式，可以在已知任意两个量的情况下求出其余量。</p>
     <div class="formula">V = I · R　　P = V · I = I²·R = V² / R</div>
-    <p>填写四个输入框中的任意两个（其余留空）即可。例如输入 12 V 和 1 kΩ，会得到 12 mA 与 144 mW。</p>
-    <p>该工具只处理正值；若三个以上的数值互相矛盾，会给出提示，但仍按其中一组输入计算，参与本次计算的参数会高亮为绿色，未采用的参数会高亮为红色。</p>
   
         </div>
       </section>
     </div>
     <aside class="tool-aside">
       <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite">
-          <div class="result-empty">启用 JavaScript 后显示实时结果。</div>
-        </div>
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -90,21 +74,18 @@
           <a href="voltage-divider.html">
             <span class="related-icon" style="--hue:228" aria-hidden="true">V↓</span>
             <span class="related-title">分压计算器</span>
-            <span class="related-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a href="parallel-series-resistor.html">
             <span class="related-icon" style="--hue:238" aria-hidden="true">R∥</span>
             <span class="related-title">并联和串联电阻器计算器</span>
-            <span class="related-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a href="led-series-resistor.html">
             <span class="related-icon" style="--hue:52" aria-hidden="true">LED</span>
             <span class="related-title">LED 串联电阻计算器</span>
-            <span class="related-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         </ul>
@@ -114,12 +95,7 @@
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-brand">
-      <span class="brand-mark brand-mark--sm" aria-hidden="true">Ω</span>
-      <span>电路计算器</span>
-    </div>
-    <p class="footer-copy">独立实现的纯前端工具集：33 个电子计算与单位换算工具都在浏览器本地运行，输入的数据不会离开你的设备。</p>
-    <p class="footer-meta">© 2026 电路计算器 · 无需登录 · 无追踪</p>
+    <span>© 2026 电路计算器</span>
   </div>
 </footer>
 <script src="../assets/js/bundle.js"></script>

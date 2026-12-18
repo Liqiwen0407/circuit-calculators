@@ -163,16 +163,12 @@ const smdResistorTool = {
         { value: 'e96', label: 'EIA-96' },
       ],
     },
-    {
-      key: 'code', label: '代码', type: 'text', default: '103',
-      placeholder: '如 103 / 4R7 / 01C', hint: '字母 R 表示小数点，例如 4R7 = 4.7 Ω。',
-    },
+    { key: 'code', label: '代码', type: 'text', default: '103' },
   ],
   compute(v) {
     const raw = String(v.code ?? '').trim().toUpperCase().replace(/\s+/g, '');
     if (!raw) return { message: '请输入电阻表面的丝印代码。' };
     let value;
-    let note = '';
     if (v.format === 'e96') {
       const m = /^(\d{2})([A-Z])$/.exec(raw);
       if (!m) return { error: 'EIA-96 代码应为「两位数字 + 一个字母」，例如 01C。' };
@@ -181,7 +177,6 @@ const smdResistorTool = {
       if (idx < 1 || idx > 96) return { error: 'EIA-96 的数字部分必须在 01–96 之间。' };
       if (mul === undefined) return { error: `无法识别乘数代码「${m[2]}」，可用字母为 Z、Y、X、A–F。` };
       value = E96[idx - 1] * mul;
-      note = 'EIA-96 通常配合 ±1% 公差。';
     } else if (/R/.test(raw)) {
       const parts = raw.split('R');
       if (parts.length !== 2 || !/^\d*$/.test(parts[0]) || !/^\d*$/.test(parts[1]) || (!parts[0] && !parts[1])) {
@@ -196,7 +191,6 @@ const smdResistorTool = {
       const significant = raw.slice(0, -1);
       const multiplier = Number(raw.slice(-1));
       value = Number(significant) * 10 ** multiplier;
-      note = expected === 3 ? '三位 EIA 常见公差为 ±5%。' : '四位 EIA 常见公差为 ±1%。';
     } else {
       return { error: '无法识别该代码，请检查格式与字符。' };
     }
@@ -204,7 +198,7 @@ const smdResistorTool = {
     return {
       results: [
         { label: '电阻值', value: engineer(value, OHM_UNITS), primary: true },
-        { label: '代码含义', value: `${raw} → ${engineer(value, OHM_UNITS)}`, hint: note },
+        { label: '代码含义', value: `${raw} → ${engineer(value, OHM_UNITS)}` },
       ],
     };
   },
@@ -259,11 +253,7 @@ const smdCapacitorTool = {
         { value: 'e198', label: 'EIA-198' },
       ],
     },
-    {
-      key: 'code', label: '标记', type: 'text', default: '104',
-      placeholder: '如 104、4R7、104K、A1',
-      hint: '三位/四位格式中以 R 表示小数点；末尾可带公差字母',
-    },
+    { key: 'code', label: '标记', type: 'text', default: '104' },
   ],
   compute(v) {
     let raw = String(v.code ?? '').trim().replace(/\s+/g, '');
@@ -314,7 +304,7 @@ const smdCapacitorTool = {
     if (!Number.isFinite(valuePf)) return { error: '无法解码该标记。' };
     const valueF = valuePf * 1e-12;
     const results = [
-      { label: '电容值', value: engineer(valueF, CAP_UNITS), primary: true, hint: `${fmt(valuePf, 6)} pF` },
+      { label: '电容值', value: engineer(valueF, CAP_UNITS), primary: true },
       { label: '解码过程', value: detail },
     ];
     if (tol) {

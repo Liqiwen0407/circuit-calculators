@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>电路计算器 · 33 个电子计算与单位换算工具</title>
-<meta name="description" content="免费、纯前端的电子计算工具箱：欧姆定律、分压、色环电阻、SMD 代码、滤波器、555 定时器、PCB 走线与阻抗、单位换算等 33 个实时计算器，输入即得结果。">
+<meta name="description" content="33 个电子计算与单位换算工具：欧姆定律、分压、色环电阻、SMD 代码、滤波器、555 定时器、PCB 走线与阻抗、单位换算等。">
 <meta name="theme-color" content="#4f46e5">
 <meta property="og:title" content="电路计算器 · 33 个电子计算与单位换算工具">
-<meta property="og:description" content="免费、纯前端的电子计算工具箱：欧姆定律、分压、色环电阻、SMD 代码、滤波器、555 定时器、PCB 走线与阻抗、单位换算等 33 个实时计算器，输入即得结果。">
+<meta property="og:description" content="33 个电子计算与单位换算工具：欧姆定律、分压、色环电阻、SMD 代码、滤波器、555 定时器、PCB 走线与阻抗、单位换算等。">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -19,10 +19,7 @@
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="电路计算器 首页">
       <span class="brand-mark" aria-hidden="true">Ω</span>
-      <span class="brand-text">
-        <span class="brand-name">电路计算器</span>
-        <span class="brand-tag">电子计算工具箱</span>
-      </span>
+      <span class="brand-name">电路计算器</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="index.html">全部工具</a>
@@ -30,41 +27,21 @@
       <a href="index.html?cat=conversion">单位换算</a>
       <a href="index.html?cat=identification">器件识别</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
     </button>
   </div>
 </header>
 <main id="main">
-  <section class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>33 个工具 · 3 个分类 · 实时计算</span>
-        <h1>电路计算，<br><span class="grad">一眼看懂。</span></h1>
-        <p class="hero-copy">从欧姆定律、电阻分压到色环识别、PCB 走线与单位换算，把工程师常用的计算集中在一个页面。输入即得结果，无需安装，也无需登录。</p>
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-          <input type="search" id="search" placeholder="搜索分压、色环、滤波器…" aria-label="搜索工具" autocomplete="off" spellcheck="false">
-          <kbd>/</kbd>
-        </div>
-        <p class="hero-meta">
-          <span>纯前端运行</span>
-          <span>数据不出浏览器</span>
-          <span>支持深色模式</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
   <section class="catalog" id="catalog" aria-labelledby="catalog-title">
     <div class="container">
       <div class="catalog-head">
-        <div>
-          <h2 id="catalog-title">全部工具</h2>
-          <p class="catalog-sub">选择分类或直接搜索，点击卡片开始计算。</p>
+        <h1 id="catalog-title">全部工具</h1>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="search" id="search" aria-label="搜索工具" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
         </div>
-        <span class="catalog-count" id="result-count" aria-live="polite">33 个工具</span>
       </div>
       <div class="chips" role="group" aria-label="按分类筛选">
       <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">
@@ -83,375 +60,144 @@
         <span class="chip-label">器件识别</span><span class="chip-count">3</span>
       </button>
       </div>
+      <span class="sr-only" id="result-count" aria-live="polite">33 个工具</span>
       <div class="tool-grid" id="tool-grid">
       <a class="tool-card" href="calculators/ohms-law.html" data-cat="calculator" data-featured="1" data-search="欧姆定律计算器 输入电压、电流、电阻、功率中的任意两个，求出其余两个。 欧姆定律 电压 电流 电阻 功率 v=ir ohm power 电路计算 ohms-law" style="--hue:246;--i:0">
         <span class="tool-icon" aria-hidden="true">Ω</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">欧姆定律计算器</span>
-          <span class="tool-card-desc">输入电压、电流、电阻、功率中的任意两个，求出其余两个。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">欧姆定律计算器</span>
       </a>
       <a class="tool-card" href="calculators/voltage-divider.html" data-cat="calculator" data-featured="1" data-search="分压计算器 计算电阻分压器的输出电压；也可以加上负载电阻，查看带载后的输出与效率。 分压 分压器 电阻 电压 负载 voltage divider 电路计算 voltage-divider" style="--hue:228;--i:1">
         <span class="tool-icon" aria-hidden="true">V↓</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">分压计算器</span>
-          <span class="tool-card-desc">计算电阻分压器的输出电压；也可以加上负载电阻，查看带载后的输出与效率。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">分压计算器</span>
       </a>
       <a class="tool-card" href="calculators/parallel-series-resistor.html" data-cat="calculator" data-featured="1" data-search="并联和串联电阻器计算器 输入多个电阻值，实时求出串联或并联后的等效总电阻。 电阻 串联 并联 等效电阻 总电阻 resistor series parallel 电路计算 parallel-series-resistor" style="--hue:238;--i:2">
         <span class="tool-icon" aria-hidden="true">R∥</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">并联和串联电阻器计算器</span>
-          <span class="tool-card-desc">输入多个电阻值，实时求出串联或并联后的等效总电阻。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">并联和串联电阻器计算器</span>
       </a>
       <a class="tool-card" href="calculators/resistor-color-code.html" data-cat="identification" data-featured="1" data-search="电阻器色码计算器 按 4 / 5 / 6 色环方案选择每一环的颜色，实时解出轴向电阻的阻值与公差。 色环 色码 电阻 4色环 5色环 6色环 公差 电阻识别 resistor color code 器件识别 resistor-color-code" style="--hue:32;--i:3">
         <span class="tool-icon" aria-hidden="true">色环</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">电阻器色码计算器</span>
-          <span class="tool-card-desc">按 4 / 5 / 6 色环方案选择每一环的颜色，实时解出轴向电阻的阻值与公差。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">器件识别</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">电阻器色码计算器</span>
       </a>
       <a class="tool-card" href="calculators/led-series-resistor.html" data-cat="calculator" data-featured="1" data-search="led 串联电阻计算器 根据电源电压、led 正向电压和正向电流，计算限流电阻和电阻功耗。 led 串联电阻 限流电阻 正向电压 正向电流 电阻 led resistor 电路计算 led-series-resistor" style="--hue:52;--i:4">
         <span class="tool-icon" aria-hidden="true">LED</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">LED 串联电阻计算器</span>
-          <span class="tool-card-desc">根据电源电压、LED 正向电压和正向电流，计算限流电阻和电阻功耗。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">LED 串联电阻计算器</span>
       </a>
       <a class="tool-card" href="calculators/low-high-pass-filter.html" data-cat="calculator" data-featured="0" data-search="低通/高通滤波器计算器 计算 rc、rl、lc 滤波器的 -3 db 截止频率，也可以由目标频率反算元件值。 滤波 低通 高通 截止频率 rc rl lc fc filter 电路计算 low-high-pass-filter" style="--hue:214;--i:5">
         <span class="tool-icon" aria-hidden="true">RC</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">低通/高通滤波器计算器</span>
-          <span class="tool-card-desc">计算 RC、RL、LC 滤波器的 -3 dB 截止频率，也可以由目标频率反算元件值。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">低通/高通滤波器计算器</span>
       </a>
       <a class="tool-card" href="calculators/555-timer.html" data-cat="calculator" data-featured="0" data-search="555 定时器计算器 根据 r、c 值计算 555 定时器在单稳态与无稳态模式下的脉宽、频率与占空比。 555 定时器 单稳态 无稳态 占空比 脉宽 频率 timer 电路计算 555-timer" style="--hue:204;--i:6">
         <span class="tool-icon" aria-hidden="true">555</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">555 定时器计算器</span>
-          <span class="tool-card-desc">根据 R、C 值计算 555 定时器在单稳态与无稳态模式下的脉宽、频率与占空比。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">555 定时器计算器</span>
       </a>
       <a class="tool-card" href="calculators/capacitance.html" data-cat="conversion" data-featured="1" data-search="电容换算 在法拉、毫法、微法、纳法、皮法之间自由换算，并速查电容器上的三位数字标注。 电容 法拉 微法 纳法 皮法 电容代码 104 capacitance 单位换算 capacitance" style="--hue:168;--i:7">
         <span class="tool-icon" aria-hidden="true">µF</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">电容换算</span>
-          <span class="tool-card-desc">在法拉、毫法、微法、纳法、皮法之间自由换算，并速查电容器上的三位数字标注。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">电容换算</span>
       </a>
       <a class="tool-card" href="calculators/time-constant.html" data-cat="calculator" data-featured="1" data-search="时间常数计算器 计算 rc 电路的时间常数，以及电容充电到指定电压时储存的能量。 时间常数 rc τ 电容 电阻 充电 能量 time constant 电路计算 time-constant" style="--hue:132;--i:8">
         <span class="tool-icon" aria-hidden="true">τ</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">时间常数计算器</span>
-          <span class="tool-card-desc">计算 RC 电路的时间常数，以及电容充电到指定电压时储存的能量。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">时间常数计算器</span>
       </a>
       <a class="tool-card" href="calculators/pcb-trace-width.html" data-cat="calculator" data-featured="1" data-search="pcb 印制线宽度计算器 按 ipc-2221 估算承载给定电流所需的走线宽度，并给出电阻、压降与功率损耗。 pcb 走线 印制线 线宽 载流 ipc-2221 温升 trace width 电路计算 pcb-trace-width" style="--hue:176;--i:9">
         <span class="tool-icon" aria-hidden="true">PCB</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">PCB 印制线宽度计算器</span>
-          <span class="tool-card-desc">按 IPC-2221 估算承载给定电流所需的走线宽度，并给出电阻、压降与功率损耗。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">PCB 印制线宽度计算器</span>
       </a>
       <a class="tool-card" href="calculators/pcb-trace-impedance.html" data-cat="calculator" data-featured="0" data-search="走线阻抗计算器 按 ipc-2141 计算微带线、带状线及耦合结构的特性阻抗，也可由目标阻抗反算线宽。 走线阻抗 特性阻抗 微带线 带状线 差分阻抗 ipc-2141 pcb impedance 电路计算 pcb-trace-impedance" style="--hue:186;--i:10">
         <span class="tool-icon" aria-hidden="true">Z₀</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">走线阻抗计算器</span>
-          <span class="tool-card-desc">按 IPC-2141 计算微带线、带状线及耦合结构的特性阻抗，也可由目标阻抗反算线宽。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">走线阻抗计算器</span>
       </a>
       <a class="tool-card" href="calculators/series-parallel-capacitor.html" data-cat="calculator" data-featured="0" data-search="串联和并联电容器计算器 输入多个电容值，计算串联或并联后的总电容。 电容 串联 并联 总电容 等效电容 capacitor 电路计算 series-parallel-capacitor" style="--hue:156;--i:11">
         <span class="tool-icon" aria-hidden="true">C∥</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">串联和并联电容器计算器</span>
-          <span class="tool-card-desc">输入多个电容值，计算串联或并联后的总电容。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">串联和并联电容器计算器</span>
       </a>
       <a class="tool-card" href="calculators/smd-resistor-code.html" data-cat="identification" data-featured="0" data-search="smd 电阻代码计算器 输入贴片电阻上的三位、四位或 eia-96 代码，解出实际阻值。 smd 贴片 电阻 代码 丝印 eia-96 三位 四位 smd resistor code 器件识别 smd-resistor-code" style="--hue:40;--i:12">
         <span class="tool-icon" aria-hidden="true">SMD</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">SMD 电阻代码计算器</span>
-          <span class="tool-card-desc">输入贴片电阻上的三位、四位或 EIA-96 代码，解出实际阻值。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">器件识别</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">SMD 电阻代码计算器</span>
       </a>
       <a class="tool-card" href="calculators/smd-capacitor-code.html" data-cat="identification" data-featured="0" data-search="smd 电容器代码计算器 解码贴片电容上的三位、四位 eia 代码或 eia-198 字母标记，得到电容值与公差。 smd 贴片 电容 代码 丝印 eia-198 三位 四位 smd capacitor code 器件识别 smd-capacitor-code" style="--hue:26;--i:13">
         <span class="tool-icon" aria-hidden="true">C码</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">SMD 电容器代码计算器</span>
-          <span class="tool-card-desc">解码贴片电容上的三位、四位 EIA 代码或 EIA-198 字母标记，得到电容值与公差。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">器件识别</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">SMD 电容器代码计算器</span>
       </a>
       <a class="tool-card" href="calculators/battery-life.html" data-cat="calculator" data-featured="0" data-search="电池续航时间计算器 根据电池容量与平均负载电流，估算电池能持续多长时间。 电池 续航 电池寿命 mah 容量 电池寿命计算 battery 电路计算 battery-life" style="--hue:148;--i:14">
         <span class="tool-icon" aria-hidden="true">mAh</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">电池续航时间计算器</span>
-          <span class="tool-card-desc">根据电池容量与平均负载电流，估算电池能持续多长时间。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">电池续航时间计算器</span>
       </a>
       <a class="tool-card" href="calculators/capacitor-safety-discharge.html" data-cat="calculator" data-featured="0" data-search="电容器安全放电计算器 计算电容器通过电阻放电到安全电压所需的时间，或反算所需的放电电阻。 电容 放电 安全电压 放电电阻 时间常数 capacitor discharge bleeder 电路计算 capacitor-safety-discharge" style="--hue:190;--i:15">
         <span class="tool-icon" aria-hidden="true">放电</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">电容器安全放电计算器</span>
-          <span class="tool-card-desc">计算电容器通过电阻放电到安全电压所需的时间，或反算所需的放电电阻。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">电容器安全放电计算器</span>
       </a>
       <a class="tool-card" href="calculators/current-divider.html" data-cat="calculator" data-featured="0" data-search="分流器计算器 已知总电流和多个并联电阻，计算每条支路的电流。 分流 分流器 并联 电流 支路电流 current divider 电路计算 current-divider" style="--hue:216;--i:16">
         <span class="tool-icon" aria-hidden="true">I∥</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">分流器计算器</span>
-          <span class="tool-card-desc">已知总电流和多个并联电阻，计算每条支路的电流。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">分流器计算器</span>
       </a>
       <a class="tool-card" href="calculators/three-phase.html" data-cat="calculator" data-featured="0" data-search="三相计算器 估算三角/星形接法三相系统的线电压、线电流、相电压、相电流及有功、无功、视在功率。 三相 功率 线电压 相电压 星形 三角 有功功率 无功功率 三相电 电路计算 three-phase" style="--hue:222;--i:17">
         <span class="tool-icon" aria-hidden="true">3~</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">三相计算器</span>
-          <span class="tool-card-desc">估算三角/星形接法三相系统的线电压、线电流、相电压、相电流及有功、无功、视在功率。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">三相计算器</span>
       </a>
       <a class="tool-card" href="calculators/reactance.html" data-cat="calculator" data-featured="0" data-search="电抗计算器 计算指定频率下电感或电容的电抗（感抗 / 容抗）与导纳。 电抗 感抗 容抗 导纳 电感 电容 频率 reactance admittance 电路计算 reactance" style="--hue:300;--i:18">
         <span class="tool-icon" aria-hidden="true">Xc</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">电抗计算器</span>
-          <span class="tool-card-desc">计算指定频率下电感或电容的电抗（感抗 / 容抗）与导纳。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">电抗计算器</span>
       </a>
       <a class="tool-card" href="calculators/attenuator.html" data-cat="calculator" data-featured="0" data-search="衰减器计算器 输入衰减量与系统阻抗，计算 π 型、桥接 t 型、反射式和 t 型衰减器的电阻值。 衰减器 衰减 db pi π 型 t 型 桥接 t 反射式 射频 attenuator 电路计算 attenuator" style="--hue:268;--i:19">
         <span class="tool-icon" aria-hidden="true">dB</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">衰减器计算器</span>
-          <span class="tool-card-desc">输入衰减量与系统阻抗，计算 π 型、桥接 T 型、反射式和 T 型衰减器的电阻值。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">电路计算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">衰减器计算器</span>
       </a>
       <a class="tool-card" href="calculators/inductance.html" data-cat="conversion" data-featured="0" data-search="电感换算 亨、毫亨、微亨、纳亨、皮亨之间的电感单位换算。 电感 亨 毫亨 微亨 纳亨 皮亨 inductance henry 单位换算 inductance" style="--hue:178;--i:20">
         <span class="tool-icon" aria-hidden="true">µH</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">电感换算</span>
-          <span class="tool-card-desc">亨、毫亨、微亨、纳亨、皮亨之间的电感单位换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">电感换算</span>
       </a>
       <a class="tool-card" href="calculators/frequency-wavelength.html" data-cat="conversion" data-featured="0" data-search="频率波长换算 在频率与波长之间换算，并给出对应的 itu 频段名称。 频率 波长 射频 itu 频段 frequency wavelength 单位换算 frequency-wavelength" style="--hue:188;--i:21">
         <span class="tool-icon" aria-hidden="true">λ</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">频率波长换算</span>
-          <span class="tool-card-desc">在频率与波长之间换算，并给出对应的 ITU 频段名称。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">频率波长换算</span>
       </a>
       <a class="tool-card" href="calculators/dbm-watts.html" data-cat="conversion" data-featured="0" data-search="dbm 和瓦特转换 射频功率在 dbm、dbw、瓦特、毫瓦与微瓦之间换算。 dbm dbw 瓦特 瓦 射频 功率 毫瓦 微瓦 rf power 单位换算 dbm-watts" style="--hue:286;--i:22">
         <span class="tool-icon" aria-hidden="true">dBm</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">dBm 和瓦特转换</span>
-          <span class="tool-card-desc">射频功率在 dBm、dBW、瓦特、毫瓦与微瓦之间换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">dBm 和瓦特转换</span>
       </a>
       <a class="tool-card" href="calculators/number-conversion.html" data-cat="conversion" data-featured="0" data-search="数字转换 在十进制、十六进制、八进制、二进制之间转换，并进行二进制左移/右移。 进制 转换 二进制 十六进制 八进制 十进制 位移 bit shift number conversion 单位换算 number-conversion" style="--hue:276;--i:23">
         <span class="tool-icon" aria-hidden="true">0x</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">数字转换</span>
-          <span class="tool-card-desc">在十进制、十六进制、八进制、二进制之间转换，并进行二进制左移/右移。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">数字转换</span>
       </a>
       <a class="tool-card" href="calculators/wire-size.html" data-cat="conversion" data-featured="0" data-search="线径换算器 在 awg 线规号数、直径与截面积（mm²、cma、in²）之间互相换算。 awg 线径 线规 导线 直径 截面积 cma wire size gauge 单位换算 wire-size" style="--hue:48;--i:24">
         <span class="tool-icon" aria-hidden="true">AWG</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">线径换算器</span>
-          <span class="tool-card-desc">在 AWG 线规号数、直径与截面积（mm²、CMA、in²）之间互相换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">线径换算器</span>
       </a>
       <a class="tool-card" href="calculators/temperature.html" data-cat="conversion" data-featured="0" data-search="温度换算 摄氏度、华氏度、开尔文、兰氏度之间的温度换算。 温度 摄氏 华氏 开尔文 兰氏 temperature celsius fahrenheit 单位换算 temperature" style="--hue:24;--i:25">
         <span class="tool-icon" aria-hidden="true">°C</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">温度换算</span>
-          <span class="tool-card-desc">摄氏度、华氏度、开尔文、兰氏度之间的温度换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">温度换算</span>
       </a>
       <a class="tool-card" href="calculators/length.html" data-cat="conversion" data-featured="0" data-search="长度换算 公里、米、厘米、毫米、英里、码、英尺、英寸等公制与英制长度单位换算。 长度 米 英寸 英尺 英里 千米 length inch feet 单位换算 length" style="--hue:195;--i:26">
         <span class="tool-icon" aria-hidden="true">cm</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">长度换算</span>
-          <span class="tool-card-desc">公里、米、厘米、毫米、英里、码、英尺、英寸等公制与英制长度单位换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">长度换算</span>
       </a>
       <a class="tool-card" href="calculators/weight.html" data-cat="conversion" data-featured="0" data-search="重量换算 千克、克、毫克、磅、盎司、吨等重量单位换算。 重量 质量 千克 克 磅 盎司 吨 weight mass pound 单位换算 weight" style="--hue:152;--i:27">
         <span class="tool-icon" aria-hidden="true">kg</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">重量换算</span>
-          <span class="tool-card-desc">千克、克、毫克、磅、盎司、吨等重量单位换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">重量换算</span>
       </a>
       <a class="tool-card" href="calculators/volume.html" data-cat="conversion" data-featured="0" data-search="体积换算 升、毫升、立方米、加仑、品脱、盎司（液量）等体积与容量单位换算。 体积 容量 升 毫升 加仑 品脱 夸脱 volume gallon liter 单位换算 volume" style="--hue:200;--i:28">
         <span class="tool-icon" aria-hidden="true">L</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">体积换算</span>
-          <span class="tool-card-desc">升、毫升、立方米、加仑、品脱、盎司（液量）等体积与容量单位换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">体积换算</span>
       </a>
       <a class="tool-card" href="calculators/pressure.html" data-cat="conversion" data-featured="0" data-search="压力换算 帕、千帕、兆帕、巴、大气压、psi、毫米汞柱、毫米水柱等压力单位换算。 压力 压强 帕 巴 psi 大气压 毫米汞柱 pressure bar atm 单位换算 pressure" style="--hue:210;--i:29">
         <span class="tool-icon" aria-hidden="true">Pa</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">压力换算</span>
-          <span class="tool-card-desc">帕、千帕、兆帕、巴、大气压、psi、毫米汞柱、毫米水柱等压力单位换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">压力换算</span>
       </a>
       <a class="tool-card" href="calculators/energy.html" data-cat="conversion" data-featured="0" data-search="能量转换 焦耳、千焦、卡路里、千瓦时、英热单位（btu）、电子伏特等能量单位换算。 能量 焦耳 卡路里 千瓦时 btu 英热单位 电子伏特 energy joule calorie 单位换算 energy" style="--hue:38;--i:30">
         <span class="tool-icon" aria-hidden="true">J</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">能量转换</span>
-          <span class="tool-card-desc">焦耳、千焦、卡路里、千瓦时、英热单位（BTU）、电子伏特等能量单位换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">能量转换</span>
       </a>
       <a class="tool-card" href="calculators/force.html" data-cat="conversion" data-featured="0" data-search="力的换算 牛顿、千牛、千克力、磅力、达因等机械力单位的换算。 力 牛顿 千牛 千克力 磅力 达因 force newton lbf 单位换算 force" style="--hue:262;--i:31">
         <span class="tool-icon" aria-hidden="true">N</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">力的换算</span>
-          <span class="tool-card-desc">牛顿、千牛、千克力、磅力、达因等机械力单位的换算。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">力的换算</span>
       </a>
       <a class="tool-card" href="calculators/fractions.html" data-cat="conversion" data-featured="0" data-search="小数分数换算 把小数转换为指定分母上限内最接近的分数，也可以把分数换算成小数。 小数 分数 换算 分母 fraction decimal 单位换算 fractions" style="--hue:320;--i:32">
         <span class="tool-icon" aria-hidden="true">½</span>
-        <span class="tool-card-content">
-          <span class="tool-card-title">小数分数换算</span>
-          <span class="tool-card-desc">把小数转换为指定分母上限内最接近的分数，也可以把分数换算成小数。</span>
-        </span>
-        <span class="tool-card-footer">
-          <span class="tool-card-tag">单位换算</span>
-          <span class="tool-card-arrow" aria-hidden="true">→</span>
-        </span>
+        <span class="tool-card-title">小数分数换算</span>
       </a>
       </div>
       <div class="empty-state" id="empty-state" hidden>
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="15"/><path d="M38.5 38.5L52 52"/><path d="M21 27h12M27 21v12" opacity=".55"/></svg>
         <h3>没有找到匹配的工具</h3>
-        <p>换一个关键词，或者清除筛选后再看看。</p>
         <button class="btn" id="empty-reset" type="button">清除筛选</button>
       </div>
     </div>
@@ -459,12 +205,7 @@
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-brand">
-      <span class="brand-mark brand-mark--sm" aria-hidden="true">Ω</span>
-      <span>电路计算器</span>
-    </div>
-    <p class="footer-copy">独立实现的纯前端工具集：33 个电子计算与单位换算工具都在浏览器本地运行，输入的数据不会离开你的设备。</p>
-    <p class="footer-meta">© 2026 电路计算器 · 无需登录 · 无追踪</p>
+    <span>© 2026 电路计算器</span>
   </div>
 </footer>
 <script src="assets/js/bundle.js"></script>

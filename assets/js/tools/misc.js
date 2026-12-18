@@ -50,8 +50,8 @@ const wavelengthTool = {
   keywords: ['频率', '波长', '射频', 'ITU', '频段', 'frequency', 'wavelength'],
   kind: 'calc',
   fields: [
-    { key: 'f', label: '频率 f', type: 'unitNumber', units: FREQ_F, default: 100, defaultUnit: 'mhz', placeholder: '输入频率…', clears: ['lambda'] },
-    { key: 'lambda', label: '波长 λ', type: 'unitNumber', units: LAMBDA_UNITS, default: '', defaultUnit: 'm', placeholder: '留空则由频率计算', hint: '填写波长可由频率反推（会清空频率框）', clears: ['f'] },
+    { key: 'f', label: '频率 f', type: 'unitNumber', units: FREQ_F, default: 100, defaultUnit: 'mhz', clears: ['lambda'] },
+    { key: 'lambda', label: '波长 λ', type: 'unitNumber', units: LAMBDA_UNITS, default: '', defaultUnit: 'm', clears: ['f'] },
   ],
   compute(v) {
     let f = v.f, lambda = v.lambda;
@@ -77,7 +77,7 @@ const wavelengthTool = {
       results: [
         { label: '波长 λ', value: engineer(lambda, [{ factor: 1e-3, label: 'mm' }, { factor: 1, label: 'm' }, { factor: 1e3, label: 'km' }]), primary: primaryLabel === 'freq' },
         { label: '频率 f', value: engineer(f, FREQ_UNITS), primary: primaryLabel === 'lambda' },
-        { label: 'ITU 频段', value: band.name, hint: band.range ? `${band.range}${band.use ? ' · ' + band.use : ''}` : '' },
+        { label: 'ITU 频段', value: band.name },
         { label: '周期 T = 1/f', value: engineer(1 / f, TIME_UNITS) },
       ],
       message,
@@ -87,7 +87,7 @@ const wavelengthTool = {
   notes: `
     <p>真空中频率与波长的关系为：</p>
     <div class="formula">λ = c / f　　c ≈ 2.9979×10⁸ m/s</div>
-    <p>填写频率或波长中的任意一个，另一个会自动计算。频率越高，波长越短。</p>
+    <p>频率越高，波长越短。</p>
     <p>本工具按 <strong>ITU 射频频段</strong>给出常用名称（VLF、LF、MF、HF、VHF、UHF、SHF、EHF 等）。ITU 的正式频率划分还随区域（1、2、3 区）与业务类型不同，具体分配请查阅 ITU 频率划分表。</p>
     <div class="formula">λ(m) ≈ 300 / f(MHz)</div>
   `,
@@ -157,7 +157,7 @@ const fractionTool = {
   keywords: ['小数', '分数', '换算', '分母', 'fraction', 'decimal'],
   kind: 'calc',
   fields: [
-    { key: 'decimal', label: '小数', type: 'number', default: 0.375, step: 'any', placeholder: '输入小数…', clears: ['fraction'] },
+    { key: 'decimal', label: '小数', type: 'number', default: 0.375, step: 'any', clears: ['fraction'] },
     {
       key: 'maxDen', label: '最大分母', type: 'select', default: '64',
       options: [
@@ -165,7 +165,7 @@ const fractionTool = {
         { value: '64', label: '1/64' }, { value: '128', label: '1/128' }, { value: '256', label: '1/256' },
       ],
     },
-    { key: 'fraction', label: '分数（可选）', type: 'text', default: '', placeholder: '如 3/8 或 2 3/8', hint: '填写分数可反算小数', clears: ['decimal'], inputMode: 'decimal' },
+    { key: 'fraction', label: '分数（可选）', type: 'text', default: '', clears: ['decimal'], inputMode: 'decimal' },
   ],
   compute(v) {
     const maxDen = Number(v.maxDen) || 64;
@@ -195,9 +195,8 @@ const fractionTool = {
     };
   },
   notes: `
-    <p>输入小数，工具会在分母不超过所选上限的分数中找出最接近的一个，并显示为带分数。</p>
     <div class="formula">例如 0.375 → 3/8，1.6（上限 32）→ 1 3/5，2.333…（上限 64）→ 7/3 或 2 1/3 的近似</div>
-    <p>反过来输入分数（如 <code>3/8</code> 或 <code>2 3/8</code>）则换算为小数。最大分母越大，结果越精确。</p>
+    <p>最大分母越大，结果越精确。</p>
   `,
 };
 
@@ -241,11 +240,11 @@ const numberTool = {
   keywords: ['进制', '转换', '二进制', '十六进制', '八进制', '十进制', '位移', 'bit shift', 'number conversion'],
   kind: 'calc',
   fields: [
-    { key: 'dec', label: '十进制', type: 'text', default: '255', placeholder: '如 255', clears: ['hex', 'oct', 'bin'], inputMode: 'numeric' },
-    { key: 'hex', label: '十六进制', type: 'text', default: '', placeholder: '如 FF', clears: ['dec', 'oct', 'bin'] },
-    { key: 'oct', label: '八进制', type: 'text', default: '', placeholder: '如 377', clears: ['dec', 'hex', 'bin'] },
-    { key: 'bin', label: '二进制', type: 'text', default: '', placeholder: '如 1111 1111', clears: ['dec', 'hex', 'oct'] },
-    { key: 'shift', label: '位移位数', type: 'number', unit: '位', default: 0, min: 0, step: 1, hint: '填 0 表示不做位移' },
+    { key: 'dec', label: '十进制', type: 'text', default: '255', clears: ['hex', 'oct', 'bin'], inputMode: 'numeric' },
+    { key: 'hex', label: '十六进制', type: 'text', default: '', clears: ['dec', 'oct', 'bin'] },
+    { key: 'oct', label: '八进制', type: 'text', default: '', clears: ['dec', 'hex', 'bin'] },
+    { key: 'bin', label: '二进制', type: 'text', default: '', clears: ['dec', 'hex', 'oct'] },
+    { key: 'shift', label: '位移位数', type: 'number', unit: '位', default: 0, min: 0, step: 1 },
     {
       key: 'direction', label: '位移方向', type: 'segmented', default: 'left',
       options: [{ value: 'left', label: '左移' }, { value: 'right', label: '右移' }],
@@ -279,14 +278,14 @@ const numberTool = {
     if (shift > 0) {
       const shifted = v.direction === 'right' ? parsed >> BigInt(shift) : parsed << BigInt(shift);
       const sv = toValues(shifted);
-      results.push({ label: `${v.direction === 'right' ? '右移' : '左移'} ${shift} 位后的十进制`, value: sv.dec, hint: '按无符号整数处理不够位时视为 0' });
+      results.push({ label: `${v.direction === 'right' ? '右移' : '左移'} ${shift} 位后的十进制`, value: sv.dec });
       results.push({ label: '移位后的十六进制', value: `0x${sv.hex}` });
       results.push({ label: '移位后的二进制', value: sv.bin });
     }
     return { results };
   },
   notes: `
-    <p>在任意一个输入框中输入数值，其余进制会自动换算（输入框留空即可）。十六进制使用 0–9 与 A–F，八进制使用 0–7，二进制使用 0–1。</p>
+    <p>十六进制使用 0–9 与 A–F，八进制使用 0–7，二进制使用 0–1。</p>
     <div class="formula">左移 n 位 = 乘以 2ⁿ　　右移 n 位 = 除以 2ⁿ（向下取整）</div>
     <p>位移位数与方向用于模拟二进制位操作。例如 255 左移 4 位得到 4080；右移 4 位得到 15。</p>
     <p class="note-muted">本工具仅处理非负整数，使用 JavaScript BigInt 计算，因此可以超出 32 位范围。二进制结果按每 4 位分组便于阅读。</p>
@@ -313,7 +312,7 @@ const wireSizeTool = {
       key: 'mode', label: '输入方式', type: 'segmented', default: 'awg',
       options: [{ value: 'awg', label: 'AWG 号数' }, { value: 'diameter', label: '直径' }, { value: 'area', label: '截面积' }],
     },
-    { key: 'awg', label: 'AWG 号数', type: 'number', default: 24, unit: 'AWG', step: 'any', hint: '范围 −3 到 40；4/0 = −3，3/0 = −2，2/0 = −1，1/0 = 0', visible: (v) => v.mode === 'awg' },
+    { key: 'awg', label: 'AWG 号数', type: 'number', default: 24, unit: 'AWG', step: 'any', visible: (v) => v.mode === 'awg' },
     { key: 'diameter', label: '导线直径', type: 'unitNumber', units: [{ id: 'mm', label: 'mm', factor: 1 }, { id: 'in', label: 'in', factor: 25.4 }], default: 0.5, defaultUnit: 'mm', visible: (v) => v.mode === 'diameter' },
     { key: 'area', label: '导线截面积', type: 'unitNumber', units: [{ id: 'mm2', label: 'mm²', factor: 1 }, { id: 'cma', label: 'CMA（圆密耳）', factor: 0.0005067074791 }, { id: 'in2', label: 'in²', factor: 645.16 }], default: 0.2, defaultUnit: 'mm2', visible: (v) => v.mode === 'area' },
   ],
@@ -348,10 +347,10 @@ const wireSizeTool = {
     const nearest = Math.max(-3, Math.min(40, Math.round(exactAwg)));
     const results = [];
     if (v.mode === 'awg') {
-      results.push({ label: '直径', value: `${fmt(dMm, 4)} mm`, primary: true, hint: '实心裸铜线标称直径' });
-      results.push({ label: 'AWG 号数', value: awgLabel(nearest), hint: '4/0 到 40' });
+      results.push({ label: '直径', value: `${fmt(dMm, 4)} mm`, primary: true });
+      results.push({ label: 'AWG 号数', value: awgLabel(nearest) });
     } else {
-      results.push({ label: 'AWG（取整）', value: awgLabel(nearest), primary: true, hint: `计算值 ${fmt(exactAwg, 4)}` });
+      results.push({ label: 'AWG（取整）', value: awgLabel(nearest), primary: true });
       results.push({ label: 'AWG 计算值', value: fmt(exactAwg, 4) });
     }
     results.push(

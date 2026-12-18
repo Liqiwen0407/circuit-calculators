@@ -205,11 +205,9 @@ function makeCopyButton(getText) {
 }
 
 function resultHead(getCopyText) {
+  if (!getCopyText) return null;
   const head = h('div', 'result-head');
-  const title = h('span', 'result-head-title');
-  title.append(h('span', 'live-dot'), document.createTextNode('实时结果'));
-  head.append(title);
-  if (getCopyText) head.append(makeCopyButton(getCopyText));
+  head.append(makeCopyButton(getCopyText));
   return head;
 }
 
@@ -338,7 +336,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
   const fieldMap = new Map(tool.fields.map((f) => [f.key, f]));
   const wrappers = new Map();
   const controls = new Map();
-  const fieldLabels = Object.fromEntries(tool.fields.map((f) => [f.key, f.label]));
 
   function initFieldState(field) {
     if (field.type === 'unitNumber') {
@@ -419,9 +416,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
       const isIgnored = ignored.has(key) && !isUsed;
       wrap.classList.toggle('is-used', isUsed);
       wrap.classList.toggle('is-ignored', isIgnored);
-      if (isUsed) wrap.title = '该参数参与了本次计算';
-      else if (isIgnored) wrap.title = '该参数与本次计算所用参数不一致，未参与计算';
-      else wrap.removeAttribute('title');
     }
   }
 
@@ -444,7 +438,7 @@ function initCalculator(tool, inputRoot, resultRoot) {
       result = { error: '计算出错，请检查输入数值。' };
     }
     renderCalcResult(resultRoot, result || { message: '请输入参数。' }, {
-      toolId: tool.id, fieldLabels, onUnitChange: refresh,
+      toolId: tool.id, onUnitChange: refresh,
     });
     applyFieldStates(result);
   }
@@ -466,7 +460,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
       input.autocomplete = 'off';
       input.spellcheck = false;
       input.value = state[field.key] ?? '';
-      if (field.placeholder) input.placeholder = field.placeholder;
       inputWrap.append(input);
       if (field.unit) {
         inputWrap.append(h('span', 'unit-chip', field.unit));
@@ -487,7 +480,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
       input.autocomplete = 'off';
       input.spellcheck = false;
       input.value = state[field.key].value;
-      if (field.placeholder) input.placeholder = field.placeholder;
       const select = h('select', 'control unit-select');
       select.setAttribute('aria-label', `${field.label}单位`);
       for (const unit of field.units) {
@@ -583,7 +575,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
           input.inputMode = 'decimal';
           input.autocomplete = 'off';
           input.spellcheck = false;
-          input.placeholder = field.placeholder || `输入${field.itemLabel || '数值'}…`;
           input.value = item.value ?? '';
           input.setAttribute('aria-label', `${field.itemLabel || field.label} 第 ${index + 1} 项`);
           const select = h('select', 'control unit-select');
@@ -597,7 +588,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
           select.value = item.unit;
           const remove = h('button', 'icon-btn', '×');
           remove.type = 'button';
-          remove.title = '移除';
           remove.setAttribute('aria-label', `移除第 ${index + 1} 项`);
           input.addEventListener('input', () => {
             item.value = input.value;
@@ -632,7 +622,6 @@ function initCalculator(tool, inputRoot, resultRoot) {
       controls.set(field.key, { rebuild: renderRows });
     }
 
-    if (field.hint) wrap.append(h('div', 'field-hint', field.hint));
     return wrap;
   }
 
@@ -660,35 +649,17 @@ function renderCalcResult(root, data, options = {}) {
       }).join('\n')
     : null;
   const head = resultHead(copyBody ? () => copyBody : null);
-  root.append(head);
+  if (head) root.append(head);
 
   if (data.error) {
     root.append(h('div', 'result-alert', data.error));
     return;
   }
   if (!results.length) {
-    root.append(h('div', 'result-empty', data.message || '输入参数后，结果会显示在这里。'));
+    if (data.message) root.append(h('div', 'result-empty', data.message));
     return;
   }
   if (data.message) root.append(h('div', 'result-note', data.message));
-
-  const usedKeys = Array.isArray(data.usedKeys) ? data.usedKeys : [];
-  const ignoredKeys = Array.isArray(data.ignoredKeys) ? data.ignoredKeys : [];
-  if (usedKeys.length || ignoredKeys.length) {
-    const usage = h('div', 'result-usage');
-    const addGroup = (caption, keys, className) => {
-      if (!keys.length) return;
-      const group = h('span', 'usage-group');
-      group.append(h('span', 'usage-caption', caption));
-      for (const key of keys) {
-        group.append(h('span', `usage-chip ${className}`, options.fieldLabels?.[key] ?? key));
-      }
-      usage.append(group);
-    };
-    addGroup('已使用：', usedKeys, 'is-used');
-    addGroup('未使用：', ignoredKeys, 'is-ignored');
-    root.append(usage);
-  }
 
   const others = results.filter((r) => r !== primary);
   const primaryEl = h('div', 'result-primary');
@@ -716,7 +687,6 @@ function renderCalcResult(root, data, options = {}) {
     primaryValueEl.textContent = valueText(primary);
   }
   primaryEl.append(primaryValueEl);
-  if (primary.hint) primaryEl.append(h('div', 'result-primary-hint', primary.hint));
   root.append(primaryEl);
 
   if (others.length) {
@@ -725,7 +695,6 @@ function renderCalcResult(root, data, options = {}) {
       const rowEl = h('div', 'result-row');
       const labelEl = h('div', 'result-row-label');
       labelEl.append(h('span', '', row.label));
-      if (row.hint) labelEl.append(h('small', '', row.hint));
       rowEl.append(labelEl, h('div', 'result-row-value', valueText(row)));
       list.append(rowEl);
     }
@@ -735,11 +704,6 @@ function renderCalcResult(root, data, options = {}) {
   if (data.table && Array.isArray(data.table.rows)) {
     const table = document.createElement('table');
     table.className = 'result-table';
-    if (data.table.caption) {
-      const cap = document.createElement('caption');
-      cap.textContent = data.table.caption;
-      table.append(cap);
-    }
     if (Array.isArray(data.table.head)) {
       const thead = document.createElement('thead');
       const tr = document.createElement('tr');
@@ -784,7 +748,6 @@ function initConverter(tool, inputRoot, resultRoot) {
   input.autocomplete = 'off';
   input.spellcheck = false;
   input.value = state.value;
-  input.placeholder = '输入数值…';
   const select = h('select', 'control unit-select');
   select.id = 'conv-unit';
   select.setAttribute('aria-label', '输入单位');
@@ -797,7 +760,6 @@ function initConverter(tool, inputRoot, resultRoot) {
   select.value = state.unit;
   row.append(input, select);
   wrap.append(row);
-  wrap.append(h('div', 'field-hint', '输入数值后，下方会同时显示所有单位的换算结果。'));
   inputRoot.append(wrap);
 
   function update() {
@@ -805,8 +767,7 @@ function initConverter(tool, inputRoot, resultRoot) {
     const unit = tool.units.find((u) => u.id === state.unit) || tool.units[0];
     const raw = parseNumber(stripUnit(state.value, unit.label));
     if (!Number.isFinite(raw)) {
-      const head = resultHead(null);
-      resultRoot.append(head, h('div', 'result-empty', '请输入一个有效的数值。'));
+      resultRoot.append(h('div', 'result-empty', '请输入一个有效的数值。'));
       return;
     }
     let base;
@@ -832,7 +793,6 @@ function initConverter(tool, inputRoot, resultRoot) {
       const rowEl = h('div', r.source ? 'result-row is-source' : 'result-row');
       const labelEl = h('div', 'result-row-label');
       labelEl.append(h('span', '', r.unit.label));
-      if (r.source) labelEl.append(h('small', '', '输入单位'));
       rowEl.append(labelEl, h('div', 'result-row-value', formatConverted(r.value)));
       list.append(rowEl);
     }

@@ -94,8 +94,8 @@ const resistorNetwork = {
     return {
       results: [
         { label: total === series ? '串联总电阻' : '并联总电阻', value: engineer(total, OHM_UNITS), primary: true },
-        { label: '串联总电阻', value: engineer(series, OHM_UNITS), hint: 'R₁ + R₂ + …' },
-        { label: '并联等效电阻', value: engineer(parallel, OHM_UNITS), hint: '1/R = 1/R₁ + 1/R₂ + …' },
+        { label: '串联总电阻', value: engineer(series, OHM_UNITS) },
+        { label: '并联等效电阻', value: engineer(parallel, OHM_UNITS) },
         { label: '电阻数量', value: String(list.length), unit: '个' },
       ],
     };
@@ -120,10 +120,10 @@ const ohmsLaw = {
   keywords: ['欧姆定律', '电压', '电流', '电阻', '功率', 'V=IR', 'ohm', 'power'],
   kind: 'calc',
   fields: [
-    { key: 'v', label: '电压 V', type: 'unitNumber', units: V_UNITS, default: 12, defaultUnit: 'v', placeholder: '输入电压…' },
-    { key: 'i', label: '电流 I', type: 'unitNumber', units: I_UNITS, default: '', defaultUnit: 'a', placeholder: '输入电流…' },
-    { key: 'r', label: '电阻 R', type: 'unitNumber', units: R_UNITS, default: 1, defaultUnit: 'kohm', placeholder: '输入电阻…' },
-    { key: 'p', label: '功率 P', type: 'unitNumber', units: P_UNITS, default: '', defaultUnit: 'w', placeholder: '输入功率…' },
+    { key: 'v', label: '电压 V', type: 'unitNumber', units: V_UNITS, default: 12, defaultUnit: 'v' },
+    { key: 'i', label: '电流 I', type: 'unitNumber', units: I_UNITS, default: '', defaultUnit: 'a' },
+    { key: 'r', label: '电阻 R', type: 'unitNumber', units: R_UNITS, default: 1, defaultUnit: 'kohm' },
+    { key: 'p', label: '功率 P', type: 'unitNumber', units: P_UNITS, default: '', defaultUnit: 'w' },
   ],
   compute(v) {
     const m = { v: v.v, i: v.i, r: v.r, p: v.p };
@@ -166,18 +166,16 @@ const ohmsLaw = {
     const off = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-15) > 0.01;
     const changed = known.filter((k) => !used.has(k) && off(m[k], input[k]));
     if (known.length >= 3 && changed.length) {
-      message = '提示：输入的已知量彼此不一致，结果按部分输入推算，请检查数据。';
+      message = '输入的已知量不一致，部分输入未参与计算。';
       usedKeys = known.filter((k) => used.has(k));
       ignoredKeys = known.filter((k) => !used.has(k));
     }
 
     const order = ['r', 'i', 'v', 'p'];
     const primaryKey = order.find((k) => !provided[k]);
-    const ignoredSet = new Set(ignoredKeys || []);
     const row = (k, label, value) => ({
       label,
       value,
-      hint: provided[k] && !ignoredSet.has(k) ? '已知' : '计算值',
       primary: k === primaryKey,
     });
     return {
@@ -194,8 +192,6 @@ const ohmsLaw = {
   notes: `
     <p>欧姆定律描述电压、电流和电阻之间的关系；结合电功率公式，可以在已知任意两个量的情况下求出其余量。</p>
     <div class="formula">V = I · R　　P = V · I = I²·R = V² / R</div>
-    <p>填写四个输入框中的任意两个（其余留空）即可。例如输入 12 V 和 1 kΩ，会得到 12 mA 与 144 mW。</p>
-    <p>该工具只处理正值；若三个以上的数值互相矛盾，会给出提示，但仍按其中一组输入计算，参与本次计算的参数会高亮为绿色，未采用的参数会高亮为红色。</p>
   `,
 };
 
@@ -214,7 +210,7 @@ const voltageDivider = {
     { key: 'v1', label: '输入电压 V1', type: 'unitNumber', units: V_UNITS, default: 12, defaultUnit: 'v' },
     rField('r1', '电阻 R1', 1, 'kohm'),
     rField('r2', '电阻 R2', 1, 'kohm'),
-    rField('r3', '负载电阻 R3（可选）', '', 'kohm', { placeholder: '留空表示空载' }),
+    rField('r3', '负载电阻 R3（可选）', '', 'kohm', { }),
   ],
   compute(v) {
     const { v1, r1, r2, r3 } = v;
@@ -238,7 +234,7 @@ const voltageDivider = {
       { label: 'R1 功耗', value: engineer(pR1, POWER_UNITS) },
     ];
     if (loaded) {
-      results.push({ label: '空载输出电压', value: engineer(voutOpen, VOLT_UNITS), hint: '去掉负载时的输出' });
+      results.push({ label: '空载输出电压', value: engineer(voutOpen, VOLT_UNITS) });
       results.push({ label: '负载功率', value: engineer(pOut, POWER_UNITS) });
       results.push({ label: '效率 η', value: `${fmt((pOut / pTotal) * 100, 4)} %` });
     } else {
@@ -278,7 +274,7 @@ const filterTool = {
     rField('r', '电阻 R', 1, 'kohm'),
     { key: 'c', label: '电容 C', type: 'unitNumber', units: C_UNITS, default: 100, defaultUnit: 'nf', visible: (v) => v.circuit === 'RC' || v.circuit === 'LC' },
     { key: 'l', label: '电感 L', type: 'unitNumber', units: L_UNITS, default: 10, defaultUnit: 'mh', visible: (v) => v.circuit === 'RL' || v.circuit === 'LC' },
-    { key: 'f', label: '截止频率（可选）', type: 'unitNumber', units: FREQ_UNITS_F, default: '', defaultUnit: 'khz', placeholder: '留空则自动计算', hint: '填入目标频率可反算缺少的元件值' },
+    { key: 'f', label: '截止频率（可选）', type: 'unitNumber', units: FREQ_UNITS_F, default: '', defaultUnit: 'khz' },
   ],
   compute(v) {
     const { circuit, pass } = v;
@@ -332,7 +328,7 @@ const filterTool = {
     }
 
     const results = [
-      { label: '截止频率 f_c（-3 dB）', value: engineer(f, FREQ_UNITS), primary: true, hint: solved === 'f' ? '由元件参数计算' : '由输入的目标频率' },
+      { label: '截止频率 f_c（-3 dB）', value: engineer(f, FREQ_UNITS), primary: true },
       { label: '电阻 R', value: engineer(R, OHM_UNITS) },
     ];
     if (circuit === 'RC') results.push({ label: '电容 C', value: engineer(C, CAP_UNITS) });
@@ -345,13 +341,13 @@ const filterTool = {
     if (circuit === 'RC') results.push({ label: '时间常数 τ = RC', value: engineer(R * C, TIME_UNITS) });
     if (circuit === 'RL') results.push({ label: '时间常数 τ = L/R', value: engineer(L / R, TIME_UNITS) });
     results.push({ label: '通带', value: pass === 'low' ? '低于 f_c 的频率' : '高于 f_c 的频率' });
-    if (isNum(v.f) && solved !== 'f') results.push({ label: '目标截止频率', value: engineer(v.f, FREQ_UNITS), hint: '用于反算元件' });
+    if (isNum(v.f) && solved !== 'f') results.push({ label: '目标截止频率', value: engineer(v.f, FREQ_UNITS) });
     return { results, message: warn.join(' '), ...(usedKeys.length ? { usedKeys, ignoredKeys } : {}) };
   },
   notes: `
     <p>一阶无源滤波器的截止频率（幅度下降 3 dB，约为原来的 70.7%）由元件值决定：</p>
     <div class="formula">RC：f<sub>c</sub> = 1 / (2πRC)　　RL：f<sub>c</sub> = R / (2πL)　　LC：f<sub>c</sub> = 1 / (2π√(LC))</div>
-    <p>低通滤波器允许低于 f_c 的信号通过；高通滤波器允许高于 f_c 的信号通过。输入其中两个量，第三个量会自动求出。</p>
+    <p>低通滤波器允许低于 f_c 的信号通过；高通滤波器允许高于 f_c 的信号通过。</p>
     <p class="note-muted">这里的 LC 结果按理想无损元件、2 阶低通/高通拓扑估算；实际响应还要考虑元件寄生参数与负载效应。</p>
   `,
 };
@@ -384,9 +380,8 @@ const timer555 = {
       const t = 1.1 * r1 * c;
       return {
         results: [
-          { label: '输出脉冲宽度 T', value: engineer(t, TIME_UNITS), primary: true, hint: 'T = 1.1 × R1 × C1' },
+          { label: '输出脉冲宽度 T', value: engineer(t, TIME_UNITS), primary: true },
           { label: 'R1 × C1 时间常数', value: engineer(r1 * c, TIME_UNITS) },
-          { label: '说明', value: '触发后输出一个高电平脉冲' },
         ],
       };
     }
@@ -399,10 +394,10 @@ const timer555 = {
     const duty = (tHigh / period) * 100;
     return {
       results: [
-        { label: '输出频率 f', value: engineer(freq, FREQ_UNITS), primary: true, hint: 'f = 1.44 / ((R1 + 2R2) × C1)' },
+        { label: '输出频率 f', value: engineer(freq, FREQ_UNITS), primary: true },
         { label: '高电平时间', value: engineer(tHigh, TIME_UNITS) },
         { label: '低电平时间', value: engineer(tLow, TIME_UNITS) },
-        { label: '占空比', value: `${fmt(duty, 4)} %`, hint: '(R1 + R2) / (R1 + 2R2)' },
+        { label: '占空比', value: `${fmt(duty, 4)} %` },
         { label: '周期', value: engineer(period, TIME_UNITS) },
       ],
     };
@@ -448,33 +443,26 @@ const attenuatorTool = {
     if (Z <= 0) return { error: '阻抗必须大于 0 Ω。' };
     const K = Math.pow(10, A / 20);
     if (!Number.isFinite(K) || K === 1) return { error: '衰减量超出可计算范围。' };
-    let r1, r2, roles;
+    let r1, r2;
     if (v.type === 'pi') {
       r1 = Z * (K + 1) / (K - 1);
       r2 = Z * (K - 1 / K) / 2;
-      roles = ['并联分流电阻 R1（输入、输出各一只）', '串联电阻 R2'];
     } else if (v.type === 'bridged') {
       r1 = Z * (K - 1);
       r2 = Z / (K - 1);
-      roles = ['电阻 R1', '电阻 R2'];
     } else if (v.type === 'reflection') {
       r1 = Z * (K + 1) / (K - 1);
       r2 = Z * (K - 1) / (K + 1);
-      roles = ['电阻 R1（大于 Z₀ 的解）', '电阻 R2（小于 Z₀ 的解）'];
     } else {
       r1 = Z * (K - 1) / (K + 1);
       r2 = 2 * Z * K / (K * K - 1);
-      roles = ['串联电阻 R1（输入、输出各一只）', '并联电阻 R2'];
     }
     const results = [
-      { label: 'R1', value: engineer(r1, OHM_UNITS), primary: true, hint: roles[0] },
-      { label: 'R2', value: engineer(r2, OHM_UNITS), hint: roles[1] },
-      { label: '衰减量', value: `${fmt(A, 4)} dB`, hint: `K = ${fmt(K, 5)}（电压比）` },
+      { label: 'R1', value: engineer(r1, OHM_UNITS), primary: true },
+      { label: 'R2', value: engineer(r2, OHM_UNITS) },
+      { label: '衰减量', value: `${fmt(A, 4)} dB` },
       { label: '系统阻抗', value: engineer(Z, OHM_UNITS) },
     ];
-    if (v.type === 'reflection') {
-      results.push({ label: '说明', value: '两个解分别对应阻值高于/低于 Z₀，按实际选取' });
-    }
     return { results };
   },
   notes: `
@@ -515,11 +503,11 @@ const batteryLife = {
     const hours = cap / cur;
     return {
       results: [
-        { label: '预计电池续航时间', value: `${fmt(hours, 5)} 小时`, primary: true, hint: `${fmt(cap * 1000, 5)} mAh ÷ ${fmt(cur * 1000, 5)} mA` },
+        { label: '预计电池续航时间', value: `${fmt(hours, 5)} 小时`, primary: true },
         { label: '约合小时', value: `${fmt(hours, 5)} 小时` },
         { label: '约合天', value: `${fmt(hours / 24, 5)} 天` },
         { label: '约合年', value: `${fmt(hours / (24 * 365), 4)} 年` },
-        { label: '电池能量', value: engineer(cap * 3.7, [{ factor: 1, label: 'Wh' }, { factor: 1e3, label: 'kWh' }]) + '（按 3.7 V 估算）', hint: '仅作参考，实际取决于电池化学体系' },
+        { label: '电池能量', value: engineer(cap * 3.7, [{ factor: 1, label: 'Wh' }, { factor: 1e3, label: 'kWh' }]) + '（按 3.7 V 估算）' },
       ],
     };
   },
@@ -527,7 +515,7 @@ const batteryLife = {
     <p>续航时间由容量除以平均电流得到：</p>
     <div class="formula">t = 容量 (mAh) / 平均电流 (mA)</div>
     <p>换算关系：1 天 = 24 小时，1 周 = 168 小时，1 月按 30 天计，1 年按 365 天计。</p>
-    <p class="note-muted">实际续航还受电池自放电、温度、放电倍率、DC-DC 转换效率以及电流峰值影响。若电池数据以 Wh 给出，可先用 Wh ÷ 标称电压换算为 Ah。</p>
+    <p class="note-muted">实际续航还受电池自放电、温度、放电倍率、DC-DC 转换效率以及电流峰值影响。</p>
   `,
 };
 
@@ -562,9 +550,9 @@ const ledResistor = {
     const actualI = drop / R24;
     return {
       results: [
-        { label: '所需串联电阻', value: engineer(R, OHM_UNITS), primary: true, hint: `R = (${fmt(vs, 4)} V − ${fmt(totalVf, 4)} V) ÷ ${fmt(v.if * 1000, 4)} mA` },
-        { label: '最接近的 E24 标准值', value: engineer(R24, OHM_UNITS), hint: '不小于计算值的最小 E24 电阻' },
-        { label: '电阻功耗', value: engineer(P, POWER_UNITS), hint: '建议选择额定功率为计算值 2–10 倍的电阻' },
+        { label: '所需串联电阻', value: engineer(R, OHM_UNITS), primary: true },
+        { label: '最接近的 E24 标准值', value: engineer(R24, OHM_UNITS) },
+        { label: '电阻功耗', value: engineer(P, POWER_UNITS) },
         { label: '使用标准值时的实际电流', value: engineer(actualI, AMP_UNITS) },
         { label: 'LED 总正向压降', value: `${fmt(totalVf, 4)} V` },
         { label: '电源余量', value: `${fmt(drop, 4)} V` },
