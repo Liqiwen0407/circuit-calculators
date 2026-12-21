@@ -13,8 +13,7 @@ const PREFIXES = {
   m: 1e-3, k: 1e3, K: 1e3, M: 1e6, G: 1e9, T: 1e12,
 };
 
-/** Parse a user-typed number. Accepts thousands separators and one SI prefix ("4k7" is not supported, "4.7k" is). */
-function parseNumber(input) {
+/** Parse a user-typed number. Accepts thousands separators and one SI prefix ("4k7" is not supported, "4.7k" is). */function parseNumber(input) {
   if (typeof input === 'number') return input;
   if (input === null || input === undefined) return NaN;
   let s = String(input).trim().replace(/[,\u3000\s_]/g, '');
@@ -30,8 +29,7 @@ function parseNumber(input) {
   return n;
 }
 
-/** True when the value is a usable finite number. */
-const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+/** True when the value is a usable finite number. */const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 
 const SUPERSCRIPT = {
   '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
@@ -50,8 +48,7 @@ function groupThousands(s) {
   return (neg ? '-' : '') + grouped + (fracPart ? '.' + fracPart : '');
 }
 
-/** Format a number for display with significant digits, grouping and ×10ⁿ for extremes. */
-function fmt(value, digits = 6) {
+/** Format a number for display with significant digits, grouping and ×10ⁿ for extremes. */function fmt(value, digits = 6) {
   if (typeof value === 'string') return value;
   if (value === null || value === undefined || typeof value !== 'number') return '—';
   if (Number.isNaN(value)) return '—';
@@ -67,62 +64,53 @@ function fmt(value, digits = 6) {
   return groupThousands(s);
 }
 
-/** Format using the most suitable prefix of an ordered unit table, e.g. engineer(1500, OHM_UNITS) -> "1.5 kΩ". */
-function engineer(value, units, digits = 6) {
+/** Format using the most suitable prefix of an ordered unit table, e.g. engineer(1500, OHM_UNITS) -> "1.5 kΩ". */function engineer(value, units, digits = 6) {
   if (!isNum(value)) return '—';
   if (value === 0) return `0 ${units[0].label}`;
   const abs = Math.abs(value);
   let chosen = units[0];
   for (const u of units) if (abs >= u.factor * (1 - 1e-12)) chosen = u;
   return `${fmt(value / chosen.factor, digits)} ${chosen.label}`;
-}
-const OHM_UNITS = [
+}const OHM_UNITS = [
   { factor: 1, label: 'Ω' },
   { factor: 1e3, label: 'kΩ' },
   { factor: 1e6, label: 'MΩ' },
   { factor: 1e9, label: 'GΩ' },
-];
-const CAP_UNITS = [
+];const CAP_UNITS = [
   { factor: 1e-15, label: 'fF' },
   { factor: 1e-12, label: 'pF' },
   { factor: 1e-9, label: 'nF' },
   { factor: 1e-6, label: 'µF' },
   { factor: 1e-3, label: 'mF' },
   { factor: 1, label: 'F' },
-];
-const IND_UNITS = [
+];const IND_UNITS = [
   { factor: 1e-12, label: 'pH' },
   { factor: 1e-9, label: 'nH' },
   { factor: 1e-6, label: 'µH' },
   { factor: 1e-3, label: 'mH' },
   { factor: 1, label: 'H' },
-];
-const FREQ_UNITS = [
+];const FREQ_UNITS = [
   { factor: 1, label: 'Hz' },
   { factor: 1e3, label: 'kHz' },
   { factor: 1e6, label: 'MHz' },
   { factor: 1e9, label: 'GHz' },
   { factor: 1e12, label: 'THz' },
-];
-const TIME_UNITS = [
+];const TIME_UNITS = [
   { factor: 1e-9, label: 'ns' },
   { factor: 1e-6, label: 'µs' },
   { factor: 1e-3, label: 'ms' },
   { factor: 1, label: 's' },
   { factor: 60, label: 'min' },
   { factor: 3600, label: 'h' },
-];
-const POWER_UNITS = [
+];const POWER_UNITS = [
   { factor: 1e-3, label: 'mW' },
   { factor: 1, label: 'W' },
   { factor: 1e3, label: 'kW' },
-];
-const VOLT_UNITS = [
+];const VOLT_UNITS = [
   { factor: 1e-3, label: 'mV' },
   { factor: 1, label: 'V' },
   { factor: 1e3, label: 'kV' },
-];
-const AMP_UNITS = [
+];const AMP_UNITS = [
   { factor: 1e-6, label: 'µA' },
   { factor: 1e-3, label: 'mA' },
   { factor: 1, label: 'A' },
@@ -132,8 +120,7 @@ const AMP_UNITS = [
 /** E24 resistor series (used to suggest a real-world value). */
 const E24 = [1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
 
-/** Smallest E24 value that is >= value. */
-function nextE24(value) {
+/** Smallest E24 value that is >= value. */function nextE24(value) {
   if (!(value > 0) || !Number.isFinite(value)) return NaN;
   const exp = Math.floor(Math.log10(value));
   const base = 10 ** exp;
@@ -142,11 +129,9 @@ function nextE24(value) {
   return 10 * base;
 }
 
-/** Clamp helper. */
-const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+/** Clamp helper. */const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-/** Escape text for safe HTML interpolation. */
-function escapeHtml(str) {
+/** Escape text for safe HTML interpolation. */function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -163,8 +148,7 @@ function escapeHtml(str) {
  * UI shows the typed value in every unit at once.
  */
 
-const factorUnits = (pairs) => pairs.map(([id, label, factor]) => ({ id, label, factor }));
-const convertTools = [
+const factorUnits = (pairs) => pairs.map(([id, label, factor]) => ({ id, label, factor }));const convertTools = [
   {
     id: 'capacitance',
     title: '电容换算',
@@ -454,53 +438,44 @@ const convertTools = [
 
 /* ---------------------------------------------------------------- assets/js/tools/circuit-basic.js */
 
-/* ---------------------------------------------------------------- units for inputs */
-const R_UNITS = [
+/* ---------------------------------------------------------------- units for inputs */const R_UNITS = [
   { id: 'ohm', label: 'Ω', factor: 1 },
   { id: 'kohm', label: 'kΩ', factor: 1e3 },
   { id: 'mohm', label: 'MΩ', factor: 1e6 },
-];
-const C_UNITS = [
+];const C_UNITS = [
   { id: 'f', label: 'F', factor: 1 },
   { id: 'mf', label: 'mF', factor: 1e-3 },
   { id: 'uf', label: 'µF', factor: 1e-6 },
   { id: 'nf', label: 'nF', factor: 1e-9 },
   { id: 'pf', label: 'pF', factor: 1e-12 },
-];
-const L_UNITS = [
+];const L_UNITS = [
   { id: 'h', label: 'H', factor: 1 },
   { id: 'mh', label: 'mH', factor: 1e-3 },
   { id: 'uh', label: 'µH', factor: 1e-6 },
   { id: 'nh', label: 'nH', factor: 1e-9 },
-];
-const V_UNITS = [
+];const V_UNITS = [
   { id: 'v', label: 'V', factor: 1 },
   { id: 'mv', label: 'mV', factor: 1e-3 },
   { id: 'kv', label: 'kV', factor: 1e3 },
-];
-const I_UNITS = [
+];const I_UNITS = [
   { id: 'a', label: 'A', factor: 1 },
   { id: 'ma', label: 'mA', factor: 1e-3 },
   { id: 'ua', label: 'µA', factor: 1e-6 },
-];
-const P_UNITS = [
+];const P_UNITS = [
   { id: 'w', label: 'W', factor: 1 },
   { id: 'mw', label: 'mW', factor: 1e-3 },
   { id: 'kw', label: 'kW', factor: 1e3 },
-];
-const FREQ_UNITS_F = [
+];const FREQ_UNITS_F = [
   { id: 'hz', label: 'Hz', factor: 1 },
   { id: 'khz', label: 'kHz', factor: 1e3 },
   { id: 'mhz', label: 'MHz', factor: 1e6 },
   { id: 'ghz', label: 'GHz', factor: 1e9 },
-];
-const TIME_UNITS_F = [
+];const TIME_UNITS_F = [
   { id: 's', label: 's', factor: 1 },
   { id: 'ms', label: 'ms', factor: 1e-3 },
   { id: 'us', label: 'µs', factor: 1e-6 },
   { id: 'ns', label: 'ns', factor: 1e-9 },
-];
-const rField = (key, label, def = 1, defUnit = 'kohm', extra = {}) => ({
+];const rField = (key, label, def = 1, defUnit = 'kohm', extra = {}) => ({
   key, label, type: 'unitNumber', units: R_UNITS, default: def, defaultUnit: defUnit, ...extra,
 });
 
@@ -1006,14 +981,12 @@ const ledResistor = {
     <p>电阻消耗的功率为 <code>P = (V电源 − n·Vf) × If</code>。为避免电阻发热过大，所选电阻的额定功率应留出充分余量（通常取计算功率的 2 至 10 倍）。</p>
     <p class="note-muted">Vf 会随温度和电流变化，设计时应查阅 LED 数据手册；多个 LED 串联时，总正向压降为 n × Vf。</p>
   `,
-};
-const circuitBasicTools = [
+};const circuitBasicTools = [
   resistorNetwork, ohmsLaw, voltageDivider, filterTool, timer555, attenuatorTool, batteryLife, ledResistor,
 ];
 
 
 /* ---------------------------------------------------------------- assets/js/tools/circuit-power.js */
-
 
 const S_UNITS = [
   { factor: 1e-6, label: 'µS' },
@@ -1632,8 +1605,7 @@ function structureLabel(type) {
     'asym-stripline': '非对称带状线（Asymmetric stripline）', 'broadside-stripline': '宽边耦合带状线（Broadside-coupled stripline）',
     'edge-stripline': '边缘耦合带状线（Edge-coupled stripline）',
   }[type] || type;
-}
-const circuitPowerTools = [
+}const circuitPowerTools = [
   capacitorDischarge, currentDivider, pcbTraceWidth, reactanceTool, capacitorNetwork,
   threePhase, timeConstant, traceImpedance,
 ];
@@ -1641,8 +1613,7 @@ const circuitPowerTools = [
 
 /* ---------------------------------------------------------------- assets/js/tools/identify.js */
 
-/** Resistor colour-code tables. */
-const COLOR_BANDS = {
+/** Resistor colour-code tables. */const COLOR_BANDS = {
   digit: [
     { value: 'black', label: '黑', hex: '#1f2937', digit: 0 },
     { value: 'brown', label: '棕', hex: '#8b4a2b', digit: 1 },
@@ -1698,16 +1669,14 @@ const TOL = Object.fromEntries(COLOR_BANDS.tolerance.map((c) => [c.value, c.tol]
 const TC = Object.fromEntries(COLOR_BANDS.tempco.map((c) => [c.value, c.tc]));
 const DIGIT = Object.fromEntries(COLOR_BANDS.digit.map((c) => [c.value, c.digit]));
 
-/** E96 series (used by the EIA-96 "01A" style marking on SMD resistors). */
-const E96 = [
+/** E96 series (used by the EIA-96 "01A" style marking on SMD resistors). */const E96 = [
   100, 102, 105, 107, 110, 113, 115, 118, 121, 124, 127, 130, 133, 137, 140, 143,
   147, 150, 154, 158, 162, 165, 169, 174, 178, 182, 187, 191, 196, 200, 205, 210,
   215, 221, 226, 232, 237, 243, 249, 255, 261, 267, 274, 280, 287, 294, 301, 309,
   316, 324, 332, 340, 348, 357, 365, 374, 383, 392, 402, 412, 422, 432, 442, 453,
   464, 475, 487, 499, 511, 523, 536, 549, 562, 576, 590, 604, 619, 634, 649, 665,
   681, 698, 715, 732, 750, 768, 787, 806, 825, 845, 866, 887, 909, 931, 953, 976,
-];
-const EIA96_MULTIPLIERS = {
+];const EIA96_MULTIPLIERS = {
   Z: 0.001, Y: 0.01, X: 0.1, A: 1, B: 10, C: 100, D: 1000, E: 10000, F: 100000,
 };
 
@@ -1969,8 +1938,7 @@ const smdCapacitorTool = {
     <p>公差字母：B=±0.1 pF、C=±0.25 pF、D=±0.5 pF、F=±1%、G=±2%、J=±5%、K=±10%、M=±20%、Z=+80/−20%。</p>
     <p>代码中含 <code>R</code> 时表示小数点，例如 <code>4R7</code> = 4.7 pF。若需在单位间换算大量数值，可使用 <a href="capacitance.html">电容换算</a>。</p>
   `,
-};
-const identifyTools = [colorCodeTool, smdResistorTool, smdCapacitorTool];
+};const identifyTools = [colorCodeTool, smdResistorTool, smdCapacitorTool];
 
 
 /* ---------------------------------------------------------------- assets/js/tools/misc.js */
@@ -2341,18 +2309,12 @@ const wireSizeTool = {
     <div class="formula">1 in = 25.4 mm　　1 CMA = 0.0005067 mm²</div>
     <p class="note-muted">表中的 AWG 为实心裸铜线的标称值；绞线、绝缘厚度和镀层会影响实际外径与载流能力。</p>
   `,
-};
-const miscTools = [wavelengthTool, fractionTool, numberTool, wireSizeTool];
+};const miscTools = [wavelengthTool, fractionTool, numberTool, wireSizeTool];
 
 
 /* ---------------------------------------------------------------- assets/js/registry.js */
 
-
-
-
-
-/** Categories shown as filter chips on the home page. */
-const CATEGORIES = [
+/** Categories shown as filter chips on the home page. */const CATEGORIES = [
   { id: 'calculator', label: '电路计算', short: '计算', description: '常用电路参数与器件参数计算' },
   { id: 'conversion', label: '单位换算', short: '换算', description: '电学与物理量单位互换' },
   { id: 'identification', label: '器件识别', short: '识别', description: '色环与丝印代码解码' },
@@ -2406,6 +2368,43 @@ const FEATURED = new Set([
   'pcb-trace-width',
 ]);
 
+/** Short labels and search aliases used only by the catalogue. */
+const DISPLAY_META = {
+  'ohms-law': { shortTitle: '欧姆定律', aliases: ['欧姆', '欧姆公式', 'VIR'], icon: 'ohm' },
+  'voltage-divider': { shortTitle: '分压', aliases: ['分压器', '电阻分压'], icon: 'divider' },
+  'parallel-series-resistor': { shortTitle: '电阻串并联', aliases: ['电阻并联', '电阻串联', '串并联', '等效电阻'], icon: 'resistor-network' },
+  'resistor-color-code': { shortTitle: '色环电阻', aliases: ['电阻色环', '色码', '色环'], icon: 'color-code' },
+  'led-series-resistor': { shortTitle: 'LED 限流电阻', aliases: ['LED限流', '限流电阻', 'LED串联'], icon: 'led' },
+  'low-high-pass-filter': { shortTitle: '低通 / 高通滤波', aliases: ['低通', '高通', '滤波', '截止频率'], icon: 'filter' },
+  '555-timer': { shortTitle: '555 定时器', aliases: ['555', '定时器', '脉宽'], icon: 'timer' },
+  capacitance: { shortTitle: '电容换算', aliases: ['电容代码', '104电容'], icon: 'capacitor' },
+  'time-constant': { shortTitle: 'RC 时间常数', aliases: ['时间常数', 'RC时间常数'], icon: 'time' },
+  'pcb-trace-width': { shortTitle: 'PCB 线宽', aliases: ['PCB线宽', '印制线宽', '走线宽度'], icon: 'pcb' },
+  'pcb-trace-impedance': { shortTitle: 'PCB 阻抗', aliases: ['PCB阻抗', '走线阻抗', '特性阻抗'], icon: 'pcb-impedance' },
+  'series-parallel-capacitor': { shortTitle: '电容串并联', aliases: ['电容并联', '电容串联', '等效电容'], icon: 'capacitor-network' },
+  'smd-resistor-code': { shortTitle: 'SMD 电阻代码', aliases: ['贴片电阻', 'SMD电阻', '电阻丝印'], icon: 'smd' },
+  'smd-capacitor-code': { shortTitle: 'SMD 电容代码', aliases: ['贴片电容', 'SMD电容', '电容丝印'], icon: 'smd-capacitor' },
+  'battery-life': { shortTitle: '电池续航', aliases: ['电池寿命', '续航时间'], icon: 'battery' },
+  'capacitor-safety-discharge': { shortTitle: '电容安全放电', aliases: ['电容放电', '安全放电'], icon: 'discharge' },
+  'current-divider': { shortTitle: '分流', aliases: ['分流器', '电流分配'], icon: 'current' },
+  'three-phase': { shortTitle: '三相功率', aliases: ['三相', '三相电'], icon: 'three-phase' },
+  reactance: { shortTitle: '电抗', aliases: ['感抗', '容抗', '导纳'], icon: 'reactance' },
+  attenuator: { shortTitle: '衰减器', aliases: ['衰减', 'π型', 'T型'], icon: 'attenuator' },
+  inductance: { shortTitle: '电感换算', aliases: ['电感单位'], icon: 'inductor' },
+  'frequency-wavelength': { shortTitle: '频率 / 波长', aliases: ['频率波长', '波长'], icon: 'wave' },
+  'dbm-watts': { shortTitle: 'dBm ↔ 瓦特', aliases: ['dBm', '分贝毫瓦', '功率换算'], icon: 'power' },
+  'number-conversion': { shortTitle: '进制转换', aliases: ['二进制', '十六进制', '进制'], icon: 'number' },
+  'wire-size': { shortTitle: 'AWG 线径', aliases: ['线径', 'AWG', '线号'], icon: 'wire' },
+  temperature: { shortTitle: '温度换算', aliases: ['摄氏', '华氏'], icon: 'temperature' },
+  length: { shortTitle: '长度换算', aliases: ['长度', '毫米', '英寸'], icon: 'length' },
+  weight: { shortTitle: '重量换算', aliases: ['重量', '质量'], icon: 'weight' },
+  volume: { shortTitle: '体积换算', aliases: ['体积', '容量'], icon: 'volume' },
+  pressure: { shortTitle: '压力换算', aliases: ['压力', '帕', 'psi'], icon: 'pressure' },
+  energy: { shortTitle: '能量换算', aliases: ['能量', '焦耳', 'BTU'], icon: 'energy' },
+  force: { shortTitle: '力换算', aliases: ['力', '牛顿'], icon: 'force' },
+  fractions: { shortTitle: '小数 / 分数', aliases: ['分数', '小数'], icon: 'fraction' },
+};
+
 const ALL = [
   ...circuitBasicTools,
   ...circuitPowerTools,
@@ -2419,13 +2418,13 @@ const missing = ORDER.filter((id) => !byId.has(id));
 if (missing.length) throw new Error('Tool ids in ORDER but not implemented: ' + missing.join(', '));
 const extra = ALL.filter((tool) => !ORDER.includes(tool.id));
 
-/** Ordered, ready-to-render tool list. */
-const calculators = ORDER.map((id) => {
+/** Ordered, ready-to-render tool list. */const calculators = ORDER.map((id) => {
   const tool = byId.get(id);
   const category = CATEGORIES.find((c) => c.id === tool.category);
   if (!category) throw new Error(`Unknown category "${tool.category}" on tool "${tool.id}"`);
   return {
     ...tool,
+    ...(DISPLAY_META[id] || {}),
     featured: FEATURED.has(tool.id),
     categoryLabel: category.label,
     /** Static path relative to the site root. */
@@ -2433,22 +2432,35 @@ const calculators = ORDER.map((id) => {
   };
 });
 
-/** Tools that exist but are not part of the curated order (kept for safety). */
-const unreferencedTools = extra;
-const getCalculator = (id) => calculators.find((tool) => tool.id === id);
-function relatedCalculators(tool, count = 3) {
+/** Tools that exist but are not part of the curated order (kept for safety). */const unreferencedTools = extra;const getCalculator = (id) => calculators.find((tool) => tool.id === id);
+
+const RELATED = {
+  'ohms-law': ['voltage-divider', 'parallel-series-resistor', 'led-series-resistor'],
+  'voltage-divider': ['ohms-law', 'parallel-series-resistor', 'led-series-resistor'],
+  'parallel-series-resistor': ['ohms-law', 'voltage-divider', 'resistor-color-code'],
+  'resistor-color-code': ['smd-resistor-code', 'parallel-series-resistor', 'ohms-law'],
+  'smd-resistor-code': ['resistor-color-code', 'smd-capacitor-code', 'parallel-series-resistor'],
+  'smd-capacitor-code': ['capacitance', 'smd-resistor-code', 'series-parallel-capacitor'],
+  capacitance: ['series-parallel-capacitor', 'time-constant', 'smd-capacitor-code'],
+  'series-parallel-capacitor': ['capacitance', 'time-constant', 'smd-capacitor-code'],
+  'pcb-trace-width': ['pcb-trace-impedance', 'wire-size', 'led-series-resistor'],
+  'pcb-trace-impedance': ['pcb-trace-width', 'wire-size', 'reactance'],
+};function relatedCalculators(tool, count = 3) {
+  const manual = (RELATED[tool.id] || [])
+    .map((id) => calculators.find((t) => t.id === id))
+    .filter(Boolean);
   const same = calculators.filter((t) => t.id !== tool.id && t.category === tool.category);
   const others = calculators.filter((t) => t.id !== tool.id && t.category !== tool.category && t.featured);
-  return [...same, ...others].slice(0, count);
+  return [...manual, ...same, ...others]
+    .filter((candidate, index, list) => list.indexOf(candidate) === index)
+    .slice(0, count);
 }
 
-/** Exposed for tests: all ids must be unique. */
-const TOOL_COUNT = calculators.length;
+/** Exposed for tests: all ids must be unique. */const TOOL_COUNT = calculators.length;
 
 
 
 /* ---------------------------------------------------------------- assets/js/app.js */
-
 
 /* ---------------------------------------------------------------- tiny DOM helpers */
 
@@ -2677,8 +2689,10 @@ function initHome() {
   const grid = $('#tool-grid');
   if (!grid) return;
   const cards = $$('.tool-card', grid);
+  const sections = $$('.tool-section', grid);
   const chips = $$('.chip');
   const search = $('#search');
+  const searchBox = search ? search.closest('.search-box') : null;
   const countEl = $('#result-count');
   const empty = $('#empty-state');
   const reset = $('#empty-reset');
@@ -2687,6 +2701,23 @@ function initHome() {
   const state = { cat: params.get('cat') || 'all', q: params.get('q') || '' };
   if (!validFilters.has(state.cat)) state.cat = 'all';
   if (search) search.value = state.q;
+  if (searchBox) searchBox.classList.toggle('has-value', Boolean(state.q.trim()));
+
+  function normalizeSearch(value) {
+    return String(value ?? '')
+      .toLowerCase()
+      .replace(/[，。；：、/\\|+_\-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function matchesSearch(card, query) {
+    if (!query) return true;
+    const terms = normalizeSearch(query).split(' ').filter(Boolean);
+    const haystack = normalizeSearch(card.dataset.search || '');
+    const compact = haystack.replace(/\s/g, '');
+    return terms.every((term) => haystack.includes(term) || compact.includes(term.replace(/\s/g, '')));
+  }
 
   function updateUrl() {
     const p = new URLSearchParams();
@@ -2698,16 +2729,19 @@ function initHome() {
   }
 
   function apply() {
-    const q = state.q.trim().toLowerCase();
+    const q = state.q.trim();
     let shown = 0;
     for (const card of cards) {
       const cat = card.dataset.cat;
       const featured = card.dataset.featured === '1';
       const catOk = state.cat === 'all' || (state.cat === 'featured' ? featured : cat === state.cat);
-      const textOk = !q || (card.dataset.search || '').includes(q);
+      const textOk = matchesSearch(card, q);
       const show = catOk && textOk;
       card.hidden = !show;
       if (show) shown += 1;
+    }
+    for (const section of sections) {
+      section.hidden = !$$('.tool-card:not([hidden])', section).length;
     }
     for (const chip of chips) {
       const active = chip.dataset.filter === state.cat;
@@ -2729,12 +2763,14 @@ function initHome() {
   if (search) {
     search.addEventListener('input', () => {
       state.q = search.value;
+      if (searchBox) searchBox.classList.toggle('has-value', Boolean(state.q.trim()));
       apply();
     });
     search.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape') {
         state.q = '';
         search.value = '';
+          if (searchBox) searchBox.classList.remove('has-value');
         apply();
       }
     });
@@ -2745,6 +2781,7 @@ function initHome() {
       state.cat = 'all';
       state.q = '';
       if (search) search.value = '';
+        if (searchBox) searchBox.classList.remove('has-value');
       apply();
       if (search) search.focus();
     });
@@ -2774,11 +2811,259 @@ function initCalcPage() {
   if (tool.kind === 'convert') {
     initConverter(tool, inputRoot, resultRoot);
   } else {
-    initCalculator(tool, inputRoot, resultRoot);
+    initCalculator(tool, inputRoot, resultRoot, $('#tool-diagram'));
   }
 }
 
-function initCalculator(tool, inputRoot, resultRoot) {
+function svgText(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function resistorValueText(value) {
+  return Number.isFinite(value) ? engineer(value, OHM_UNITS) : '—';
+}
+
+function resistorVerticalSvg(x, index, value) {
+  const label = `R${index + 1}`;
+  return `<g class="schematic-component">
+    <line class="schematic-wire" x1="${x}" y1="44" x2="${x}" y2="64" />
+    <path class="schematic-resistor" d="M ${x} 64 l -9 11 18 11 -18 11 18 11 -18 11 9 11" />
+    <line class="schematic-wire" x1="${x}" y1="130" x2="${x}" y2="184" />
+    <circle class="schematic-node" cx="${x}" cy="44" r="4" />
+    <circle class="schematic-node" cx="${x}" cy="184" r="4" />
+    <text class="schematic-label" x="${x}" y="27">${svgText(label)}</text>
+    <text class="schematic-value" x="${x}" y="211">${svgText(resistorValueText(value))}</text>
+  </g>`;
+}
+
+function resistorHorizontalSvg(x, index, value) {
+  const label = `R${index + 1}`;
+  return `<g class="schematic-component">
+    <line class="schematic-wire" x1="${x}" y1="86" x2="${x + 22}" y2="86" />
+    <path class="schematic-resistor" d="M ${x + 22} 86 l 10 -9 10 18 10 -18 10 18 10 -18 10 9" />
+    <line class="schematic-wire" x1="${x + 82}" y1="86" x2="${x + 104}" y2="86" />
+    <text class="schematic-label" x="${x + 52}" y="47">${svgText(label)}</text>
+    <text class="schematic-value" x="${x + 52}" y="124">${svgText(resistorValueText(value))}</text>
+  </g>`;
+}
+
+function capacitorVerticalSvg(x, index, value) {
+  const label = `C${index + 1}`;
+  return `<g class="schematic-component">
+    <line class="schematic-wire" x1="${x}" y1="44" x2="${x}" y2="92" />
+    <line class="schematic-capacitor" x1="${x - 16}" y1="92" x2="${x + 16}" y2="92" />
+    <line class="schematic-capacitor" x1="${x - 16}" y1="106" x2="${x + 16}" y2="106" />
+    <line class="schematic-wire" x1="${x}" y1="106" x2="${x}" y2="184" />
+    <circle class="schematic-node" cx="${x}" cy="44" r="4" />
+    <circle class="schematic-node" cx="${x}" cy="184" r="4" />
+    <text class="schematic-label" x="${x}" y="27">${svgText(label)}</text>
+    <text class="schematic-value" x="${x}" y="211">${svgText(Number.isFinite(value) ? engineer(value, CAP_UNITS) : '—')}</text>
+  </g>`;
+}
+
+function renderSchematic(root, title, description, width, height, markup) {
+  if (!root) return;
+  root.innerHTML = `<div class="schematic-scroll"><svg class="schematic" role="img" aria-labelledby="schematic-title schematic-desc" viewBox="0 0 ${width} ${height}" style="min-width:${Math.min(width, 920)}px">
+    <title id="schematic-title">${svgText(title)}</title>
+    <desc id="schematic-desc">${svgText(description)}</desc>
+    ${markup}
+  </svg></div>`;
+}
+
+function renderResistorDiagram(root, mode, resistorValues) {
+  if (!root) return;
+  const values = Array.isArray(resistorValues) ? resistorValues : [];
+  if (!values.length) {
+    root.innerHTML = '<div class="diagram-empty">添加电阻后显示电路图。</div>';
+    return;
+  }
+
+  const count = values.length;
+  const isParallel = mode !== 'series';
+  const parallelGap = 88;
+  const seriesGap = 128;
+  const width = isParallel ? Math.max(360, 120 + count * parallelGap) : Math.max(360, 80 + count * seriesGap);
+  const height = isParallel ? 236 : 154;
+  const title = isParallel ? '并联电阻电路图' : '串联电阻电路图';
+  const parallelX = (index) => 40 + ((width - 80) / (count + 1)) * (index + 1);
+  const seriesStart = count > 1 ? 40 : (width - 104) / 2;
+  const seriesStep = count > 1 ? (width - 80 - 104) / (count - 1) : 0;
+  const seriesX = (index) => seriesStart + seriesStep * index;
+  const components = isParallel
+    ? values.map((value, index) => resistorVerticalSvg(parallelX(index), index, value)).join('')
+    : values.map((value, index) => resistorHorizontalSvg(seriesX(index), index, value)).join('');
+  const wires = isParallel
+    ? `<line class="schematic-wire schematic-rail" x1="28" y1="44" x2="${width - 28}" y2="44" />
+       <line class="schematic-wire schematic-rail" x1="28" y1="184" x2="${width - 28}" y2="184" />
+       <circle class="schematic-terminal" cx="28" cy="44" r="6" />
+       <circle class="schematic-terminal" cx="28" cy="184" r="6" />
+       <circle class="schematic-terminal" cx="${width - 28}" cy="44" r="6" />
+       <circle class="schematic-terminal" cx="${width - 28}" cy="184" r="6" />`
+    : `<line class="schematic-wire" x1="28" y1="86" x2="${seriesX(0)}" y2="86" />
+       ${values.slice(0, -1).map((_, index) => `<line class="schematic-wire" x1="${seriesX(index) + 104}" y1="86" x2="${seriesX(index + 1)}" y2="86" />`).join('')}
+       <line class="schematic-wire" x1="${seriesX(count - 1) + 104}" y1="86" x2="${width - 28}" y2="86" />
+       <circle class="schematic-terminal" cx="28" cy="86" r="6" />
+       <circle class="schematic-terminal" cx="${width - 28}" cy="86" r="6" />`;
+  renderSchematic(root, title, `${count} 个电阻，${isParallel ? '并联' : '串联'}连接。`, width, height, `${wires}${components}`);
+}
+
+function renderCapacitorDiagram(root, mode, capacitorValues) {
+  const values = Array.isArray(capacitorValues) ? capacitorValues : [];
+  if (!values.length) {
+    root.innerHTML = '<div class="diagram-empty">添加电容后显示电路图。</div>';
+    return;
+  }
+  const count = values.length;
+  const isParallel = mode !== 'series';
+  const gap = 88;
+  const width = Math.max(360, 120 + count * gap);
+  const components = isParallel
+    ? values.map((value, index) => capacitorVerticalSvg(40 + ((width - 80) / (count + 1)) * (index + 1), index, value)).join('')
+    : values.map((value, index) => {
+        const x = 40 + index * 128;
+        return `<g class="schematic-component">
+          <line class="schematic-wire" x1="${x}" y1="86" x2="${x + 42}" y2="86" />
+          <line class="schematic-capacitor" x1="${x + 42}" y1="68" x2="${x + 42}" y2="104" />
+          <line class="schematic-capacitor" x1="${x + 56}" y1="68" x2="${x + 56}" y2="104" />
+          <line class="schematic-wire" x1="${x + 56}" y1="86" x2="${x + 104}" y2="86" />
+          <text class="schematic-label" x="${x + 49}" y="47">${svgText(`C${index + 1}`)}</text>
+          <text class="schematic-value" x="${x + 49}" y="124">${svgText(Number.isFinite(value) ? engineer(value, CAP_UNITS) : '—')}</text>
+        </g>`;
+      }).join('');
+  let wires;
+  if (isParallel) {
+    wires = `<line class="schematic-wire schematic-rail" x1="28" y1="44" x2="${width - 28}" y2="44" />
+      <line class="schematic-wire schematic-rail" x1="28" y1="184" x2="${width - 28}" y2="184" />
+      <circle class="schematic-terminal" cx="28" cy="44" r="6" /><circle class="schematic-terminal" cx="${width - 28}" cy="44" r="6" />
+      <circle class="schematic-terminal" cx="28" cy="184" r="6" /><circle class="schematic-terminal" cx="${width - 28}" cy="184" r="6" />`;
+  } else {
+    const seriesWidth = Math.max(360, 80 + count * 128);
+    const start = 40;
+    const step = count > 1 ? (seriesWidth - 80 - 104) / (count - 1) : 0;
+    const xs = values.map((_, index) => start + step * index);
+    const seriesComponents = values.map((value, index) => {
+      const x = xs[index];
+      return `<g class="schematic-component">
+        <line class="schematic-wire" x1="${x}" y1="86" x2="${x + 42}" y2="86" />
+        <line class="schematic-capacitor" x1="${x + 42}" y1="68" x2="${x + 42}" y2="104" />
+        <line class="schematic-capacitor" x1="${x + 56}" y1="68" x2="${x + 56}" y2="104" />
+        <line class="schematic-wire" x1="${x + 56}" y1="86" x2="${x + 104}" y2="86" />
+        <text class="schematic-label" x="${x + 49}" y="47">${svgText(`C${index + 1}`)}</text>
+        <text class="schematic-value" x="${x + 49}" y="124">${svgText(Number.isFinite(value) ? engineer(value, CAP_UNITS) : '—')}</text>
+      </g>`;
+    }).join('');
+    const seriesWires = [`<line class="schematic-wire" x1="28" y1="86" x2="${xs[0]}" y2="86" />`];
+    for (let index = 0; index < xs.length - 1; index += 1) {
+      seriesWires.push(`<line class="schematic-wire" x1="${xs[index] + 104}" y1="86" x2="${xs[index + 1]}" y2="86" />`);
+    }
+    seriesWires.push(`<line class="schematic-wire" x1="${xs[xs.length - 1] + 104}" y1="86" x2="${seriesWidth - 28}" y2="86" />`);
+    renderSchematic(root, '串联电容电路图', `${count} 个电容，串联连接。`, seriesWidth, 154, `${seriesWires.join('')}<circle class="schematic-terminal" cx="28" cy="86" r="6" /><circle class="schematic-terminal" cx="${seriesWidth - 28}" cy="86" r="6" />${seriesComponents}`);
+    return;
+  }
+  renderSchematic(root, '并联电容电路图', `${count} 个电容，并联连接。`, width, 236, `${wires}${components}`);
+}
+
+function renderVoltageDividerDiagram(root, values) {
+  const r3 = Number.isFinite(values.r3) && values.r3 > 0;
+  const source = Number.isFinite(values.v1) ? engineer(values.v1, VOLT_UNITS) : 'Vin';
+  const base = `<line class="schematic-wire" x1="66" y1="72" x2="214" y2="72" />
+    <line class="schematic-wire" x1="66" y1="72" x2="66" y2="104" /><line class="schematic-wire" x1="66" y1="176" x2="66" y2="208" />
+    <line class="schematic-wire schematic-rail" x1="66" y1="208" x2="390" y2="208" />
+    <line class="schematic-wire" x1="214" y1="132" x2="360" y2="132" />
+    <circle class="schematic-terminal" cx="66" cy="72" r="6" /><circle class="schematic-terminal" cx="66" cy="208" r="6" />
+    <circle class="schematic-node" cx="214" cy="132" r="5" />
+    <path class="schematic-source" d="M66 104v72M58 120h16M58 160h16" />
+    <text class="schematic-label" x="66" y="94">${svgText(source)}</text>
+    <text class="schematic-label" x="365" y="124">Vout</text>
+    <text class="schematic-value" x="365" y="148">分压节点</text>
+    <path class="schematic-ground" d="M214 208v12M200 220h28M204 226h20M209 232h14" />`;
+  const r1 = `<g class="schematic-component"><line class="schematic-wire" x1="214" y1="72" x2="214" y2="86" /><path class="schematic-resistor" d="M214 86l-9 8 18 8-18 8 18 8-9 8" /><line class="schematic-wire" x1="214" y1="126" x2="214" y2="132" /><text class="schematic-label" x="245" y="94">R1</text><text class="schematic-value" x="245" y="111">${svgText(resistorValueText(values.r1))}</text></g>`;
+  const r2 = `<g class="schematic-component"><line class="schematic-wire" x1="214" y1="132" x2="214" y2="146" /><path class="schematic-resistor" d="M214 146l-9 8 18 8-18 8 18 8-9 8" /><line class="schematic-wire" x1="214" y1="186" x2="214" y2="208" /><text class="schematic-label" x="245" y="154">R2</text><text class="schematic-value" x="245" y="171">${svgText(resistorValueText(values.r2))}</text></g>`;
+  const load = r3 ? `<g class="schematic-component"><line class="schematic-wire" x1="310" y1="132" x2="310" y2="146" /><path class="schematic-resistor" d="M310 146l-9 8 18 8-18 8 18 8-9 8" /><line class="schematic-wire" x1="310" y1="186" x2="310" y2="208" /><text class="schematic-label" x="340" y="154">R3</text><text class="schematic-value" x="340" y="171">${svgText(resistorValueText(values.r3))}</text></g>` : '<text class="schematic-optional" x="310" y="169">可选负载 R3</text>';
+  renderSchematic(root, '分压器电路图', r3 ? 'R1 与 R2、R3 组成带载分压器。' : 'R1 与 R2 组成基础分压器，可添加负载 R3。', 430, 250, `${base}${r1}${r2}${load}`);
+}
+
+function renderCurrentDividerDiagram(root, values) {
+  const resistors = Array.isArray(values.values) ? values.values : [];
+  const count = Math.max(1, resistors.length);
+  const width = Math.max(360, 150 + count * 88);
+  const xs = resistors.map((_, index) => 100 + ((width - 150) / (count + 1)) * (index + 1));
+  const source = `<circle class="schematic-source-circle" cx="42" cy="114" r="24" /><path class="schematic-source-arrow" d="M42 128v-28M34 108l8-8 8 8" /><text class="schematic-label" x="42" y="157">I总</text>
+    <line class="schematic-wire" x1="42" y1="44" x2="42" y2="90" /><line class="schematic-wire" x1="42" y1="138" x2="42" y2="184" />`;
+  const branches = resistors.map((value, index) => resistorVerticalSvg(xs[index], index, value)).join('');
+  const rails = `<line class="schematic-wire schematic-rail" x1="42" y1="44" x2="${width - 28}" y2="44" /><line class="schematic-wire schematic-rail" x1="42" y1="184" x2="${width - 28}" y2="184" /><circle class="schematic-terminal" cx="${width - 28}" cy="44" r="6" /><circle class="schematic-terminal" cx="${width - 28}" cy="184" r="6" />`;
+  renderSchematic(root, '分流器电路图', `${resistors.length} 条并联支路，电流会按电阻值分配。`, width, 236, `${rails}${source}${branches}`);
+}
+
+function renderFilterDiagram(root, values) {
+  const circuit = values.circuit || 'RC';
+  const pass = values.pass || 'low';
+  const lowPass = pass === 'low';
+  const pair = {
+    RC: lowPass ? ['R', 'C'] : ['C', 'R'],
+    RL: lowPass ? ['R', 'L'] : ['L', 'R'],
+    LC: lowPass ? ['L', 'C'] : ['C', 'L'],
+  }[circuit] || ['R', 'C'];
+  const units = { R: OHM_UNITS, C: CAP_UNITS, L: IND_UNITS };
+  const valueFor = (type) => engineer(values[type.toLowerCase()], units[type]);
+  const seriesType = pair[0];
+  const shuntType = pair[1];
+  const seriesValue = valueFor(seriesType);
+  const shuntValue = valueFor(shuntType);
+  const seriesMarkup = seriesType === 'R'
+    ? '<line class="schematic-wire" x1="132" y1="96" x2="154" y2="96" /><path class="schematic-resistor" d="M154 96l10-9 10 18 10-18 10 18 10-18 10 9" /><line class="schematic-wire" x1="214" y1="96" x2="232" y2="96" />'
+    : seriesType === 'C'
+      ? '<line class="schematic-wire" x1="132" y1="96" x2="169" y2="96" /><line class="schematic-capacitor" x1="169" y1="78" x2="169" y2="114" /><line class="schematic-capacitor" x1="183" y1="78" x2="183" y2="114" /><line class="schematic-wire" x1="183" y1="96" x2="232" y2="96" />'
+      : '<line class="schematic-wire" x1="132" y1="96" x2="154" y2="96" /><path class="schematic-inductor" d="M154 96c0-18 14-18 14 0s14 18 14 0 14-18 14 0 14 18 14 0" /><line class="schematic-wire" x1="210" y1="96" x2="232" y2="96" />';
+  const shuntMarkup = shuntType === 'R'
+    ? '<line class="schematic-wire" x1="232" y1="96" x2="232" y2="116" /><path class="schematic-resistor" d="M232 116l-9 8 18 8-18 8 18 8-18 8 9 8" /><line class="schematic-wire" x1="232" y1="164" x2="232" y2="176" />'
+    : shuntType === 'C'
+      ? '<line class="schematic-wire" x1="232" y1="96" x2="232" y2="126" /><line class="schematic-capacitor" x1="216" y1="126" x2="248" y2="126" /><line class="schematic-capacitor" x1="216" y1="140" x2="248" y2="140" /><line class="schematic-wire" x1="232" y1="140" x2="232" y2="176" />'
+      : '<line class="schematic-wire" x1="232" y1="96" x2="232" y2="116" /><path class="schematic-inductor" d="M232 116c-18 0-18 10 0 10s18 10 0 10-18 10 0 10 18 10 0 10" /><line class="schematic-wire" x1="232" y1="156" x2="232" y2="176" />';
+  const labelMarkup = `<text class="schematic-label" x="184" y="54">${seriesType}</text><text class="schematic-value" x="184" y="70">${svgText(seriesValue)}</text><text class="schematic-label" x="278" y="130">${shuntType}</text><text class="schematic-value" x="278" y="146">${svgText(shuntValue)}</text>`;
+  const topology = `<line class="schematic-wire" x1="36" y1="96" x2="132" y2="96" /><line class="schematic-wire" x1="232" y1="96" x2="390" y2="96" /><path class="schematic-ground" d="M232 176v10M218 186h28M222 192h20M227 198h10" />`;
+  renderSchematic(root, `${lowPass ? '低通' : '高通'} ${circuit} 滤波器`, `${lowPass ? '低通' : '高通'} ${circuit} 滤波器拓扑图。`, 430, 220, `<circle class="schematic-terminal" cx="36" cy="96" r="6" /><circle class="schematic-terminal" cx="390" cy="96" r="6" /><text class="schematic-label" x="36" y="76">Vin</text><text class="schematic-label" x="390" y="76">Vout</text>${topology}${seriesMarkup}${shuntMarkup}${labelMarkup}`);
+}
+
+function renderLedDiagram(root, values) {
+  const count = Number.isFinite(Number(values.count)) ? Math.max(1, Math.round(Number(values.count))) : 1;
+  const width = Math.max(420, 150 + count * 92);
+  const ledMarkup = Array.from({ length: count }, (_, index) => {
+    const x = 96 + index * 92;
+    return `<g class="schematic-component"><path class="schematic-led" d="M${x} 95h18l12-14v28L114 95h-18Z" /><line class="schematic-led" x1="${x + 40}" y1="78" x2="${x + 49}" y2="69" /><line class="schematic-led" x1="${x + 48}" y1="84" x2="${x + 57}" y2="75" /><text class="schematic-label" x="${x + 26}" y="57">LED${index + 1}</text></g>`;
+  }).join('');
+  const resistorX = 96 + count * 92;
+  const markup = `<circle class="schematic-source-circle" cx="38" cy="95" r="22" /><path class="schematic-source-arrow" d="M38 108V82M31 89l7-7 7 7" /><text class="schematic-label" x="38" y="135">${svgText(Number.isFinite(values.vs) ? `${fmt(values.vs, 3)} V` : 'Vin')}</text>
+    <line class="schematic-wire" x1="60" y1="95" x2="96" y2="95" />${ledMarkup}
+    <line class="schematic-wire" x1="${resistorX - 20}" y1="95" x2="${resistorX}" y2="95" /><path class="schematic-resistor" d="M${resistorX} 95l10-9 10 18 10-18 10 18 10-18 10 9" /><line class="schematic-wire" x1="${resistorX + 60}" y1="95" x2="${width - 38}" y2="95" /><path class="schematic-ground" d="M${width - 38} 95v42M${width - 52} 137h28M${width - 47} 143h18M${width - 42} 149h8" />
+    <text class="schematic-label" x="${resistorX + 30}" y="57">R</text><text class="schematic-value" x="${resistorX + 30}" y="73">串联限流</text>`;
+  renderSchematic(root, 'LED 串联限流电路图', `${count} 个 LED 与限流电阻串联。`, width, 190, markup);
+}
+
+function renderDischargeDiagram(root, values) {
+  const cValue = Number.isFinite(values.c) ? engineer(values.c, CAP_UNITS) : 'C';
+  const rValue = Number.isFinite(values.r) ? resistorValueText(values.r) : 'R';
+  const markup = `<path class="schematic-wire" d="M90 65h80M90 145h80M90 65v80M170 65v80" /><line class="schematic-capacitor" x1="80" y1="93" x2="100" y2="93" /><line class="schematic-capacitor" x1="80" y1="107" x2="100" y2="107" /><path class="schematic-resistor" d="M170 82l10-9 10 18 10-18 10 18 10-18 10 9" /><line class="schematic-wire" x1="170" y1="65" x2="170" y2="82" /><line class="schematic-wire" x1="170" y1="100" x2="170" y2="145" /><path class="schematic-arrow" d="M122 65h28M143 59l7 6-7 6" /><text class="schematic-label" x="90" y="50">C</text><text class="schematic-value" x="90" y="166">${svgText(cValue)}</text><text class="schematic-label" x="205" y="58">R</text><text class="schematic-value" x="205" y="166">${svgText(rValue)}</text>`;
+  renderSchematic(root, '电容安全放电电路图', '电容通过放电电阻逐渐降到安全电压。', 330, 190, markup);
+}
+
+function renderToolDiagram(tool, root, values) {
+  if (!root) return;
+  if (tool.id === 'parallel-series-resistor') renderResistorDiagram(root, values.mode, values.values);
+  else if (tool.id === 'voltage-divider') renderVoltageDividerDiagram(root, values);
+  else if (tool.id === 'current-divider') renderCurrentDividerDiagram(root, values);
+  else if (tool.id === 'series-parallel-capacitor') renderCapacitorDiagram(root, values.mode, values.values);
+  else if (tool.id === 'low-high-pass-filter') renderFilterDiagram(root, values);
+  else if (tool.id === 'led-series-resistor') renderLedDiagram(root, values);
+  else if (tool.id === 'capacitor-safety-discharge') renderDischargeDiagram(root, values);
+}
+
+function initCalculator(tool, inputRoot, resultRoot, diagramRoot) {
   const state = {};
   const fieldMap = new Map(tool.fields.map((f) => [f.key, f]));
   const wrappers = new Map();
@@ -2887,6 +3172,7 @@ function initCalculator(tool, inputRoot, resultRoot) {
     renderCalcResult(resultRoot, result || { message: '请输入参数。' }, {
       toolId: tool.id, onUnitChange: refresh,
     });
+    renderToolDiagram(tool, diagramRoot, values);
     applyFieldStates(result);
   }
 

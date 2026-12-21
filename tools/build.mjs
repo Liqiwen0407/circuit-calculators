@@ -22,6 +22,52 @@ const SUN_ICON = `<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="
 const MOON_ICON = `<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>`;
 const EMPTY_ICON = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="15"/><path d="M38.5 38.5L52 52"/><path d="M21 27h12M27 21v12" opacity=".55"/></svg>`;
 
+/* Original line icons for the catalogue. They are intentionally simple and
+   geometric so the site has its own visual language instead of borrowing a
+   vendor's artwork. */
+const ICON_SHAPES = {
+  ohm: '<circle cx="12" cy="12" r="8"/><path d="M8 15c1.2-3.5 2.5-5.3 4-5.3s2.8 1.8 4 5.3"/>',
+  divider: '<path d="M4 5v14M20 5v14M6 8h4l2 4 2-4h4M6 16h12"/>',
+  resistor: '<path d="M3 12h4l2-4 3 8 3-8 2 4h4"/>',
+  'resistor-network': '<path d="M3 7h4l2 3 3-6 3 6 2-3h4M3 17h4l2-3 3 6 3-6 2 3h4"/>',
+  'color-code': '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 5v14M11 5v14M14 5v14M17 5v14"/>',
+  led: '<path d="M5 12h5l3-5 3 10 3-5h1"/><path d="M8 5l-2-2M12 4V1M16 5l2-2"/>',
+  filter: '<path d="M3 12h3l2-5 3 10 3-7 2 2h5"/>',
+  timer: '<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M10 8h4M10 12h4M10 16h4"/>',
+  capacitor: '<path d="M8 4v16M16 4v16M3 12h5M16 12h5"/>',
+  time: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+  pcb: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16V8h8M8 12h8M12 8v8"/>',
+  'pcb-impedance': '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M7 12h3l2-4 2 8 2-4h1"/>',
+  'capacitor-network': '<path d="M3 8h5M3 16h5M8 5v6M8 13v6M16 5v6M16 13v6M16 8h5M16 16h5"/>',
+  smd: '<rect x="5" y="7" width="14" height="10" rx="2"/><path d="M8 10h8M8 14h5"/>',
+  'smd-capacitor': '<rect x="5" y="7" width="14" height="10" rx="2"/><path d="M9 7v10M15 7v10"/>',
+  battery: '<rect x="5" y="7" width="14" height="10" rx="2"/><path d="M19 10h2v4h-2M9 10v4M12 9v6M15 11v2"/>',
+  discharge: '<path d="M12 3v12M8 11l4 4 4-4M5 20h14"/>',
+  current: '<path d="M4 12h12M12 7l5 5-5 5M4 7v10"/>',
+  'three-phase': '<path d="M4 17V7M10 17V7M16 17V7M7 9h10M7 15h10"/>',
+  reactance: '<path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/>',
+  attenuator: '<path d="M3 7h5l4 5 4-5h5M3 17h5l4-5 4 5h5"/>',
+  inductor: '<path d="M3 12c0-5 3-5 3 0s3 5 3 0 3-5 3 0 3 5 3 0 3-5 3 0"/>',
+  wave: '<path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M12 4v16"/>',
+  power: '<path d="M13 3 6 13h5l-1 8 7-10h-5l1-8Z"/>',
+  number: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h4M8 16h8"/>',
+  wire: '<path d="M5 5v14M9 5v14M13 5v14M17 5v14"/><path d="M3 8h16M3 16h16"/>',
+  temperature: '<path d="M12 5a2 2 0 0 0-2 2v6.2a4 4 0 1 0 4 0V7a2 2 0 0 0-2-2Z"/><path d="M12 9v7"/>',
+  length: '<path d="M4 7h16M4 12h16M4 17h16M7 4v16M12 4v16M17 4v16"/>',
+  weight: '<path d="M7 8h10l2 11H5L7 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  volume: '<path d="M6 5h12l-1 14H7L6 5Z"/><path d="M5 5h14M9 9h6"/>',
+  pressure: '<circle cx="12" cy="13" r="7"/><path d="M12 13l4-3M12 6v2"/>',
+  energy: '<path d="M13 3 6 13h5l-1 8 7-10h-5l1-8Z"/>',
+  force: '<path d="M4 12h13M13 7l5 5-5 5M7 5v14"/>',
+  fraction: '<path d="M5 7h5M14 17h5M4 20 20 4"/><path d="M7 4v6M17 14v6"/>',
+  default: '<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>',
+};
+
+function iconMarkup(tool) {
+  const shape = ICON_SHAPES[tool.icon] || ICON_SHAPES.default;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+}
+
 const themeInitScript = `<script>(function(){try{var t=localStorage.getItem('calc-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();</script>`;
 
 function head({ title, description, prefix }) {
@@ -51,10 +97,10 @@ function header(prefix) {
       <span class="brand-name">${SITE_NAME}</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="${prefix}index.html">全部工具</a>
-      <a href="${prefix}index.html?cat=calculator">电路计算</a>
-      <a href="${prefix}index.html?cat=conversion">单位换算</a>
-      <a href="${prefix}index.html?cat=identification">器件识别</a>
+      <a href="${prefix}index.html">工具目录</a>
+      <a href="${prefix}index.html?cat=calculator">计算</a>
+      <a href="${prefix}index.html?cat=conversion">换算</a>
+      <a href="${prefix}index.html?cat=identification">识别</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题">
       ${SUN_ICON}
@@ -73,18 +119,23 @@ function footer() {
 }
 
 function card(tool, index) {
-  const search = [tool.title, tool.summary, ...(tool.keywords || []), tool.categoryLabel, tool.id].join(' ').toLowerCase();
+  const search = [tool.title, tool.shortTitle, tool.summary, ...(tool.aliases || []), ...(tool.keywords || []), tool.categoryLabel, tool.id].join(' ').toLowerCase();
   return `      <a class="tool-card" href="${tool.href}" data-cat="${tool.category}" data-featured="${tool.featured ? '1' : '0'}" data-search="${esc(search)}" style="--hue:${tool.hue};--i:${index}">
-        <span class="tool-icon" aria-hidden="true">${esc(tool.badge)}</span>
-        <span class="tool-card-title">${esc(tool.title)}</span>
+        <span class="tool-icon" aria-hidden="true">${iconMarkup(tool)}</span>
+        <span class="tool-card-title">${esc(tool.shortTitle || tool.title)}</span>
       </a>`;
 }
 
 function chips() {
+  const homeCategories = [
+    ...CATEGORIES.filter((c) => c.id === 'conversion'),
+    ...CATEGORIES.filter((c) => c.id === 'calculator'),
+    ...CATEGORIES.filter((c) => c.id === 'identification'),
+  ];
   const defs = [
     ['all', '全部', counts.all],
     ['featured', '常用', counts.featured],
-    ...CATEGORIES.map((c) => [c.id, c.label, counts[c.id]]),
+    ...homeCategories.map((c) => [c.id, c.short, counts[c.id]]),
   ];
   return defs
     .map(([id, label, count], i) => `      <button class="chip${i === 0 ? ' is-active' : ''}" type="button" data-filter="${id}" aria-pressed="${i === 0}">
@@ -103,19 +154,33 @@ ${header('')}
 <main id="main">
   <section class="catalog" id="catalog" aria-labelledby="catalog-title">
     <div class="container">
-      <div class="catalog-head">
+      <div class="catalog-intro">
+        <p class="catalog-kicker">电子设计工具</p>
         <h1 id="catalog-title">全部工具</h1>
+        <p class="catalog-lead">电路计算、单位换算与器件识别，输入参数后立即得到结果。</p>
+      </div>
+      <div class="catalog-head">
+        <div class="catalog-head-title">工具目录 <span id="result-count" class="catalog-count" aria-live="polite">${counts.all} 个工具</span></div>
         <div class="search-box">
           ${SEARCH_ICON}
-          <input type="search" id="search" aria-label="搜索工具" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
+          <label class="sr-only" for="search">搜索工具名称、简称或用途</label>
+          <span class="search-hint" aria-hidden="true">搜索名称、简称或用途</span>
+          <input type="search" id="search" aria-label="搜索工具名称、简称或用途" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
         </div>
       </div>
       <div class="chips" role="group" aria-label="按分类筛选">
 ${chips()}
       </div>
-      <span class="sr-only" id="result-count" aria-live="polite">${counts.all} 个工具</span>
       <div class="tool-grid" id="tool-grid">
-${calculators.map(card).join('\n')}
+${[
+  ['featured', '常用工具', calculators.filter((t) => t.featured)],
+  ...CATEGORIES.map((c) => [c.id, c.label, calculators.filter((t) => !t.featured && t.category === c.id)]),
+].map(([id, title, tools]) => `        <section class="tool-section" data-section="${id}" aria-labelledby="section-${id}">
+          <div class="tool-section-head"><h2 id="section-${id}">${esc(title)}</h2><span class="tool-section-count">${tools.length}</span></div>
+          <div class="tool-section-grid">
+${tools.map((tool, index) => card(tool, index)).join('\n')}
+          </div>
+        </section>`).join('\n')}
       </div>
       <div class="empty-state" id="empty-state" hidden>
         ${EMPTY_ICON}
@@ -138,6 +203,30 @@ function wrapTables(html) {
     .replace(/<\/table>/g, '</table></div>');
 }
 
+function diagramPanel(tool) {
+  const diagramTools = new Set([
+    'parallel-series-resistor',
+    'voltage-divider',
+    'current-divider',
+    'series-parallel-capacitor',
+    'low-high-pass-filter',
+    'led-series-resistor',
+    'capacitor-safety-discharge',
+  ]);
+  if (!diagramTools.has(tool.id)) return '';
+  return `
+      <section class="panel diagram-panel" aria-label="动态电路图">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">动态电路图</h2>
+            <p class="diagram-caption">输入参数和电路模式变化时，电路图会同步更新。</p>
+          </div>
+          <span class="diagram-badge">SVG</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>`;
+}
+
 function toolPage(tool) {
   const title = `${tool.title} | ${SITE_NAME}`;
   const prefix = '../';
@@ -145,8 +234,8 @@ function toolPage(tool) {
     .map(
       (r) => `        <li>
           <a href="${r.id}.html">
-            <span class="related-icon" style="--hue:${r.hue}" aria-hidden="true">${esc(r.badge)}</span>
-            <span class="related-title">${esc(r.title)}</span>
+            <span class="related-icon" style="--hue:${r.hue}" aria-hidden="true">${iconMarkup(r)}</span>
+            <span class="related-title">${esc(r.shortTitle || r.title)}</span>
           </a>
         </li>`
     )
@@ -164,7 +253,7 @@ ${header(prefix)}
   </nav>
 
   <header class="tool-head">
-    <div class="tool-head-icon" style="--hue:${tool.hue}" aria-hidden="true">${esc(tool.badge)}</div>
+    <div class="tool-head-icon" style="--hue:${tool.hue}" aria-hidden="true">${iconMarkup(tool)}</div>
     <h1>${esc(tool.title)}</h1>
   </header>
 
@@ -174,6 +263,7 @@ ${header(prefix)}
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
       </section>
+${diagramPanel(tool)}
       <section class="panel notes-panel" aria-label="计算原理与说明">
         <h2 class="panel-title">计算原理与说明</h2>
         <div class="prose">
