@@ -13,7 +13,8 @@ const PREFIXES = {
   m: 1e-3, k: 1e3, K: 1e3, M: 1e6, G: 1e9, T: 1e12,
 };
 
-/** Parse a user-typed number. Accepts thousands separators and one SI prefix ("4k7" is not supported, "4.7k" is). */function parseNumber(input) {
+/** Parse a user-typed number. Accepts thousands separators and one SI prefix ("4k7" is not supported, "4.7k" is). */
+function parseNumber(input) {
   if (typeof input === 'number') return input;
   if (input === null || input === undefined) return NaN;
   let s = String(input).trim().replace(/[,\u3000\s_]/g, '');
@@ -29,7 +30,8 @@ const PREFIXES = {
   return n;
 }
 
-/** True when the value is a usable finite number. */const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+/** True when the value is a usable finite number. */
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 
 const SUPERSCRIPT = {
   '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
@@ -48,7 +50,8 @@ function groupThousands(s) {
   return (neg ? '-' : '') + grouped + (fracPart ? '.' + fracPart : '');
 }
 
-/** Format a number for display with significant digits, grouping and ×10ⁿ for extremes. */function fmt(value, digits = 6) {
+/** Format a number for display with significant digits, grouping and ×10ⁿ for extremes. */
+function fmt(value, digits = 6) {
   if (typeof value === 'string') return value;
   if (value === null || value === undefined || typeof value !== 'number') return '—';
   if (Number.isNaN(value)) return '—';
@@ -64,53 +67,74 @@ function groupThousands(s) {
   return groupThousands(s);
 }
 
-/** Format using the most suitable prefix of an ordered unit table, e.g. engineer(1500, OHM_UNITS) -> "1.5 kΩ". */function engineer(value, units, digits = 6) {
+/**
+ * Format using the most suitable prefix of an ordered unit table, e.g. engineer(1500, OHM_UNITS) -> "1.5 kΩ".
+ * Units marked `auto: false` are shown in selectors but never chosen automatically,
+ * so extending a selector never changes an existing automatic result format.
+ */
+function engineer(value, units, digits = 6) {
   if (!isNum(value)) return '—';
-  if (value === 0) return `0 ${units[0].label}`;
+  const autoUnits = units.filter((u) => u.auto !== false);
+  const table = autoUnits.length ? autoUnits : units;
+  if (value === 0) return `0 ${table[0].label}`;
   const abs = Math.abs(value);
-  let chosen = units[0];
-  for (const u of units) if (abs >= u.factor * (1 - 1e-12)) chosen = u;
+  let chosen = table[0];
+  for (const u of table) if (abs >= u.factor * (1 - 1e-12)) chosen = u;
   return `${fmt(value / chosen.factor, digits)} ${chosen.label}`;
-}const OHM_UNITS = [
+}
+const OHM_UNITS = [
+  { factor: 1e-6, label: 'µΩ', auto: false },
+  { factor: 1e-3, label: 'mΩ', auto: false },
   { factor: 1, label: 'Ω' },
   { factor: 1e3, label: 'kΩ' },
   { factor: 1e6, label: 'MΩ' },
   { factor: 1e9, label: 'GΩ' },
-];const CAP_UNITS = [
+];
+const CAP_UNITS = [
   { factor: 1e-15, label: 'fF' },
   { factor: 1e-12, label: 'pF' },
   { factor: 1e-9, label: 'nF' },
   { factor: 1e-6, label: 'µF' },
   { factor: 1e-3, label: 'mF' },
   { factor: 1, label: 'F' },
-];const IND_UNITS = [
+];
+const IND_UNITS = [
   { factor: 1e-12, label: 'pH' },
   { factor: 1e-9, label: 'nH' },
   { factor: 1e-6, label: 'µH' },
   { factor: 1e-3, label: 'mH' },
   { factor: 1, label: 'H' },
-];const FREQ_UNITS = [
+];
+const FREQ_UNITS = [
   { factor: 1, label: 'Hz' },
   { factor: 1e3, label: 'kHz' },
   { factor: 1e6, label: 'MHz' },
   { factor: 1e9, label: 'GHz' },
   { factor: 1e12, label: 'THz' },
-];const TIME_UNITS = [
+];
+const TIME_UNITS = [
+  { factor: 1e-12, label: 'ps', auto: false },
   { factor: 1e-9, label: 'ns' },
   { factor: 1e-6, label: 'µs' },
   { factor: 1e-3, label: 'ms' },
   { factor: 1, label: 's' },
   { factor: 60, label: 'min' },
   { factor: 3600, label: 'h' },
-];const POWER_UNITS = [
+];
+const POWER_UNITS = [
+  { factor: 1e-6, label: 'µW', auto: false },
   { factor: 1e-3, label: 'mW' },
   { factor: 1, label: 'W' },
   { factor: 1e3, label: 'kW' },
-];const VOLT_UNITS = [
+];
+const VOLT_UNITS = [
+  { factor: 1e-6, label: 'µV', auto: false },
   { factor: 1e-3, label: 'mV' },
   { factor: 1, label: 'V' },
   { factor: 1e3, label: 'kV' },
-];const AMP_UNITS = [
+];
+const AMP_UNITS = [
+  { factor: 1e-9, label: 'nA', auto: false },
   { factor: 1e-6, label: 'µA' },
   { factor: 1e-3, label: 'mA' },
   { factor: 1, label: 'A' },
@@ -120,7 +144,8 @@ function groupThousands(s) {
 /** E24 resistor series (used to suggest a real-world value). */
 const E24 = [1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
 
-/** Smallest E24 value that is >= value. */function nextE24(value) {
+/** Smallest E24 value that is >= value. */
+function nextE24(value) {
   if (!(value > 0) || !Number.isFinite(value)) return NaN;
   const exp = Math.floor(Math.log10(value));
   const base = 10 ** exp;
@@ -129,9 +154,11 @@ const E24 = [1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9
   return 10 * base;
 }
 
-/** Clamp helper. */const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+/** Clamp helper. */
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-/** Escape text for safe HTML interpolation. */function escapeHtml(str) {
+/** Escape text for safe HTML interpolation. */
+function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -148,7 +175,8 @@ const E24 = [1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9
  * UI shows the typed value in every unit at once.
  */
 
-const factorUnits = (pairs) => pairs.map(([id, label, factor]) => ({ id, label, factor }));const convertTools = [
+const factorUnits = (pairs) => pairs.map(([id, label, factor]) => ({ id, label, factor }));
+const convertTools = [
   {
     id: 'capacitance',
     title: '电容换算',
@@ -438,44 +466,66 @@ const factorUnits = (pairs) => pairs.map(([id, label, factor]) => ({ id, label, 
 
 /* ---------------------------------------------------------------- assets/js/tools/circuit-basic.js */
 
-/* ---------------------------------------------------------------- units for inputs */const R_UNITS = [
+/* ---------------------------------------------------------------- units for inputs */
+const R_UNITS = [
+  { id: 'uohm', label: 'µΩ', factor: 1e-6 },
+  { id: 'milliohm', label: 'mΩ', factor: 1e-3 },
   { id: 'ohm', label: 'Ω', factor: 1 },
   { id: 'kohm', label: 'kΩ', factor: 1e3 },
   { id: 'mohm', label: 'MΩ', factor: 1e6 },
-];const C_UNITS = [
-  { id: 'f', label: 'F', factor: 1 },
-  { id: 'mf', label: 'mF', factor: 1e-3 },
-  { id: 'uf', label: 'µF', factor: 1e-6 },
-  { id: 'nf', label: 'nF', factor: 1e-9 },
+  { id: 'gohm', label: 'GΩ', factor: 1e9 },
+];
+const C_UNITS = [
+  { id: 'ff', label: 'fF', factor: 1e-15 },
   { id: 'pf', label: 'pF', factor: 1e-12 },
-];const L_UNITS = [
-  { id: 'h', label: 'H', factor: 1 },
-  { id: 'mh', label: 'mH', factor: 1e-3 },
-  { id: 'uh', label: 'µH', factor: 1e-6 },
+  { id: 'nf', label: 'nF', factor: 1e-9 },
+  { id: 'uf', label: 'µF', factor: 1e-6 },
+  { id: 'mf', label: 'mF', factor: 1e-3 },
+  { id: 'f', label: 'F', factor: 1 },
+];
+const L_UNITS = [
+  { id: 'ph', label: 'pH', factor: 1e-12 },
   { id: 'nh', label: 'nH', factor: 1e-9 },
-];const V_UNITS = [
-  { id: 'v', label: 'V', factor: 1 },
+  { id: 'uh', label: 'µH', factor: 1e-6 },
+  { id: 'mh', label: 'mH', factor: 1e-3 },
+  { id: 'h', label: 'H', factor: 1 },
+];
+const V_UNITS = [
+  { id: 'uv', label: 'µV', factor: 1e-6 },
   { id: 'mv', label: 'mV', factor: 1e-3 },
+  { id: 'v', label: 'V', factor: 1 },
   { id: 'kv', label: 'kV', factor: 1e3 },
-];const I_UNITS = [
-  { id: 'a', label: 'A', factor: 1 },
-  { id: 'ma', label: 'mA', factor: 1e-3 },
+];
+const I_UNITS = [
+  { id: 'na', label: 'nA', factor: 1e-9 },
   { id: 'ua', label: 'µA', factor: 1e-6 },
-];const P_UNITS = [
-  { id: 'w', label: 'W', factor: 1 },
+  { id: 'ma', label: 'mA', factor: 1e-3 },
+  { id: 'a', label: 'A', factor: 1 },
+  { id: 'ka', label: 'kA', factor: 1e3 },
+];
+const P_UNITS = [
+  { id: 'uw', label: 'µW', factor: 1e-6 },
   { id: 'mw', label: 'mW', factor: 1e-3 },
+  { id: 'w', label: 'W', factor: 1 },
   { id: 'kw', label: 'kW', factor: 1e3 },
-];const FREQ_UNITS_F = [
+];
+const FREQ_UNITS_F = [
   { id: 'hz', label: 'Hz', factor: 1 },
   { id: 'khz', label: 'kHz', factor: 1e3 },
   { id: 'mhz', label: 'MHz', factor: 1e6 },
   { id: 'ghz', label: 'GHz', factor: 1e9 },
-];const TIME_UNITS_F = [
-  { id: 's', label: 's', factor: 1 },
-  { id: 'ms', label: 'ms', factor: 1e-3 },
-  { id: 'us', label: 'µs', factor: 1e-6 },
+  { id: 'thz', label: 'THz', factor: 1e12 },
+];
+const TIME_UNITS_F = [
+  { id: 'ps', label: 'ps', factor: 1e-12 },
   { id: 'ns', label: 'ns', factor: 1e-9 },
-];const rField = (key, label, def = 1, defUnit = 'kohm', extra = {}) => ({
+  { id: 'us', label: 'µs', factor: 1e-6 },
+  { id: 'ms', label: 'ms', factor: 1e-3 },
+  { id: 's', label: 's', factor: 1 },
+  { id: 'min', label: 'min', factor: 60 },
+  { id: 'h', label: 'h', factor: 3600 },
+];
+const rField = (key, label, def = 1, defUnit = 'kohm', extra = {}) => ({
   key, label, type: 'unitNumber', units: R_UNITS, default: def, defaultUnit: defUnit, ...extra,
 });
 
@@ -909,8 +959,8 @@ const batteryLife = {
   keywords: ['电池', '续航', '电池寿命', 'mAh', '容量', '电池寿命计算', 'battery'],
   kind: 'calc',
   fields: [
-    { key: 'cap', label: '电池容量', type: 'unitNumber', units: [{ id: 'ah', label: 'Ah', factor: 1 }, { id: 'mah', label: 'mAh', factor: 1e-3 }], default: 2000, defaultUnit: 'mah' },
-    { key: 'cur', label: '平均放电电流', type: 'unitNumber', units: [{ id: 'a', label: 'A', factor: 1 }, { id: 'ma', label: 'mA', factor: 1e-3 }, { id: 'ua', label: 'µA', factor: 1e-6 }], default: 20, defaultUnit: 'ma' },
+    { key: 'cap', label: '电池容量', type: 'unitNumber', units: [{ id: 'uah', label: 'µAh', factor: 1e-6 }, { id: 'mah', label: 'mAh', factor: 1e-3 }, { id: 'ah', label: 'Ah', factor: 1 }], default: 2000, defaultUnit: 'mah' },
+    { key: 'cur', label: '平均放电电流', type: 'unitNumber', units: I_UNITS, default: 20, defaultUnit: 'ma' },
   ],
   compute(v) {
     const { cap, cur } = v;
@@ -981,12 +1031,14 @@ const ledResistor = {
     <p>电阻消耗的功率为 <code>P = (V电源 − n·Vf) × If</code>。为避免电阻发热过大，所选电阻的额定功率应留出充分余量（通常取计算功率的 2 至 10 倍）。</p>
     <p class="note-muted">Vf 会随温度和电流变化，设计时应查阅 LED 数据手册；多个 LED 串联时，总正向压降为 n × Vf。</p>
   `,
-};const circuitBasicTools = [
+};
+const circuitBasicTools = [
   resistorNetwork, ohmsLaw, voltageDivider, filterTool, timer555, attenuatorTool, batteryLife, ledResistor,
 ];
 
 
 /* ---------------------------------------------------------------- assets/js/tools/circuit-power.js */
+
 
 const S_UNITS = [
   { factor: 1e-6, label: 'µS' },
@@ -1326,9 +1378,9 @@ const threePhase = {
     },
     { key: 'vline', label: '线电压 V_line', type: 'unitNumber', units: V_UNITS, default: 400, defaultUnit: 'v' },
     { key: 'iline', label: '线电流 I_line', type: 'unitNumber', units: I_UNITS, default: 10, defaultUnit: 'a' },
-    { key: 's', label: '视在功率 S（可选）', type: 'unitNumber', units: [{ id: 'va', label: 'VA', factor: 1 }, { id: 'kva', label: 'kVA', factor: 1e3 }], default: '', defaultUnit: 'kva' },
-    { key: 'p', label: '有功功率 P（可选）', type: 'unitNumber', units: [{ id: 'w', label: 'W', factor: 1 }, { id: 'kw', label: 'kW', factor: 1e3 }], default: 6, defaultUnit: 'kw' },
-    { key: 'q', label: '无功功率 Q（可选）', type: 'unitNumber', units: [{ id: 'var', label: 'var', factor: 1 }, { id: 'kvar', label: 'kvar', factor: 1e3 }], default: '', defaultUnit: 'kvar' },
+    { key: 's', label: '视在功率 S（可选）', type: 'unitNumber', units: [{ id: 'va', label: 'VA', factor: 1 }, { id: 'kva', label: 'kVA', factor: 1e3 }, { id: 'mva', label: 'MVA', factor: 1e6 }], default: '', defaultUnit: 'kva' },
+    { key: 'p', label: '有功功率 P（可选）', type: 'unitNumber', units: [{ id: 'uw', label: 'µW', factor: 1e-6 }, { id: 'mw', label: 'mW', factor: 1e-3 }, { id: 'w', label: 'W', factor: 1 }, { id: 'kw', label: 'kW', factor: 1e3 }], default: 6, defaultUnit: 'kw' },
+    { key: 'q', label: '无功功率 Q（可选）', type: 'unitNumber', units: [{ id: 'var', label: 'var', factor: 1 }, { id: 'kvar', label: 'kvar', factor: 1e3 }, { id: 'mvar', label: 'Mvar', factor: 1e6 }], default: '', defaultUnit: 'kvar' },
   ],
   compute(v) {
     let V = v.vline, I = v.iline, S = v.s, P = v.p, Q = v.q;
@@ -1605,7 +1657,8 @@ function structureLabel(type) {
     'asym-stripline': '非对称带状线（Asymmetric stripline）', 'broadside-stripline': '宽边耦合带状线（Broadside-coupled stripline）',
     'edge-stripline': '边缘耦合带状线（Edge-coupled stripline）',
   }[type] || type;
-}const circuitPowerTools = [
+}
+const circuitPowerTools = [
   capacitorDischarge, currentDivider, pcbTraceWidth, reactanceTool, capacitorNetwork,
   threePhase, timeConstant, traceImpedance,
 ];
@@ -1613,7 +1666,8 @@ function structureLabel(type) {
 
 /* ---------------------------------------------------------------- assets/js/tools/identify.js */
 
-/** Resistor colour-code tables. */const COLOR_BANDS = {
+/** Resistor colour-code tables. */
+const COLOR_BANDS = {
   digit: [
     { value: 'black', label: '黑', hex: '#1f2937', digit: 0 },
     { value: 'brown', label: '棕', hex: '#8b4a2b', digit: 1 },
@@ -1669,14 +1723,16 @@ const TOL = Object.fromEntries(COLOR_BANDS.tolerance.map((c) => [c.value, c.tol]
 const TC = Object.fromEntries(COLOR_BANDS.tempco.map((c) => [c.value, c.tc]));
 const DIGIT = Object.fromEntries(COLOR_BANDS.digit.map((c) => [c.value, c.digit]));
 
-/** E96 series (used by the EIA-96 "01A" style marking on SMD resistors). */const E96 = [
+/** E96 series (used by the EIA-96 "01A" style marking on SMD resistors). */
+const E96 = [
   100, 102, 105, 107, 110, 113, 115, 118, 121, 124, 127, 130, 133, 137, 140, 143,
   147, 150, 154, 158, 162, 165, 169, 174, 178, 182, 187, 191, 196, 200, 205, 210,
   215, 221, 226, 232, 237, 243, 249, 255, 261, 267, 274, 280, 287, 294, 301, 309,
   316, 324, 332, 340, 348, 357, 365, 374, 383, 392, 402, 412, 422, 432, 442, 453,
   464, 475, 487, 499, 511, 523, 536, 549, 562, 576, 590, 604, 619, 634, 649, 665,
   681, 698, 715, 732, 750, 768, 787, 806, 825, 845, 866, 887, 909, 931, 953, 976,
-];const EIA96_MULTIPLIERS = {
+];
+const EIA96_MULTIPLIERS = {
   Z: 0.001, Y: 0.01, X: 0.1, A: 1, B: 10, C: 100, D: 1000, E: 10000, F: 100000,
 };
 
@@ -1938,15 +1994,17 @@ const smdCapacitorTool = {
     <p>公差字母：B=±0.1 pF、C=±0.25 pF、D=±0.5 pF、F=±1%、G=±2%、J=±5%、K=±10%、M=±20%、Z=+80/−20%。</p>
     <p>代码中含 <code>R</code> 时表示小数点，例如 <code>4R7</code> = 4.7 pF。若需在单位间换算大量数值，可使用 <a href="capacitance.html">电容换算</a>。</p>
   `,
-};const identifyTools = [colorCodeTool, smdResistorTool, smdCapacitorTool];
+};
+const identifyTools = [colorCodeTool, smdResistorTool, smdCapacitorTool];
 
 
 /* ---------------------------------------------------------------- assets/js/tools/misc.js */
 
 const LAMBDA_UNITS = [
-  { id: 'm', label: 'm', factor: 1 },
-  { id: 'cm', label: 'cm', factor: 0.01 },
+  { id: 'um', label: 'µm', factor: 1e-6 },
   { id: 'mm', label: 'mm', factor: 0.001 },
+  { id: 'cm', label: 'cm', factor: 0.01 },
+  { id: 'm', label: 'm', factor: 1 },
   { id: 'km', label: 'km', factor: 1000 },
 ];
 const FREQ_F = [
@@ -1954,6 +2012,7 @@ const FREQ_F = [
   { id: 'khz', label: 'kHz', factor: 1e3 },
   { id: 'mhz', label: 'MHz', factor: 1e6 },
   { id: 'ghz', label: 'GHz', factor: 1e9 },
+  { id: 'thz', label: 'THz', factor: 1e12 },
 ];
 const C_LIGHT = 299792458;
 
@@ -2254,7 +2313,7 @@ const wireSizeTool = {
       options: [{ value: 'awg', label: 'AWG 号数' }, { value: 'diameter', label: '直径' }, { value: 'area', label: '截面积' }],
     },
     { key: 'awg', label: 'AWG 号数', type: 'number', default: 24, unit: 'AWG', step: 'any', visible: (v) => v.mode === 'awg' },
-    { key: 'diameter', label: '导线直径', type: 'unitNumber', units: [{ id: 'mm', label: 'mm', factor: 1 }, { id: 'in', label: 'in', factor: 25.4 }], default: 0.5, defaultUnit: 'mm', visible: (v) => v.mode === 'diameter' },
+    { key: 'diameter', label: '导线直径', type: 'unitNumber', units: [{ id: 'um', label: 'µm', factor: 0.001 }, { id: 'mil', label: 'mil', factor: 0.0254 }, { id: 'mm', label: 'mm', factor: 1 }, { id: 'in', label: 'in', factor: 25.4 }], default: 0.5, defaultUnit: 'mm', visible: (v) => v.mode === 'diameter' },
     { key: 'area', label: '导线截面积', type: 'unitNumber', units: [{ id: 'mm2', label: 'mm²', factor: 1 }, { id: 'cma', label: 'CMA（圆密耳）', factor: 0.0005067074791 }, { id: 'in2', label: 'in²', factor: 645.16 }], default: 0.2, defaultUnit: 'mm2', visible: (v) => v.mode === 'area' },
   ],
   compute(v) {
@@ -2309,12 +2368,14 @@ const wireSizeTool = {
     <div class="formula">1 in = 25.4 mm　　1 CMA = 0.0005067 mm²</div>
     <p class="note-muted">表中的 AWG 为实心裸铜线的标称值；绞线、绝缘厚度和镀层会影响实际外径与载流能力。</p>
   `,
-};const miscTools = [wavelengthTool, fractionTool, numberTool, wireSizeTool];
+};
+const miscTools = [wavelengthTool, fractionTool, numberTool, wireSizeTool];
 
 
 /* ---------------------------------------------------------------- assets/js/registry.js */
 
-/** Categories shown as filter chips on the home page. */const CATEGORIES = [
+/** Categories shown as filter chips on the home page. */
+const CATEGORIES = [
   { id: 'calculator', label: '电路计算', short: '计算', description: '常用电路参数与器件参数计算' },
   { id: 'conversion', label: '单位换算', short: '换算', description: '电学与物理量单位互换' },
   { id: 'identification', label: '器件识别', short: '识别', description: '色环与丝印代码解码' },
@@ -2418,7 +2479,8 @@ const missing = ORDER.filter((id) => !byId.has(id));
 if (missing.length) throw new Error('Tool ids in ORDER but not implemented: ' + missing.join(', '));
 const extra = ALL.filter((tool) => !ORDER.includes(tool.id));
 
-/** Ordered, ready-to-render tool list. */const calculators = ORDER.map((id) => {
+/** Ordered, ready-to-render tool list. */
+const calculators = ORDER.map((id) => {
   const tool = byId.get(id);
   const category = CATEGORIES.find((c) => c.id === tool.category);
   if (!category) throw new Error(`Unknown category "${tool.category}" on tool "${tool.id}"`);
@@ -2432,7 +2494,9 @@ const extra = ALL.filter((tool) => !ORDER.includes(tool.id));
   };
 });
 
-/** Tools that exist but are not part of the curated order (kept for safety). */const unreferencedTools = extra;const getCalculator = (id) => calculators.find((tool) => tool.id === id);
+/** Tools that exist but are not part of the curated order (kept for safety). */
+const unreferencedTools = extra;
+const getCalculator = (id) => calculators.find((tool) => tool.id === id);
 
 const RELATED = {
   'ohms-law': ['voltage-divider', 'parallel-series-resistor', 'led-series-resistor'],
@@ -2445,7 +2509,8 @@ const RELATED = {
   'series-parallel-capacitor': ['capacitance', 'time-constant', 'smd-capacitor-code'],
   'pcb-trace-width': ['pcb-trace-impedance', 'wire-size', 'led-series-resistor'],
   'pcb-trace-impedance': ['pcb-trace-width', 'wire-size', 'reactance'],
-};function relatedCalculators(tool, count = 3) {
+};
+function relatedCalculators(tool, count = 3) {
   const manual = (RELATED[tool.id] || [])
     .map((id) => calculators.find((t) => t.id === id))
     .filter(Boolean);
@@ -2456,7 +2521,8 @@ const RELATED = {
     .slice(0, count);
 }
 
-/** Exposed for tests: all ids must be unique. */const TOOL_COUNT = calculators.length;
+/** Exposed for tests: all ids must be unique. */
+const TOOL_COUNT = calculators.length;
 
 
 
@@ -2518,11 +2584,11 @@ const PRIMARY_UNIT_FAMILIES = {
     digits: 4,
   },
   wireLength: {
-    units: [{ factor: 1, label: 'mm' }, { factor: 25.4, label: 'in' }],
+    units: [{ factor: 0.001, label: 'µm' }, { factor: 0.0254, label: 'mil' }, { factor: 1, label: 'mm' }, { factor: 25.4, label: 'in' }],
     digits: 4,
   },
   wavelength: {
-    units: [{ factor: 0.001, label: 'mm' }, { factor: 0.01, label: 'cm' }, { factor: 1, label: 'm' }, { factor: 1000, label: 'km' }],
+    units: [{ factor: 1e-6, label: 'µm' }, { factor: 0.001, label: 'mm' }, { factor: 0.01, label: 'cm' }, { factor: 1, label: 'm' }, { factor: 1000, label: 'km' }],
     digits: 6,
   },
   batteryTime: {

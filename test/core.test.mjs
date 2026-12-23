@@ -114,6 +114,13 @@ test('formatting helpers', () => {
   assert.equal(engineer(1500, OHM_UNITS), '1.5 kΩ');
   assert.equal(engineer(0.012, AMP_UNITS), '12 mA');
   assert.equal(engineer(0.144, POWER_UNITS), '144 mW');
+  assert.ok(OHM_UNITS.some((u) => u.label === 'mΩ'));
+  assert.equal(engineer(0.5, OHM_UNITS), '0.5 Ω', 'new selectable units must not change automatic prefix choice');
+  assert.equal(engineer(0, OHM_UNITS), '0 Ω');
+  assert.deepEqual(
+    F('ohms-law').fields.find((f) => f.key === 'r').units.map((u) => u.label),
+    ['µΩ', 'mΩ', 'Ω', 'kΩ', 'MΩ', 'GΩ'],
+  );
   assert.equal(parseNumber('4.7k'), 4700);
   assert.equal(parseNumber('1,000'), 1000);
   assert.equal(Number.isNaN(parseNumber('12V')), true);

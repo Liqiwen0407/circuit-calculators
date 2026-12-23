@@ -59,11 +59,11 @@ const PRIMARY_UNIT_FAMILIES = {
     digits: 4,
   },
   wireLength: {
-    units: [{ factor: 1, label: 'mm' }, { factor: 25.4, label: 'in' }],
+    units: [{ factor: 0.001, label: 'µm' }, { factor: 0.0254, label: 'mil' }, { factor: 1, label: 'mm' }, { factor: 25.4, label: 'in' }],
     digits: 4,
   },
   wavelength: {
-    units: [{ factor: 0.001, label: 'mm' }, { factor: 0.01, label: 'cm' }, { factor: 1, label: 'm' }, { factor: 1000, label: 'km' }],
+    units: [{ factor: 1e-6, label: 'µm' }, { factor: 0.001, label: 'mm' }, { factor: 0.01, label: 'cm' }, { factor: 1, label: 'm' }, { factor: 1000, label: 'km' }],
     digits: 6,
   },
   batteryTime: {

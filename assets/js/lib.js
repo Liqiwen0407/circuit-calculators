@@ -62,17 +62,25 @@ export function fmt(value, digits = 6) {
   return groupThousands(s);
 }
 
-/** Format using the most suitable prefix of an ordered unit table, e.g. engineer(1500, OHM_UNITS) -> "1.5 kΩ". */
+/**
+ * Format using the most suitable prefix of an ordered unit table, e.g. engineer(1500, OHM_UNITS) -> "1.5 kΩ".
+ * Units marked `auto: false` are shown in selectors but never chosen automatically,
+ * so extending a selector never changes an existing automatic result format.
+ */
 export function engineer(value, units, digits = 6) {
   if (!isNum(value)) return '—';
-  if (value === 0) return `0 ${units[0].label}`;
+  const autoUnits = units.filter((u) => u.auto !== false);
+  const table = autoUnits.length ? autoUnits : units;
+  if (value === 0) return `0 ${table[0].label}`;
   const abs = Math.abs(value);
-  let chosen = units[0];
-  for (const u of units) if (abs >= u.factor * (1 - 1e-12)) chosen = u;
+  let chosen = table[0];
+  for (const u of table) if (abs >= u.factor * (1 - 1e-12)) chosen = u;
   return `${fmt(value / chosen.factor, digits)} ${chosen.label}`;
 }
 
 export const OHM_UNITS = [
+  { factor: 1e-6, label: 'µΩ', auto: false },
+  { factor: 1e-3, label: 'mΩ', auto: false },
   { factor: 1, label: 'Ω' },
   { factor: 1e3, label: 'kΩ' },
   { factor: 1e6, label: 'MΩ' },
@@ -105,6 +113,7 @@ export const FREQ_UNITS = [
 ];
 
 export const TIME_UNITS = [
+  { factor: 1e-12, label: 'ps', auto: false },
   { factor: 1e-9, label: 'ns' },
   { factor: 1e-6, label: 'µs' },
   { factor: 1e-3, label: 'ms' },
@@ -114,18 +123,21 @@ export const TIME_UNITS = [
 ];
 
 export const POWER_UNITS = [
+  { factor: 1e-6, label: 'µW', auto: false },
   { factor: 1e-3, label: 'mW' },
   { factor: 1, label: 'W' },
   { factor: 1e3, label: 'kW' },
 ];
 
 export const VOLT_UNITS = [
+  { factor: 1e-6, label: 'µV', auto: false },
   { factor: 1e-3, label: 'mV' },
   { factor: 1, label: 'V' },
   { factor: 1e3, label: 'kV' },
 ];
 
 export const AMP_UNITS = [
+  { factor: 1e-9, label: 'nA', auto: false },
   { factor: 1e-6, label: 'µA' },
   { factor: 1e-3, label: 'mA' },
   { factor: 1, label: 'A' },

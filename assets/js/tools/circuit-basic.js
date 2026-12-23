@@ -7,41 +7,50 @@ import {
 /* ---------------------------------------------------------------- units for inputs */
 
 export const R_UNITS = [
+  { id: 'uohm', label: 'µΩ', factor: 1e-6 },
+  { id: 'milliohm', label: 'mΩ', factor: 1e-3 },
   { id: 'ohm', label: 'Ω', factor: 1 },
   { id: 'kohm', label: 'kΩ', factor: 1e3 },
   { id: 'mohm', label: 'MΩ', factor: 1e6 },
+  { id: 'gohm', label: 'GΩ', factor: 1e9 },
 ];
 
 export const C_UNITS = [
-  { id: 'f', label: 'F', factor: 1 },
-  { id: 'mf', label: 'mF', factor: 1e-3 },
-  { id: 'uf', label: 'µF', factor: 1e-6 },
-  { id: 'nf', label: 'nF', factor: 1e-9 },
+  { id: 'ff', label: 'fF', factor: 1e-15 },
   { id: 'pf', label: 'pF', factor: 1e-12 },
+  { id: 'nf', label: 'nF', factor: 1e-9 },
+  { id: 'uf', label: 'µF', factor: 1e-6 },
+  { id: 'mf', label: 'mF', factor: 1e-3 },
+  { id: 'f', label: 'F', factor: 1 },
 ];
 
 export const L_UNITS = [
-  { id: 'h', label: 'H', factor: 1 },
-  { id: 'mh', label: 'mH', factor: 1e-3 },
-  { id: 'uh', label: 'µH', factor: 1e-6 },
+  { id: 'ph', label: 'pH', factor: 1e-12 },
   { id: 'nh', label: 'nH', factor: 1e-9 },
+  { id: 'uh', label: 'µH', factor: 1e-6 },
+  { id: 'mh', label: 'mH', factor: 1e-3 },
+  { id: 'h', label: 'H', factor: 1 },
 ];
 
 export const V_UNITS = [
-  { id: 'v', label: 'V', factor: 1 },
+  { id: 'uv', label: 'µV', factor: 1e-6 },
   { id: 'mv', label: 'mV', factor: 1e-3 },
+  { id: 'v', label: 'V', factor: 1 },
   { id: 'kv', label: 'kV', factor: 1e3 },
 ];
 
 export const I_UNITS = [
-  { id: 'a', label: 'A', factor: 1 },
-  { id: 'ma', label: 'mA', factor: 1e-3 },
+  { id: 'na', label: 'nA', factor: 1e-9 },
   { id: 'ua', label: 'µA', factor: 1e-6 },
+  { id: 'ma', label: 'mA', factor: 1e-3 },
+  { id: 'a', label: 'A', factor: 1 },
+  { id: 'ka', label: 'kA', factor: 1e3 },
 ];
 
 export const P_UNITS = [
-  { id: 'w', label: 'W', factor: 1 },
+  { id: 'uw', label: 'µW', factor: 1e-6 },
   { id: 'mw', label: 'mW', factor: 1e-3 },
+  { id: 'w', label: 'W', factor: 1 },
   { id: 'kw', label: 'kW', factor: 1e3 },
 ];
 
@@ -50,13 +59,17 @@ export const FREQ_UNITS_F = [
   { id: 'khz', label: 'kHz', factor: 1e3 },
   { id: 'mhz', label: 'MHz', factor: 1e6 },
   { id: 'ghz', label: 'GHz', factor: 1e9 },
+  { id: 'thz', label: 'THz', factor: 1e12 },
 ];
 
 export const TIME_UNITS_F = [
-  { id: 's', label: 's', factor: 1 },
-  { id: 'ms', label: 'ms', factor: 1e-3 },
-  { id: 'us', label: 'µs', factor: 1e-6 },
+  { id: 'ps', label: 'ps', factor: 1e-12 },
   { id: 'ns', label: 'ns', factor: 1e-9 },
+  { id: 'us', label: 'µs', factor: 1e-6 },
+  { id: 'ms', label: 'ms', factor: 1e-3 },
+  { id: 's', label: 's', factor: 1 },
+  { id: 'min', label: 'min', factor: 60 },
+  { id: 'h', label: 'h', factor: 3600 },
 ];
 
 export const rField = (key, label, def = 1, defUnit = 'kohm', extra = {}) => ({
@@ -493,8 +506,8 @@ const batteryLife = {
   keywords: ['电池', '续航', '电池寿命', 'mAh', '容量', '电池寿命计算', 'battery'],
   kind: 'calc',
   fields: [
-    { key: 'cap', label: '电池容量', type: 'unitNumber', units: [{ id: 'ah', label: 'Ah', factor: 1 }, { id: 'mah', label: 'mAh', factor: 1e-3 }], default: 2000, defaultUnit: 'mah' },
-    { key: 'cur', label: '平均放电电流', type: 'unitNumber', units: [{ id: 'a', label: 'A', factor: 1 }, { id: 'ma', label: 'mA', factor: 1e-3 }, { id: 'ua', label: 'µA', factor: 1e-6 }], default: 20, defaultUnit: 'ma' },
+    { key: 'cap', label: '电池容量', type: 'unitNumber', units: [{ id: 'uah', label: 'µAh', factor: 1e-6 }, { id: 'mah', label: 'mAh', factor: 1e-3 }, { id: 'ah', label: 'Ah', factor: 1 }], default: 2000, defaultUnit: 'mah' },
+    { key: 'cur', label: '平均放电电流', type: 'unitNumber', units: I_UNITS, default: 20, defaultUnit: 'ma' },
   ],
   compute(v) {
     const { cap, cur } = v;

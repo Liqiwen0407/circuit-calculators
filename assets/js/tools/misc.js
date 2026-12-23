@@ -3,9 +3,10 @@ import {
 } from '../lib.js';
 
 const LAMBDA_UNITS = [
-  { id: 'm', label: 'm', factor: 1 },
-  { id: 'cm', label: 'cm', factor: 0.01 },
+  { id: 'um', label: 'µm', factor: 1e-6 },
   { id: 'mm', label: 'mm', factor: 0.001 },
+  { id: 'cm', label: 'cm', factor: 0.01 },
+  { id: 'm', label: 'm', factor: 1 },
   { id: 'km', label: 'km', factor: 1000 },
 ];
 const FREQ_F = [
@@ -13,6 +14,7 @@ const FREQ_F = [
   { id: 'khz', label: 'kHz', factor: 1e3 },
   { id: 'mhz', label: 'MHz', factor: 1e6 },
   { id: 'ghz', label: 'GHz', factor: 1e9 },
+  { id: 'thz', label: 'THz', factor: 1e12 },
 ];
 const C_LIGHT = 299792458;
 
@@ -313,7 +315,7 @@ const wireSizeTool = {
       options: [{ value: 'awg', label: 'AWG 号数' }, { value: 'diameter', label: '直径' }, { value: 'area', label: '截面积' }],
     },
     { key: 'awg', label: 'AWG 号数', type: 'number', default: 24, unit: 'AWG', step: 'any', visible: (v) => v.mode === 'awg' },
-    { key: 'diameter', label: '导线直径', type: 'unitNumber', units: [{ id: 'mm', label: 'mm', factor: 1 }, { id: 'in', label: 'in', factor: 25.4 }], default: 0.5, defaultUnit: 'mm', visible: (v) => v.mode === 'diameter' },
+    { key: 'diameter', label: '导线直径', type: 'unitNumber', units: [{ id: 'um', label: 'µm', factor: 0.001 }, { id: 'mil', label: 'mil', factor: 0.0254 }, { id: 'mm', label: 'mm', factor: 1 }, { id: 'in', label: 'in', factor: 25.4 }], default: 0.5, defaultUnit: 'mm', visible: (v) => v.mode === 'diameter' },
     { key: 'area', label: '导线截面积', type: 'unitNumber', units: [{ id: 'mm2', label: 'mm²', factor: 1 }, { id: 'cma', label: 'CMA（圆密耳）', factor: 0.0005067074791 }, { id: 'in2', label: 'in²', factor: 645.16 }], default: 0.2, defaultUnit: 'mm2', visible: (v) => v.mode === 'area' },
   ],
   compute(v) {

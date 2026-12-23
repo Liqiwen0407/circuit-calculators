@@ -343,9 +343,9 @@ const threePhase = {
     },
     { key: 'vline', label: '线电压 V_line', type: 'unitNumber', units: V_UNITS, default: 400, defaultUnit: 'v' },
     { key: 'iline', label: '线电流 I_line', type: 'unitNumber', units: I_UNITS, default: 10, defaultUnit: 'a' },
-    { key: 's', label: '视在功率 S（可选）', type: 'unitNumber', units: [{ id: 'va', label: 'VA', factor: 1 }, { id: 'kva', label: 'kVA', factor: 1e3 }], default: '', defaultUnit: 'kva' },
-    { key: 'p', label: '有功功率 P（可选）', type: 'unitNumber', units: [{ id: 'w', label: 'W', factor: 1 }, { id: 'kw', label: 'kW', factor: 1e3 }], default: 6, defaultUnit: 'kw' },
-    { key: 'q', label: '无功功率 Q（可选）', type: 'unitNumber', units: [{ id: 'var', label: 'var', factor: 1 }, { id: 'kvar', label: 'kvar', factor: 1e3 }], default: '', defaultUnit: 'kvar' },
+    { key: 's', label: '视在功率 S（可选）', type: 'unitNumber', units: [{ id: 'va', label: 'VA', factor: 1 }, { id: 'kva', label: 'kVA', factor: 1e3 }, { id: 'mva', label: 'MVA', factor: 1e6 }], default: '', defaultUnit: 'kva' },
+    { key: 'p', label: '有功功率 P（可选）', type: 'unitNumber', units: [{ id: 'uw', label: 'µW', factor: 1e-6 }, { id: 'mw', label: 'mW', factor: 1e-3 }, { id: 'w', label: 'W', factor: 1 }, { id: 'kw', label: 'kW', factor: 1e3 }], default: 6, defaultUnit: 'kw' },
+    { key: 'q', label: '无功功率 Q（可选）', type: 'unitNumber', units: [{ id: 'var', label: 'var', factor: 1 }, { id: 'kvar', label: 'kvar', factor: 1e3 }, { id: 'mvar', label: 'Mvar', factor: 1e6 }], default: '', defaultUnit: 'kvar' },
   ],
   compute(v) {
     let V = v.vline, I = v.iline, S = v.s, P = v.p, Q = v.q;
