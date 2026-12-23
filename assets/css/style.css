@@ -533,9 +533,35 @@ body[data-page="home"] .theme-toggle { margin-left: auto; }
 }
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 16px;
+}
+.footer-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow-xs);
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.footer-repo svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.footer-repo:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
 }
 
 /* ---------------------------------------------------------------- tool page workbench */
