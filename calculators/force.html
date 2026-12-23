@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>力的换算 | 电路计算器</title>
 <meta name="description" content="牛顿、千牛、千克力、磅力、达因等机械力单位的换算。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="力的换算 | 电路计算器">
 <meta property="og:description" content="牛顿、千牛、千克力、磅力、达因等机械力单位的换算。">
 <meta property="og:type" content="website">
@@ -48,25 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-      <p>力的 SI 单位是牛顿（N）。工程上常用的换算：</p>
-      <div class="formula">1 kgf = 9.80665 N<br>1 lbf = 4.44822 N<br>1 N = 1 kg·m/s²</div>
-    
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -91,7 +76,30 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="力学矢量与量级标尺">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">力学矢量与量级标尺</h2>
+          </div>
+          <span class="diagram-badge">VECTOR</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+      <p>力的 SI 单位是牛顿（N）。工程上常用的换算：</p>
+      <div class="formula">1 kgf = 9.80665 N<br>1 lbf = 4.44822 N<br>1 N = 1 kg·m/s²</div>
+    
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>线径换算器 | 电路计算器</title>
 <meta name="description" content="在 AWG 线规号数、直径与截面积（mm²、CMA、in²）之间互相换算。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="线径换算器 | 电路计算器">
 <meta property="og:description" content="在 AWG 线规号数、直径与截面积（mm²、CMA、in²）之间互相换算。">
 <meta property="og:type" content="website">
@@ -48,28 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>美国线规（AWG）的号数越大，导线越细。标准导线的直径按对数规律变化：</p>
-    <div class="formula">d<sub>in</sub> = 0.005 × 92<sup>(36 − n)/39</sup></div>
-    <p>圆密耳面积（CMA）是按 mil 为单位的直径平方；平方毫米面积与直径的关系为 <code>A = πd²/4</code>。</p>
-    <div class="formula">1 in = 25.4 mm　　1 CMA = 0.0005067 mm²</div>
-    <p class="note-muted">表中的 AWG 为实心裸铜线的标称值；绞线、绝缘厚度和镀层会影响实际外径与载流能力。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -94,7 +76,33 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="导线铜芯截面对比">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">导线铜芯截面对比</h2>
+          </div>
+          <span class="diagram-badge">AWG</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>美国线规（AWG）的号数越大，导线越细。标准导线的直径按对数规律变化：</p>
+    <div class="formula">d<sub>in</sub> = 0.005 × 92<sup>(36 − n)/39</sup></div>
+    <p>圆密耳面积（CMA）是按 mil 为单位的直径平方；平方毫米面积与直径的关系为 <code>A = πd²/4</code>。</p>
+    <div class="formula">1 in = 25.4 mm　　1 CMA = 0.0005067 mm²</div>
+    <p class="note-muted">表中的 AWG 为实心裸铜线的标称值；绞线、绝缘厚度和镀层会影响实际外径与载流能力。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

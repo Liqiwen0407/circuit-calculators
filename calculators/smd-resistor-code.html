@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SMD 电阻代码计算器 | 电路计算器</title>
 <meta name="description" content="输入贴片电阻上的三位、四位或 EIA-96 代码，解出实际阻值。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="SMD 电阻代码计算器 | 电路计算器">
 <meta property="og:description" content="输入贴片电阻上的三位、四位或 EIA-96 代码，解出实际阻值。">
 <meta property="og:type" content="website">
@@ -48,31 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>贴片电阻常见三种丝印规则：</p>
-    <ul>
-      <li><strong>三位 EIA</strong>：前两位是有效数字，第三位是 10 的幂。例如 103 = 10×10³ Ω = 10 kΩ。</li>
-      <li><strong>四位 EIA</strong>：前三位是有效数字，第四位是 10 的幂。例如 1001 = 100×10 Ω = 1 kΩ。</li>
-      <li><strong>EIA-96</strong>：两位数字对应 E96 系列（01 = 100，96 = 976），字母表示乘数：Z=0.001、Y=0.01、X=0.1、A=1、B=10、C=100、D=1k、E=10k、F=100k。</li>
-    </ul>
-    <p>当阻值小于 100 Ω 时，丝印常用 <code>R</code> 代替小数点，例如 <code>4R7</code> 表示 4.7 Ω，<code>R47</code> 表示 0.47 Ω。</p>
-    <p>有些四位代码的最后一位是公差字母而非乘数，此时可用 <a href="resistor-color-code.html">电阻器色码计算器</a> 核对色环方案。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -97,7 +76,36 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="贴片电阻丝印实物预览">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">贴片电阻丝印实物预览</h2>
+          </div>
+          <span class="diagram-badge">SMD</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>贴片电阻常见三种丝印规则：</p>
+    <ul>
+      <li><strong>三位 EIA</strong>：前两位是有效数字，第三位是 10 的幂。例如 103 = 10×10³ Ω = 10 kΩ。</li>
+      <li><strong>四位 EIA</strong>：前三位是有效数字，第四位是 10 的幂。例如 1001 = 100×10 Ω = 1 kΩ。</li>
+      <li><strong>EIA-96</strong>：两位数字对应 E96 系列（01 = 100，96 = 976），字母表示乘数：Z=0.001、Y=0.01、X=0.1、A=1、B=10、C=100、D=1k、E=10k、F=100k。</li>
+    </ul>
+    <p>当阻值小于 100 Ω 时，丝印常用 <code>R</code> 代替小数点，例如 <code>4R7</code> 表示 4.7 Ω，<code>R47</code> 表示 0.47 Ω。</p>
+    <p>有些四位代码的最后一位是公差字母而非乘数，此时可用 <a href="resistor-color-code.html">电阻器色码计算器</a> 核对色环方案。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

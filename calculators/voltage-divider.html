@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分压计算器 | 电路计算器</title>
 <meta name="description" content="计算电阻分压器的输出电压；也可以加上负载电阻，查看带载后的输出与效率。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="分压计算器 | 电路计算器">
 <meta property="og:description" content="计算电阻分压器的输出电压；也可以加上负载电阻，查看带载后的输出与效率。">
 <meta property="og:type" content="website">
@@ -48,38 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel diagram-panel" aria-label="动态电路图">
-        <div class="diagram-head">
-          <div>
-            <h2 class="panel-title">动态电路图</h2>
-            <p class="diagram-caption">输入参数和电路模式变化时，电路图会同步更新。</p>
-          </div>
-          <span class="diagram-badge">SVG</span>
-        </div>
-        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
-      </section>
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>空载时，输出电压由 R1 与 R2 的分压比决定：</p>
-    <div class="formula">V<sub>out</sub> = V<sub>in</sub> · R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</div>
-    <p>接入负载 R3 后，R2 与 R3 先并联，再与 R1 分压：</p>
-    <div class="formula">R<sub>2′</sub> = R<sub>2</sub> ∥ R<sub>3</sub>　　V<sub>out</sub> = V<sub>in</sub> · R<sub>2′</sub> / (R<sub>1</sub> + R<sub>2′</sub>)</div>
-    <p>若希望输出更稳定，应让负载电阻远大于 R2，或者降低分压器的等效输出阻抗。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -104,7 +76,33 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="分压拓扑与电平占比">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">分压拓扑与电平占比</h2>
+          </div>
+          <span class="diagram-badge">SCHEMATIC</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>空载时，输出电压由 R1 与 R2 的分压比决定：</p>
+    <div class="formula">V<sub>out</sub> = V<sub>in</sub> · R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</div>
+    <p>接入负载 R3 后，R2 与 R3 先并联，再与 R1 分压：</p>
+    <div class="formula">R<sub>2′</sub> = R<sub>2</sub> ∥ R<sub>3</sub>　　V<sub>out</sub> = V<sub>in</sub> · R<sub>2′</sub> / (R<sub>1</sub> + R<sub>2′</sub>)</div>
+    <p>若希望输出更稳定，应让负载电阻远大于 R2，或者降低分压器的等效输出阻抗。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

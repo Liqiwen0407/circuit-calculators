@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>电容换算 | 电路计算器</title>
 <meta name="description" content="在法拉、毫法、微法、纳法、皮法之间自由换算，并速查电容器上的三位数字标注。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="电容换算 | 电路计算器">
 <meta property="og:description" content="在法拉、毫法、微法、纳法、皮法之间自由换算，并速查电容器上的三位数字标注。">
 <meta property="og:type" content="website">
@@ -48,36 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-      <p>电容器标注通常以 <strong>pF</strong> 为基准，用三位数字表示「有效数字 + 倍率」。例如 104 表示 10×10⁴ pF = 100 nF = 0.1 µF。</p>
-      <div class="table-scroll"><table class="data-table">
-        <thead><tr><th>标注</th><th>容量</th><th>标注</th><th>容量</th></tr></thead>
-        <tbody>
-          <tr><td>101</td><td>100 pF</td><td>474</td><td>470 nF</td></tr>
-          <tr><td>102</td><td>1 nF</td><td>475</td><td>4.7 µF</td></tr>
-          <tr><td>103</td><td>10 nF</td><td>684</td><td>680 nF</td></tr>
-          <tr><td>104</td><td>100 nF</td><td>105</td><td>1 µF</td></tr>
-          <tr><td>221</td><td>220 pF</td><td>106</td><td>10 µF</td></tr>
-          <tr><td>472</td><td>4.7 nF</td><td>107</td><td>100 µF</td></tr>
-        </tbody>
-      </table></div>
-      <p>带字母的贴片标注（例如 1R5、470K 等）可以在 <a href="smd-capacitor-code.html">SMD 电容器代码计算器</a> 中解码。</p>
-    
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -102,7 +76,41 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="电容数量级对数标尺">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">电容数量级对数标尺</h2>
+          </div>
+          <span class="diagram-badge">SCALE</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+      <p>电容器标注通常以 <strong>pF</strong> 为基准，用三位数字表示「有效数字 + 倍率」。例如 104 表示 10×10⁴ pF = 100 nF = 0.1 µF。</p>
+      <div class="table-scroll"><table class="data-table">
+        <thead><tr><th>标注</th><th>容量</th><th>标注</th><th>容量</th></tr></thead>
+        <tbody>
+          <tr><td>101</td><td>100 pF</td><td>474</td><td>470 nF</td></tr>
+          <tr><td>102</td><td>1 nF</td><td>475</td><td>4.7 µF</td></tr>
+          <tr><td>103</td><td>10 nF</td><td>684</td><td>680 nF</td></tr>
+          <tr><td>104</td><td>100 nF</td><td>105</td><td>1 µF</td></tr>
+          <tr><td>221</td><td>220 pF</td><td>106</td><td>10 µF</td></tr>
+          <tr><td>472</td><td>4.7 nF</td><td>107</td><td>100 µF</td></tr>
+        </tbody>
+      </table></div>
+      <p>带字母的贴片标注（例如 1R5、470K 等）可以在 <a href="smd-capacitor-code.html">SMD 电容器代码计算器</a> 中解码。</p>
+    
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

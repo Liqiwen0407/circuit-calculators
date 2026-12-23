@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分流器计算器 | 电路计算器</title>
 <meta name="description" content="已知总电流和多个并联电阻，计算每条支路的电流。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="分流器计算器 | 电路计算器">
 <meta property="og:description" content="已知总电流和多个并联电阻，计算每条支路的电流。">
 <meta property="og:type" content="website">
@@ -48,37 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel diagram-panel" aria-label="动态电路图">
-        <div class="diagram-head">
-          <div>
-            <h2 class="panel-title">动态电路图</h2>
-            <p class="diagram-caption">输入参数和电路模式变化时，电路图会同步更新。</p>
-          </div>
-          <span class="diagram-badge">SVG</span>
-        </div>
-        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
-      </section>
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>并联电阻两端的电压相同，因此电流会按电阻的倒数分配：</p>
-    <div class="formula">R<sub>总</sub> = 1 / (1/R<sub>1</sub> + 1/R<sub>2</sub> + … + 1/R<sub>n</sub>)</div>
-    <div class="formula">V = I<sub>总</sub> · R<sub>总</sub>　　I<sub>i</sub> = V / R<sub>i</sub></div>
-    <p>也就是说，电阻越小，分到的电流越大。两个电阻时常用：<code>I₁ = I总 · R₂/(R₁+R₂)</code>。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -103,7 +76,32 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="并联分流与支路占比">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">并联分流与支路占比</h2>
+          </div>
+          <span class="diagram-badge">SCHEMATIC</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>并联电阻两端的电压相同，因此电流会按电阻的倒数分配：</p>
+    <div class="formula">R<sub>总</sub> = 1 / (1/R<sub>1</sub> + 1/R<sub>2</sub> + … + 1/R<sub>n</sub>)</div>
+    <div class="formula">V = I<sub>总</sub> · R<sub>总</sub>　　I<sub>i</sub> = V / R<sub>i</sub></div>
+    <p>也就是说，电阻越小，分到的电流越大。两个电阻时常用：<code>I₁ = I总 · R₂/(R₁+R₂)</code>。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

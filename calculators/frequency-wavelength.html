@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>频率波长换算 | 电路计算器</title>
 <meta name="description" content="在频率与波长之间换算，并给出对应的 ITU 频段名称。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="频率波长换算 | 电路计算器">
 <meta property="og:description" content="在频率与波长之间换算，并给出对应的 ITU 频段名称。">
 <meta property="og:type" content="website">
@@ -48,28 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>真空中频率与波长的关系为：</p>
-    <div class="formula">λ = c / f　　c ≈ 2.9979×10⁸ m/s</div>
-    <p>频率越高，波长越短。</p>
-    <p>本工具按 <strong>ITU 射频频段</strong>给出常用名称（VLF、LF、MF、HF、VHF、UHF、SHF、EHF 等）。ITU 的正式频率划分还随区域（1、2、3 区）与业务类型不同，具体分配请查阅 ITU 频率划分表。</p>
-    <div class="formula">λ(m) ≈ 300 / f(MHz)</div>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -94,7 +76,33 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="电磁频谱与波形示意">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">电磁频谱与波形示意</h2>
+          </div>
+          <span class="diagram-badge">SPECTRUM</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>真空中频率与波长的关系为：</p>
+    <div class="formula">λ = c / f　　c ≈ 2.9979×10⁸ m/s</div>
+    <p>频率越高，波长越短。</p>
+    <p>本工具按 <strong>ITU 射频频段</strong>给出常用名称（VLF、LF、MF、HF、VHF、UHF、SHF、EHF 等）。ITU 的正式频率划分还随区域（1、2、3 区）与业务类型不同，具体分配请查阅 ITU 频率划分表。</p>
+    <div class="formula">λ(m) ≈ 300 / f(MHz)</div>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

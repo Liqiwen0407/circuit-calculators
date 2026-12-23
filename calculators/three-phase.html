@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>三相计算器 | 电路计算器</title>
 <meta name="description" content="估算三角/星形接法三相系统的线电压、线电流、相电压、相电流及有功、无功、视在功率。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="三相计算器 | 电路计算器">
 <meta property="og:description" content="估算三角/星形接法三相系统的线电压、线电流、相电压、相电流及有功、无功、视在功率。">
 <meta property="og:type" content="website">
@@ -48,27 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>对称三相系统中，视在功率与线电压、线电流的关系为 <code>S = √3·V_line·I_line</code>。相电压、相电流与接法有关：</p>
-    <div class="formula">星形 (Y)：V<sub>ph</sub> = V<sub>line</sub>/√3，I<sub>ph</sub> = I<sub>line</sub></div>
-    <div class="formula">三角形 (Δ)：V<sub>ph</sub> = V<sub>line</sub>，I<sub>ph</sub> = I<sub>line</sub>/√3</div>
-    <p>有功、无功与视在功率构成功率三角形：<code>S² = P² + Q²</code>，功率因数 <code>cosφ = P/S</code>。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -93,7 +76,32 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="三相接线与功率三角形">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">三相接线与功率三角形</h2>
+          </div>
+          <span class="diagram-badge">PHASOR</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>对称三相系统中，视在功率与线电压、线电流的关系为 <code>S = √3·V_line·I_line</code>。相电压、相电流与接法有关：</p>
+    <div class="formula">星形 (Y)：V<sub>ph</sub> = V<sub>line</sub>/√3，I<sub>ph</sub> = I<sub>line</sub></div>
+    <div class="formula">三角形 (Δ)：V<sub>ph</sub> = V<sub>line</sub>，I<sub>ph</sub> = I<sub>line</sub>/√3</div>
+    <p>有功、无功与视在功率构成功率三角形：<code>S² = P² + Q²</code>，功率因数 <code>cosφ = P/S</code>。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

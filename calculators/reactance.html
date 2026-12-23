@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>电抗计算器 | 电路计算器</title>
 <meta name="description" content="计算指定频率下电感或电容的电抗（感抗 / 容抗）与导纳。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="电抗计算器 | 电路计算器">
 <meta property="og:description" content="计算指定频率下电感或电容的电抗（感抗 / 容抗）与导纳。">
 <meta property="og:type" content="website">
@@ -48,27 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>电抗是电感和电容对交变电流的阻碍作用，大小与频率有关：</p>
-    <div class="formula">X<sub>L</sub> = 2πfL　　X<sub>C</sub> = 1 / (2πfC)</div>
-    <p>导纳是阻抗的倒数，大小为 <code>B = 1 / X</code>。电感电流滞后电压 90°，电容电流超前电压 90°。</p>
-    <p class="note-muted">这里计算的是理想元件的电抗绝对值；实际元件还有寄生电阻、寄生电感/电容与自谐振频率等限制。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -93,7 +76,32 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="电抗频率特性与相位">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">电抗频率特性与相位</h2>
+          </div>
+          <span class="diagram-badge">CURVE</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>电抗是电感和电容对交变电流的阻碍作用，大小与频率有关：</p>
+    <div class="formula">X<sub>L</sub> = 2πfL　　X<sub>C</sub> = 1 / (2πfC)</div>
+    <p>导纳是阻抗的倒数，大小为 <code>B = 1 / X</code>。电感电流滞后电压 90°，电容电流超前电压 90°。</p>
+    <p class="note-muted">这里计算的是理想元件的电抗绝对值；实际元件还有寄生电阻、寄生电感/电容与自谐振频率等限制。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

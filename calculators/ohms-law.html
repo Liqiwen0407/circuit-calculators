@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>欧姆定律计算器 | 电路计算器</title>
 <meta name="description" content="输入电压、电流、电阻、功率中的任意两个，求出其余两个。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="欧姆定律计算器 | 电路计算器">
 <meta property="og:description" content="输入电压、电流、电阻、功率中的任意两个，求出其余两个。">
 <meta property="og:type" content="website">
@@ -48,25 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>欧姆定律描述电压、电流和电阻之间的关系；结合电功率公式，可以在已知任意两个量的情况下求出其余量。</p>
-    <div class="formula">V = I · R　　P = V · I = I²·R = V² / R</div>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -91,7 +76,30 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="直流电路与功率示意">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">直流电路与功率示意</h2>
+          </div>
+          <span class="diagram-badge">CIRCUIT</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>欧姆定律描述电压、电流和电阻之间的关系；结合电功率公式，可以在已知任意两个量的情况下求出其余量。</p>
+    <div class="formula">V = I · R　　P = V · I = I²·R = V² / R</div>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

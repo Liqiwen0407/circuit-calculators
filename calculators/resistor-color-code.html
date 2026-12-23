@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>电阻器色码计算器 | 电路计算器</title>
 <meta name="description" content="按 4 / 5 / 6 色环方案选择每一环的颜色，实时解出轴向电阻的阻值与公差。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="电阻器色码计算器 | 电路计算器">
 <meta property="og:description" content="按 4 / 5 / 6 色环方案选择每一环的颜色，实时解出轴向电阻的阻值与公差。">
 <meta property="og:type" content="website">
@@ -48,42 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>色环电阻从靠近端头的那一环开始读。最后两环（或三环）是倍率与公差；五色环、六色环方案在前面多一位有效数字，六色环最后一环是温度系数。</p>
-    <div class="table-scroll"><table class="data-table">
-      <thead><tr><th>颜色</th><th>数字</th><th>倍率</th><th>公差</th></tr></thead>
-      <tbody>
-        <tr><td>黑</td><td>0</td><td>×1</td><td>—</td></tr>
-        <tr><td>棕</td><td>1</td><td>×10</td><td>±1%</td></tr>
-        <tr><td>红</td><td>2</td><td>×100</td><td>±2%</td></tr>
-        <tr><td>橙</td><td>3</td><td>×1k</td><td>—</td></tr>
-        <tr><td>黄</td><td>4</td><td>×10k</td><td>—</td></tr>
-        <tr><td>绿</td><td>5</td><td>×100k</td><td>±0.5%</td></tr>
-        <tr><td>蓝</td><td>6</td><td>×1M</td><td>±0.25%</td></tr>
-        <tr><td>紫</td><td>7</td><td>×10M</td><td>±0.1%</td></tr>
-        <tr><td>灰</td><td>8</td><td>×100M</td><td>±0.05%</td></tr>
-        <tr><td>白</td><td>9</td><td>×1G</td><td>—</td></tr>
-        <tr><td>金</td><td>—</td><td>×0.1</td><td>±5%</td></tr>
-        <tr><td>银</td><td>—</td><td>×0.01</td><td>±10%</td></tr>
-      </tbody>
-    </table></div>
-    <p>例如「棕 黑 红 金」= 10 × 100 Ω = 1 kΩ，公差 ±5%。贴片电阻的丝印请用 <a href="smd-resistor-code.html">SMD 电阻代码计算器</a>。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -108,7 +76,47 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="色环电阻实物预览">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">色环电阻实物预览</h2>
+          </div>
+          <span class="diagram-badge">COMPONENT</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>色环电阻从靠近端头的那一环开始读。最后两环（或三环）是倍率与公差；五色环、六色环方案在前面多一位有效数字，六色环最后一环是温度系数。</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>颜色</th><th>数字</th><th>倍率</th><th>公差</th></tr></thead>
+      <tbody>
+        <tr><td>黑</td><td>0</td><td>×1</td><td>—</td></tr>
+        <tr><td>棕</td><td>1</td><td>×10</td><td>±1%</td></tr>
+        <tr><td>红</td><td>2</td><td>×100</td><td>±2%</td></tr>
+        <tr><td>橙</td><td>3</td><td>×1k</td><td>—</td></tr>
+        <tr><td>黄</td><td>4</td><td>×10k</td><td>—</td></tr>
+        <tr><td>绿</td><td>5</td><td>×100k</td><td>±0.5%</td></tr>
+        <tr><td>蓝</td><td>6</td><td>×1M</td><td>±0.25%</td></tr>
+        <tr><td>紫</td><td>7</td><td>×10M</td><td>±0.1%</td></tr>
+        <tr><td>灰</td><td>8</td><td>×100M</td><td>±0.05%</td></tr>
+        <tr><td>白</td><td>9</td><td>×1G</td><td>—</td></tr>
+        <tr><td>金</td><td>—</td><td>×0.1</td><td>±5%</td></tr>
+        <tr><td>银</td><td>—</td><td>×0.01</td><td>±10%</td></tr>
+      </tbody>
+    </table></div>
+    <p>例如「棕 黑 红 金」= 10 × 100 Ω = 1 kΩ，公差 ±5%。贴片电阻的丝印请用 <a href="smd-resistor-code.html">SMD 电阻代码计算器</a>。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

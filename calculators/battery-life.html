@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>电池续航时间计算器 | 电路计算器</title>
 <meta name="description" content="根据电池容量与平均负载电流，估算电池能持续多长时间。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="电池续航时间计算器 | 电路计算器">
 <meta property="og:description" content="根据电池容量与平均负载电流，估算电池能持续多长时间。">
 <meta property="og:type" content="website">
@@ -48,27 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>续航时间由容量除以平均电流得到：</p>
-    <div class="formula">t = 容量 (mAh) / 平均电流 (mA)</div>
-    <p>换算关系：1 天 = 24 小时，1 周 = 168 小时，1 月按 30 天计，1 年按 365 天计。</p>
-    <p class="note-muted">实际续航还受电池自放电、温度、放电倍率、DC-DC 转换效率以及电流峰值影响。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -93,7 +76,32 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="电池电量与续航标尺">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">电池电量与续航标尺</h2>
+          </div>
+          <span class="diagram-badge">BATTERY</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>续航时间由容量除以平均电流得到：</p>
+    <div class="formula">t = 容量 (mAh) / 平均电流 (mA)</div>
+    <p>换算关系：1 天 = 24 小时，1 周 = 168 小时，1 月按 30 天计，1 年按 365 天计。</p>
+    <p class="note-muted">实际续航还受电池自放电、温度、放电倍率、DC-DC 转换效率以及电流峰值影响。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

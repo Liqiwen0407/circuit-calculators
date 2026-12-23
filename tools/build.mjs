@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { calculators, relatedCalculators, CATEGORIES } from '../assets/js/registry.js';
+import { VISUAL_META } from '../assets/js/visuals.js';
 import { escapeHtml } from '../assets/js/lib.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -78,7 +79,7 @@ function head({ title, description, prefix }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
@@ -119,10 +120,13 @@ function footer() {
 }
 
 function card(tool, index) {
-  const search = [tool.title, tool.shortTitle, tool.summary, ...(tool.aliases || []), ...(tool.keywords || []), tool.categoryLabel, tool.id].join(' ').toLowerCase();
+  const search = [tool.title, tool.shortTitle, tool.formula, tool.summary, ...(tool.aliases || []), ...(tool.keywords || []), tool.categoryLabel, tool.id].join(' ').toLowerCase();
+  const formula = tool.formula ? `\n          <span class="tool-card-formula">${esc(tool.formula)}</span>` : '';
   return `      <a class="tool-card" href="${tool.href}" data-cat="${tool.category}" data-featured="${tool.featured ? '1' : '0'}" data-search="${esc(search)}" style="--hue:${tool.hue};--i:${index}">
         <span class="tool-icon" aria-hidden="true">${iconMarkup(tool)}</span>
-        <span class="tool-card-title">${esc(tool.shortTitle || tool.title)}</span>
+        <span class="tool-card-body">
+          <span class="tool-card-title">${esc(tool.shortTitle || tool.title)}</span>${formula}
+        </span>
       </a>`;
 }
 
@@ -155,21 +159,23 @@ ${header('')}
   <section class="catalog" id="catalog" aria-labelledby="catalog-title">
     <div class="container">
       <div class="catalog-intro">
-        <p class="catalog-kicker">电子设计工具</p>
+        <p class="catalog-kicker">ELECTRONICS WORKBENCH</p>
         <h1 id="catalog-title">全部工具</h1>
-        <p class="catalog-lead">电路计算、单位换算与器件识别，输入参数后立即得到结果。</p>
+        <p class="catalog-lead">电路计算、单位换算与器件识别，输入参数实时联动可视化效果图。</p>
       </div>
-      <div class="catalog-head">
-        <div class="catalog-head-title">工具目录 <span id="result-count" class="catalog-count" aria-live="polite">${counts.all} 个工具</span></div>
-        <div class="search-box">
-          ${SEARCH_ICON}
-          <label class="sr-only" for="search">搜索工具名称、简称或用途</label>
-          <span class="search-hint" aria-hidden="true">搜索名称、简称或用途</span>
-          <input type="search" id="search" aria-label="搜索工具名称、简称或用途" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
+      <div class="catalog-toolbar">
+        <div class="catalog-head">
+          <div class="catalog-head-title">工具目录 <span id="result-count" class="catalog-count" aria-live="polite">${counts.all} 个工具</span></div>
+          <div class="search-box">
+            ${SEARCH_ICON}
+            <label class="sr-only" for="search">搜索工具名称、简称或用途</label>
+            <span class="search-hint" aria-hidden="true">搜索名称、简称或用途</span>
+            <input type="search" id="search" aria-label="搜索工具名称、简称或用途" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
+          </div>
         </div>
-      </div>
-      <div class="chips" role="group" aria-label="按分类筛选">
+        <div class="chips" role="group" aria-label="按分类筛选">
 ${chips()}
+        </div>
       </div>
       <div class="tool-grid" id="tool-grid">
 ${[
@@ -204,24 +210,13 @@ function wrapTables(html) {
 }
 
 function diagramPanel(tool) {
-  const diagramTools = new Set([
-    'parallel-series-resistor',
-    'voltage-divider',
-    'current-divider',
-    'series-parallel-capacitor',
-    'low-high-pass-filter',
-    'led-series-resistor',
-    'capacitor-safety-discharge',
-  ]);
-  if (!diagramTools.has(tool.id)) return '';
-  return `
-      <section class="panel diagram-panel" aria-label="动态电路图">
+  const meta = VISUAL_META[tool.id] || { title: '实时可视化', badge: 'VISUAL' };
+  return `      <section class="panel diagram-panel" aria-label="${esc(meta.title)}">
         <div class="diagram-head">
           <div>
-            <h2 class="panel-title">动态电路图</h2>
-            <p class="diagram-caption">输入参数和电路模式变化时，电路图会同步更新。</p>
+            <h2 class="panel-title">${esc(meta.title)}</h2>
           </div>
-          <span class="diagram-badge">SVG</span>
+          <span class="diagram-badge">${esc(meta.badge)}</span>
         </div>
         <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
       </section>`;
@@ -258,22 +253,10 @@ ${header(prefix)}
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-${diagramPanel(tool)}
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          ${wrapTables(tool.notes)}
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -281,7 +264,19 @@ ${diagramPanel(tool)}
 ${related}
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+${diagramPanel(tool)}
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        ${wrapTables(tool.notes)}
+      </div>
+    </section>
   </div>
 </main>
 ${footer()}
@@ -306,14 +301,9 @@ for (const tool of calculators) write(path.join('calculators', `${tool.id}.html`
 write(
   'assets/img/favicon.svg',
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6366f1"/>
-      <stop offset="1" stop-color="#06b6d4"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <text x="32" y="45" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#ffffff" text-anchor="middle">Ω</text>
+  <rect width="64" height="64" rx="14" fill="#09090b"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="32" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" font-weight="700" fill="#fafafa" text-anchor="middle">Ω</text>
 </svg>
 `
 );

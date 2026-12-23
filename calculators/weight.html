@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>重量换算 | 电路计算器</title>
 <meta name="description" content="千克、克、毫克、磅、盎司、吨等重量单位换算。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="重量换算 | 电路计算器">
 <meta property="og:description" content="千克、克、毫克、磅、盎司、吨等重量单位换算。">
 <meta property="og:type" content="website">
@@ -48,25 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-      <p>以千克为基准：1 lb（常衡磅）精确等于 0.45359237 kg，1 oz = 1/16 lb。电子元件包装上常见的「磅」与「克」可以直接互换。</p>
-      <div class="formula">1 kg = 2.20462 lb = 35.274 oz</div>
-    
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -91,7 +76,30 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="质量量级参考标尺">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">质量量级参考标尺</h2>
+          </div>
+          <span class="diagram-badge">SCALE</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+      <p>以千克为基准：1 lb（常衡磅）精确等于 0.45359237 kg，1 oz = 1/16 lb。电子元件包装上常见的「磅」与「克」可以直接互换。</p>
+      <div class="formula">1 kg = 2.20462 lb = 35.274 oz</div>
+    
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

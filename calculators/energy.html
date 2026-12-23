@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>能量转换 | 电路计算器</title>
 <meta name="description" content="焦耳、千焦、卡路里、千瓦时、英热单位（BTU）、电子伏特等能量单位换算。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="能量转换 | 电路计算器">
 <meta property="og:description" content="焦耳、千焦、卡路里、千瓦时、英热单位（BTU）、电子伏特等能量单位换算。">
 <meta property="og:type" content="website">
@@ -48,26 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-      <p>能量的 SI 单位是焦耳（J）。电子与热工领域常用：</p>
-      <div class="formula">1 Wh = 3600 J<br>1 BTU ≈ 1055.06 J<br>1 cal = 4.184 J<br>1 eV ≈ 1.602×10⁻¹⁹ J</div>
-      <p>电池容量与能量之间的关系：能量 (Wh) = 容量 (Ah) × 标称电压 (V)。</p>
-    
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -92,7 +76,31 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="能量量级参考标尺">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">能量量级参考标尺</h2>
+          </div>
+          <span class="diagram-badge">SCALE</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+      <p>能量的 SI 单位是焦耳（J）。电子与热工领域常用：</p>
+      <div class="formula">1 Wh = 3600 J<br>1 BTU ≈ 1055.06 J<br>1 cal = 4.184 J<br>1 eV ≈ 1.602×10⁻¹⁹ J</div>
+      <p>电池容量与能量之间的关系：能量 (Wh) = 容量 (Ah) × 标称电压 (V)。</p>
+    
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

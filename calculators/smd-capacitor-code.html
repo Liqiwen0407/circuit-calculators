@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SMD 电容器代码计算器 | 电路计算器</title>
 <meta name="description" content="解码贴片电容上的三位、四位 EIA 代码或 EIA-198 字母标记，得到电容值与公差。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="SMD 电容器代码计算器 | 电路计算器">
 <meta property="og:description" content="解码贴片电容上的三位、四位 EIA 代码或 EIA-198 字母标记，得到电容值与公差。">
 <meta property="og:type" content="website">
@@ -48,28 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p><strong>三位 EIA</strong>：前两位为有效数字，第三位为倍率（10 的幂），单位为 pF。例如 104 = 10×10⁴ pF = 100 nF。</p>
-    <p><strong>四位 EIA</strong>：前三位为有效数字，第四位为倍率，精度更高。例如 1001 = 100×10 pF = 1 nF。</p>
-    <p><strong>EIA-198</strong>：两个字符，一个字母代表数值（pF），一个数字代表乘数。字母取值例如 A=1、B=1.1、C=1.2、F=1.6、J=2.2、N=3.3、R=4.3、S=4.7、Z=9.1，数字 0–8 表示 ×10ⁿ，9 表示 ×0.1。</p>
-    <p>公差字母：B=±0.1 pF、C=±0.25 pF、D=±0.5 pF、F=±1%、G=±2%、J=±5%、K=±10%、M=±20%、Z=+80/−20%。</p>
-    <p>代码中含 <code>R</code> 时表示小数点，例如 <code>4R7</code> = 4.7 pF。若需在单位间换算大量数值，可使用 <a href="capacitance.html">电容换算</a>。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -94,7 +76,33 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="贴片电容丝印实物预览">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">贴片电容丝印实物预览</h2>
+          </div>
+          <span class="diagram-badge">MLCC</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p><strong>三位 EIA</strong>：前两位为有效数字，第三位为倍率（10 的幂），单位为 pF。例如 104 = 10×10⁴ pF = 100 nF。</p>
+    <p><strong>四位 EIA</strong>：前三位为有效数字，第四位为倍率，精度更高。例如 1001 = 100×10 pF = 1 nF。</p>
+    <p><strong>EIA-198</strong>：两个字符，一个字母代表数值（pF），一个数字代表乘数。字母取值例如 A=1、B=1.1、C=1.2、F=1.6、J=2.2、N=3.3、R=4.3、S=4.7、Z=9.1，数字 0–8 表示 ×10ⁿ，9 表示 ×0.1。</p>
+    <p>公差字母：B=±0.1 pF、C=±0.25 pF、D=±0.5 pF、F=±1%、G=±2%、J=±5%、K=±10%、M=±20%、Z=+80/−20%。</p>
+    <p>代码中含 <code>R</code> 时表示小数点，例如 <code>4R7</code> = 4.7 pF。若需在单位间换算大量数值，可使用 <a href="capacitance.html">电容换算</a>。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

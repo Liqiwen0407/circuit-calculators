@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LED 串联电阻计算器 | 电路计算器</title>
 <meta name="description" content="根据电源电压、LED 正向电压和正向电流，计算限流电阻和电阻功耗。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="LED 串联电阻计算器 | 电路计算器">
 <meta property="og:description" content="根据电源电压、LED 正向电压和正向电流，计算限流电阻和电阻功耗。">
 <meta property="og:type" content="website">
@@ -48,37 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel diagram-panel" aria-label="动态电路图">
-        <div class="diagram-head">
-          <div>
-            <h2 class="panel-title">动态电路图</h2>
-            <p class="diagram-caption">输入参数和电路模式变化时，电路图会同步更新。</p>
-          </div>
-          <span class="diagram-badge">SVG</span>
-        </div>
-        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
-      </section>
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>串联电阻用来限制流过 LED 的电流：</p>
-    <div class="formula">R = (V<sub>电源</sub> − n · V<sub>f</sub>) / I<sub>f</sub></div>
-    <p>电阻消耗的功率为 <code>P = (V电源 − n·Vf) × If</code>。为避免电阻发热过大，所选电阻的额定功率应留出充分余量（通常取计算功率的 2 至 10 倍）。</p>
-    <p class="note-muted">Vf 会随温度和电流变化，设计时应查阅 LED 数据手册；多个 LED 串联时，总正向压降为 n × Vf。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -103,7 +76,32 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="LED 限流回路与功耗状态">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">LED 限流回路与功耗状态</h2>
+          </div>
+          <span class="diagram-badge">CIRCUIT</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>串联电阻用来限制流过 LED 的电流：</p>
+    <div class="formula">R = (V<sub>电源</sub> − n · V<sub>f</sub>) / I<sub>f</sub></div>
+    <p>电阻消耗的功率为 <code>P = (V电源 − n·Vf) × If</code>。为避免电阻发热过大，所选电阻的额定功率应留出充分余量（通常取计算功率的 2 至 10 倍）。</p>
+    <p class="note-muted">Vf 会随温度和电流变化，设计时应查阅 LED 数据手册；多个 LED 串联时，总正向压降为 n × Vf。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

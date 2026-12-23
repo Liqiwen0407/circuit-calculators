@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   calculators, TOOL_COUNT, CATEGORIES, getCalculator, relatedCalculators, unreferencedTools,
 } from '../assets/js/registry.js';
+import { VISUAL_META, renderToolVisual, renderConverterVisual } from '../assets/js/visuals.js';
 import {
   fmt, engineer, parseNumber, nextE24, OHM_UNITS, CAP_UNITS, AMP_UNITS, POWER_UNITS,
   VOLT_UNITS, FREQ_UNITS, TIME_UNITS,
@@ -459,4 +460,61 @@ test('getCalculator and related tools work', () => {
   assert.equal(rel.length, 3);
   assert.ok(rel.every((r) => r.id !== tool.id));
   assert.equal(getCalculator('missing'), undefined);
+});
+
+test('all 33 tools render clean visuals in default and alternate modes', () => {
+  for (const tool of calculators) {
+    assert.ok(VISUAL_META[tool.id], `${tool.id} missing VISUAL_META`);
+    const html = fs.readFileSync(path.join(ROOT, 'calculators', `${tool.id}.html`), 'utf8');
+    assert.ok(html.includes('id="tool-diagram"'), `${tool.id} HTML missing #tool-diagram`);
+
+    const root = { innerHTML: '' };
+    if (tool.kind === 'convert') {
+      const unit = tool.units.find((u) => u.id === tool.defaultUnit);
+      const base = convertToBase(tool, tool.defaultValue, tool.defaultUnit);
+      const rows = tool.units.map((u) => ({
+        unit: u, value: convertFromBase(tool, base, u.id), source: u.id === unit.id,
+      }));
+      renderConverterVisual(tool, root, { raw: tool.defaultValue, unit, base, rows });
+    } else {
+      const vals = defaultsFor(tool);
+      const res = run(tool);
+      renderToolVisual(tool, root, vals, res);
+    }
+    assert.ok(root.innerHTML && !root.innerHTML.includes('diagram-empty'), `${tool.id} rendered empty visual`);
+    assert.ok(!/\bNaN\b|\bundefined\b/.test(root.innerHTML), `${tool.id} visual contains NaN/undefined`);
+  }
+
+  const variants = [
+    ['parallel-series-resistor', { mode: 'series' }],
+    ['series-parallel-capacitor', { mode: 'series' }],
+    ['voltage-divider', { r3: 1000 }],
+    ['low-high-pass-filter', { pass: 'high', circuit: 'RL', l: 1e-3 }],
+    ['low-high-pass-filter', { pass: 'low', circuit: 'LC', l: 1e-3, c: 1e-7 }],
+    ['555-timer', { mode: 'monostable' }],
+    ['attenuator', { type: 'tee' }],
+    ['attenuator', { type: 'bridged' }],
+    ['attenuator', { type: 'reflection' }],
+    ['capacitor-safety-discharge', { mode: 'resistance', r: NaN }],
+    ['reactance', { kind: 'inductor', l: 0.01 }],
+    ['three-phase', { connection: 'star' }],
+    ['resistor-color-code', { bands: '5', b3: 'black' }],
+    ['resistor-color-code', { bands: '6', b3: 'black' }],
+    ['number-conversion', { shift: 4, direction: 'left' }],
+    ['pcb-trace-impedance', { type: 'embedded-microstrip' }],
+    ['pcb-trace-impedance', { type: 'edge-microstrip' }],
+    ['pcb-trace-impedance', { type: 'stripline' }],
+    ['pcb-trace-impedance', { type: 'asym-stripline' }],
+    ['pcb-trace-impedance', { type: 'broadside-stripline' }],
+    ['pcb-trace-impedance', { type: 'edge-stripline' }],
+  ];
+  for (const [id, ov] of variants) {
+    const tool = F(id);
+    const vals = { ...defaultsFor(tool), ...ov };
+    const res = run(tool, ov);
+    const root = { innerHTML: '' };
+    renderToolVisual(tool, root, vals, res);
+    assert.ok(root.innerHTML && !root.innerHTML.includes('diagram-empty'), `${id} variant rendered empty visual`);
+    assert.ok(!/\bNaN\b|\bundefined\b/.test(root.innerHTML), `${id} variant visual contains NaN/undefined`);
+  }
 });

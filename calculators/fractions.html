@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小数分数换算 | 电路计算器</title>
 <meta name="description" content="把小数转换为指定分母上限内最接近的分数，也可以把分数换算成小数。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="小数分数换算 | 电路计算器">
 <meta property="og:description" content="把小数转换为指定分母上限内最接近的分数，也可以把分数换算成小数。">
 <meta property="og:type" content="website">
@@ -48,25 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <div class="formula">例如 0.375 → 3/8，1.6（上限 32）→ 1 3/5，2.333…（上限 64）→ 7/3 或 2 1/3 的近似</div>
-    <p>最大分母越大，结果越精确。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -91,7 +76,30 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="分数比例尺与逼近视图">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">分数比例尺与逼近视图</h2>
+          </div>
+          <span class="diagram-badge">RATIO</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <div class="formula">例如 0.375 → 3/8，1.6（上限 32）→ 1 3/5，2.333…（上限 64）→ 7/3 或 2 1/3 的近似</div>
+    <p>最大分母越大，结果越精确。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

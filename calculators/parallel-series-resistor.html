@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>并联和串联电阻器计算器 | 电路计算器</title>
 <meta name="description" content="输入多个电阻值，实时求出串联或并联后的等效总电阻。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="并联和串联电阻器计算器 | 电路计算器">
 <meta property="og:description" content="输入多个电阻值，实时求出串联或并联后的等效总电阻。">
 <meta property="og:type" content="website">
@@ -48,37 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel diagram-panel" aria-label="动态电路图">
-        <div class="diagram-head">
-          <div>
-            <h2 class="panel-title">动态电路图</h2>
-            <p class="diagram-caption">输入参数和电路模式变化时，电路图会同步更新。</p>
-          </div>
-          <span class="diagram-badge">SVG</span>
-        </div>
-        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
-      </section>
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>串联时电流处处相同，总电阻等于各电阻之和；并联时各电阻两端电压相同，总电阻的倒数等于各电阻倒数之和。</p>
-    <div class="formula">R<sub>串联</sub> = R<sub>1</sub> + R<sub>2</sub> + … + R<sub>n</sub></div>
-    <div class="formula">1 / R<sub>并联</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub> + … + 1 / R<sub>n</sub></div>
-    <p>两个电阻并联时也可以直接用「积除以和」：<code>R = R₁·R₂ / (R₁ + R₂)</code>。并联后的等效电阻一定小于其中最小的那个电阻。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -103,7 +76,32 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="电阻串并联网络">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">电阻串并联网络</h2>
+          </div>
+          <span class="diagram-badge">TOPOLOGY</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>串联时电流处处相同，总电阻等于各电阻之和；并联时各电阻两端电压相同，总电阻的倒数等于各电阻倒数之和。</p>
+    <div class="formula">R<sub>串联</sub> = R<sub>1</sub> + R<sub>2</sub> + … + R<sub>n</sub></div>
+    <div class="formula">1 / R<sub>并联</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub> + … + 1 / R<sub>n</sub></div>
+    <p>两个电阻并联时也可以直接用「积除以和」：<code>R = R₁·R₂ / (R₁ + R₂)</code>。并联后的等效电阻一定小于其中最小的那个电阻。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

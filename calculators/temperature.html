@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>温度换算 | 电路计算器</title>
 <meta name="description" content="摄氏度、华氏度、开尔文、兰氏度之间的温度换算。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="温度换算 | 电路计算器">
 <meta property="og:description" content="摄氏度、华氏度、开尔文、兰氏度之间的温度换算。">
 <meta property="og:type" content="website">
@@ -48,26 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-      <p>温度换算是带偏移量的线性变换，因此不能只靠乘一个系数：</p>
-      <div class="formula">°F = °C × 9/5 + 32<br>K = °C + 273.15<br>°R = °F + 459.67</div>
-      <p>绝对零度是 −273.15 °C、0 K、−459.67 °F。</p>
-    
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -92,7 +76,31 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="双刻度温度计">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">双刻度温度计</h2>
+          </div>
+          <span class="diagram-badge">GAUGE</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+      <p>温度换算是带偏移量的线性变换，因此不能只靠乘一个系数：</p>
+      <div class="formula">°F = °C × 9/5 + 32<br>K = °C + 273.15<br>°R = °F + 459.67</div>
+      <p>绝对零度是 −273.15 °C、0 K、−459.67 °F。</p>
+    
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

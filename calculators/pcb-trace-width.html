@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCB 印制线宽度计算器 | 电路计算器</title>
 <meta name="description" content="按 IPC-2221 估算承载给定电流所需的走线宽度，并给出电阻、压降与功率损耗。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="PCB 印制线宽度计算器 | 电路计算器">
 <meta property="og:description" content="按 IPC-2221 估算承载给定电流所需的走线宽度，并给出电阻、压降与功率损耗。">
 <meta property="og:type" content="website">
@@ -48,28 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>本工具使用 IPC-2221 的曲线拟合公式，根据电流与允许温升求出所需铜截面积，再除以铜厚得到走线宽度：</p>
-    <div class="formula">A(mil²) = ( I / (k · ΔT<sup>0.44</sup>) )<sup>1/0.725</sup>　　k<sub>外层</sub> = 0.048，k<sub>内层</sub> = 0.024</div>
-    <p>已知走线长度时，电阻按铜电阻率与温度系数计算：</p>
-    <div class="formula">R = ρ · L / A · (1 + 0.0039 · (T − 25))　　ρ = 1.7×10⁻⁸ Ω·m</div>
-    <p class="note-muted">IPC-2221 是偏保守的经典方法；新设计可参考 IPC-2152。实际载流能力还受铜箔粗糙度、邻近走线、过孔、强制风冷等因素影响。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -94,7 +76,33 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="PCB 走线横截面与载流">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">PCB 走线横截面与载流</h2>
+          </div>
+          <span class="diagram-badge">PCB</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>本工具使用 IPC-2221 的曲线拟合公式，根据电流与允许温升求出所需铜截面积，再除以铜厚得到走线宽度：</p>
+    <div class="formula">A(mil²) = ( I / (k · ΔT<sup>0.44</sup>) )<sup>1/0.725</sup>　　k<sub>外层</sub> = 0.048，k<sub>内层</sub> = 0.024</div>
+    <p>已知走线长度时，电阻按铜电阻率与温度系数计算：</p>
+    <div class="formula">R = ρ · L / A · (1 + 0.0039 · (T − 25))　　ρ = 1.7×10⁻⁸ Ω·m</div>
+    <p class="note-muted">IPC-2221 是偏保守的经典方法；新设计可参考 IPC-2152。实际载流能力还受铜箔粗糙度、邻近走线、过孔、强制风冷等因素影响。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>数字转换 | 电路计算器</title>
 <meta name="description" content="在十进制、十六进制、八进制、二进制之间转换，并进行二进制左移/右移。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="数字转换 | 电路计算器">
 <meta property="og:description" content="在十进制、十六进制、八进制、二进制之间转换，并进行二进制左移/右移。">
 <meta property="og:type" content="website">
@@ -48,27 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>十六进制使用 0–9 与 A–F，八进制使用 0–7，二进制使用 0–1。</p>
-    <div class="formula">左移 n 位 = 乘以 2ⁿ　　右移 n 位 = 除以 2ⁿ（向下取整）</div>
-    <p>位移位数与方向用于模拟二进制位操作。例如 255 左移 4 位得到 4080；右移 4 位得到 15。</p>
-    <p class="note-muted">本工具仅处理非负整数，使用 JavaScript BigInt 计算，因此可以超出 32 位范围。二进制结果按每 4 位分组便于阅读。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -93,7 +76,32 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="二进制位阵列与移位视图">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">二进制位阵列与移位视图</h2>
+          </div>
+          <span class="diagram-badge">BIT MAP</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>十六进制使用 0–9 与 A–F，八进制使用 0–7，二进制使用 0–1。</p>
+    <div class="formula">左移 n 位 = 乘以 2ⁿ　　右移 n 位 = 除以 2ⁿ（向下取整）</div>
+    <p>位移位数与方向用于模拟二进制位操作。例如 255 左移 4 位得到 4080；右移 4 位得到 15。</p>
+    <p class="note-muted">本工具仅处理非负整数，使用 JavaScript BigInt 计算，因此可以超出 32 位范围。二进制结果按每 4 位分组便于阅读。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

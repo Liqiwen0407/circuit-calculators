@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>衰减器计算器 | 电路计算器</title>
 <meta name="description" content="输入衰减量与系统阻抗，计算 π 型、桥接 T 型、反射式和 T 型衰减器的电阻值。">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#09090b">
 <meta property="og:title" content="衰减器计算器 | 电路计算器">
 <meta property="og:description" content="输入衰减量与系统阻抗，计算 π 型、桥接 T 型、反射式和 T 型衰减器的电阻值。">
 <meta property="og:type" content="website">
@@ -48,35 +48,10 @@
   </header>
 
   <div class="tool-layout">
-    <div class="tool-main">
+    <div class="tool-sidebar">
       <section class="panel input-panel" aria-label="输入">
         <div id="tool-input" class="tool-input"></div>
         <noscript><p class="noscript">此计算器需要启用 JavaScript 才能运行。</p></noscript>
-      </section>
-
-      <section class="panel notes-panel" aria-label="计算原理与说明">
-        <h2 class="panel-title">计算原理与说明</h2>
-        <div class="prose">
-          
-    <p>衰减器在匹配系统中按固定比例衰减信号。令 K 为电压衰减比的倒数：</p>
-    <div class="formula">K = 10<sup>dB/20</sup></div>
-    <div class="table-scroll"><table class="data-table">
-      <thead><tr><th>类型</th><th>R1</th><th>R2</th></tr></thead>
-      <tbody>
-        <tr><td>π 型</td><td>Z₀·(K+1)/(K−1)</td><td>Z₀·(K−1/K)/2</td></tr>
-        <tr><td>桥接 T 型</td><td>Z₀·(K−1)</td><td>Z₀/(K−1)</td></tr>
-        <tr><td>反射式</td><td>Z₀·(K+1)/(K−1)</td><td>Z₀·(K−1)/(K+1)</td></tr>
-        <tr><td>T 型</td><td>Z₀·(K−1)/(K+1)</td><td>2Z₀K/(K²−1)</td></tr>
-      </tbody>
-    </table></div>
-    <p>反射式衰减器由两个相等、接地并接在同一节点的电阻组成，因此会得到大于和小于系统阻抗的两个解。</p>
-  
-        </div>
-      </section>
-    </div>
-    <aside class="tool-aside">
-      <section class="panel result-panel" aria-label="计算结果">
-        <div id="tool-result" class="tool-result" aria-live="polite"></div>
       </section>
       <section class="panel related-panel" aria-label="相关工具">
         <h2 class="panel-title">相关工具</h2>
@@ -101,7 +76,40 @@
         </li>
         </ul>
       </section>
-    </aside>
+    </div>
+    <div class="tool-stage">
+      <section class="panel diagram-panel" aria-label="衰减器拓扑与幅度对比">
+        <div class="diagram-head">
+          <div>
+            <h2 class="panel-title">衰减器拓扑与幅度对比</h2>
+          </div>
+          <span class="diagram-badge">RF PAD</span>
+        </div>
+        <div id="tool-diagram" class="tool-diagram" aria-live="polite"></div>
+      </section>
+      <section class="panel result-panel" aria-label="计算结果">
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel notes-panel" aria-label="计算原理与说明">
+      <h2 class="panel-title">计算原理与说明</h2>
+      <div class="prose">
+        
+    <p>衰减器在匹配系统中按固定比例衰减信号。令 K 为电压衰减比的倒数：</p>
+    <div class="formula">K = 10<sup>dB/20</sup></div>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>类型</th><th>R1</th><th>R2</th></tr></thead>
+      <tbody>
+        <tr><td>π 型</td><td>Z₀·(K+1)/(K−1)</td><td>Z₀·(K−1/K)/2</td></tr>
+        <tr><td>桥接 T 型</td><td>Z₀·(K−1)</td><td>Z₀/(K−1)</td></tr>
+        <tr><td>反射式</td><td>Z₀·(K+1)/(K−1)</td><td>Z₀·(K−1)/(K+1)</td></tr>
+        <tr><td>T 型</td><td>Z₀·(K−1)/(K+1)</td><td>2Z₀K/(K²−1)</td></tr>
+      </tbody>
+    </table></div>
+    <p>反射式衰减器由两个相等、接地并接在同一节点的电阻组成，因此会得到大于和小于系统阻抗的两个解。</p>
+  
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">

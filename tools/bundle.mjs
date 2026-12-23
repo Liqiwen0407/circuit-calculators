@@ -23,6 +23,7 @@ const FILES = [
   'assets/js/tools/identify.js',
   'assets/js/tools/misc.js',
   'assets/js/registry.js',
+  'assets/js/visuals.js',
   'assets/js/app.js',
 ];
 
